@@ -1,0 +1,48 @@
+server:
+  address: 127.0.0.1
+  port: ${SERVER_PORT:8081}
+  forward-headers-strategy: none
+  tomcat:
+    threads:
+      max: 24
+      min-spare: 2
+    max-http-form-post-size: 8KB
+  max-http-request-header-size: 8KB
+  error:
+    include-message: never
+spring:
+  application:
+    name: shapshan-api
+  datasource:
+    url: jdbc:postgresql://localhost:${DB_PORT:55432}/${POSTGRES_DB:shapshan}
+    username: ${POSTGRES_USER:shapshan}
+    password: ${POSTGRES_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: false
+  mvc:
+    problemdetails:
+      enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+springdoc:
+  api-docs:
+    enabled: ${OPENAPI_ENABLED:false}
+provider:
+  base-url: https://openlibrary.org
+  user-agent: ${OPEN_LIBRARY_USER_AGENT:ShapShanAI/0.1}
+  interval: 1s
+  timeout: 5s
+  max-bytes: 1048576
