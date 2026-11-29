@@ -4,7 +4,7 @@ Verification date: **2026-11-29**, Asia/Almaty.
 
 ## Status
 
-**Week 1 implemented with external verification pending.** Deterministic full-stack implementation is verified locally. Live provider smoke awaits an operator contact User-Agent, requested from the owner. No live-provider readiness claim is made. All required deterministic local checks passed. Publication is the next authorized step; hosted CI status must be checked after pushing.
+**Week 1 implemented with external verification pending.** Deterministic full-stack implementation is verified locally. Live provider smoke awaits an operator contact User-Agent, requested from the owner. No live-provider readiness claim is made. All required deterministic local checks passed. The implementation was published to private main at `19f69e11cb80b2cccf262e28edcc337b61168642`. Hosted CI results remain unverified: the connector exposes PR-triggered workflow listings, its commit status response was empty, and the browser was signed out of this private repository. No successful hosted run is claimed.
 
 ## Execution checklist
 
@@ -19,7 +19,7 @@ Verification date: **2026-11-29**, Asia/Almaty.
 - [x] Perform separate skeptical engineering/security review and fix material findings.
 - [x] Complete final post-review verification and secret/artifact/whitespace checks.
 - [ ] Run separately identified live Open Library smoke with operator contact configured.
-- [ ] Commit/push verified changes and inspect hosted GitHub Actions.
+- [x] Commit/push verified changes and inspect hosted GitHub Actions access (results unavailable; unverified).
 
 ## Environment observed
 
@@ -38,7 +38,7 @@ Existing private `Aqyn97/ShapShan-AI`, main, initial commit `d92b263012c91a11f4c
 | Wrapper / artifact policy / whitespace | `python3 scripts/check-wrapper.py`, `python3 scripts/check-repository.py`, `git diff --check` | passed on the final reviewed implementation; repository files checked |
 | Normal local startup/shutdown | `scripts/dev.sh` with real Compose PostgreSQL, then targeted Ctrl+C/stop | Java health and frontend HTTP 200; owned processes/service stopped, data preserved |
 | Live Open Library | `python3 scripts/live-smoke.py` | not run; contact configuration pending |
-| Hosted Actions | `.github/workflows/ci.yml` | not yet run for this change set |
+| Hosted Actions | `.github/workflows/ci.yml`, connected commit statuses, browser Actions page | results unverified; push-workflow listing unavailable through connector and browser signed out |
 
 Browser suite: five cases per viewport use the actual Java backend, PostgreSQL and a synthetic upstream; one case per viewport mocks the API failure response. These are not live Open Library tests. Playwright device profiles emulate Chromium viewports, not real-device or Safari verification. Headless screenshot assets in docs/screenshots are genuine renders; the details data is synthetic.
 
@@ -64,3 +64,10 @@ Also reviewed: exact work and edition IDs, ISBN normalization, immutable snapsho
 ## Remaining boundaries
 
 Operator contact and live smoke remain outstanding. A future public release needs policy registration review, project licensing/visibility decisions, HTTPS same-origin hosting, network egress enforcement, frontend static security headers, distributed abuse design and retention/refresh operations. These are not claimed as deployed controls. No production deployment, music integration, paid inference, AI jobs or report tables exist.
+
+## Publication evidence
+
+- Repository: https://github.com/Aqyn97/ShapShan-AI (private).
+- Implementation commit: `19f69e11cb80b2cccf262e28edcc337b61168642`, main; initial history preserved.
+- Push succeeded. `git ls-remote origin refs/heads/main` returned the same implementation SHA and `git rev-list --left-right --count HEAD...origin/main` returned `0 0` immediately after that push.
+- This subsequent documentation update records those observations; consult current Git history for its own commit SHA. No force push, branch deletion, visibility change or public deployment was performed.
