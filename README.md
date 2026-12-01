@@ -12,6 +12,8 @@ Use **Research this book** on book details; a completed report is shareable at `
 
 Live AI remains disabled until the owner confirms a free-only Groq organization and privately configures `GROQ_API_KEY`, `AI_FREE_ONLY_CONFIRMED=true` and `AI_ENABLED=true` in ignored `.env`. No paid fallback, account upgrade or payment configuration is supported. Do not paste keys in chat or commit them. `RESEARCH_WIKIDATA_ENABLED=true` enables optional contextual retrieval. Preserve the existing Open Library contact.
 
+Status: **Week 2 implemented with external verification pending**. Deterministic verification passed: 96 backend unit/provider tests, 31 PostgreSQL integration tests, 13 frontend tests and 24 browser cases. Hosted [implementation CI](https://github.com/Aqyn97/ShapShan-AI/actions/runs/46698085318) passed.
+
 Verification on **2026-12-01** includes live Open Library discovery, exact-ID Wikidata context and a persisted 17-fact report with repeated cache reuse. No live Groq call or human accuracy score is claimed.
 
 ![Live source-supported research report](docs/screenshots/research-live-desktop.png)

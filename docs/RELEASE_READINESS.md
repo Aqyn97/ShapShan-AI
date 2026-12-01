@@ -110,7 +110,7 @@ The checkout and remote main still matched `e658ad6855d1d9340866f0d9c6bfd490d5eb
 
 # Week 2 implementation verification — 2026-12-01
 
-Status: **Week 2 implemented with external verification pending.** Deterministic checks and live non-AI provider verification passed; no live AI success is claimed. Publication is recorded separately after push. Week 1 baseline `ee8f95de4a65128d6cb4fcd76953868e4f6ea0c5` passed unchanged verification before implementation: 40 backend unit/provider tests, 11 PostgreSQL integration tests, 9 frontend tests and 18 browser cases.
+Status: **Week 2 implemented with external verification pending.** Deterministic checks and live non-AI provider verification passed; no live AI success is claimed. The implementation checkpoint and successful hosted verification are recorded below. Week 1 baseline `ee8f95de4a65128d6cb4fcd76953868e4f6ea0c5` passed unchanged verification before implementation: 40 backend unit/provider tests, 11 PostgreSQL integration tests, 9 frontend tests and 18 browser cases.
 
 Checklist:
 - [x] Inspect baseline, conventions, source policies and official provider documentation.
@@ -121,7 +121,7 @@ Checklist:
 - [x] Add 40 distinct synthetic evaluation cases and new unit/integration/browser regressions.
 - [x] Migration-on-existing-data check and genuine live screenshots; final suite results recorded below.
 - [x] Complete focused engineering review and privacy/diff checks.
-- [ ] Publish the verified checkpoint and inspect hosted CI.
+- [x] Publish the verified checkpoint and inspect successful hosted CI.
 - [ ] Live Groq: owner free-only confirmation and privately configured key; no live attempt has been made.
 
 Observed deterministic workload: 100 equivalent concurrent submissions through a 20-thread local pool returned one job; 8 competing acquisition callers returned one lease; 100 quota reservation callers yielded one reservation. These are controlled local tests on the existing ARM64 MacBook and PostgreSQL 17.12, not a production capacity benchmark. Initial migration failure (the existing multi-column source constraint is named sources_check) was corrected in V2 after inspecting the untouched Week 1 schema. No applied Week 1 migration was edited or database reset.
@@ -151,3 +151,9 @@ No unresolved critical, high or material medium finding remained after the separ
 Private-value comparisons against all tracked/non-ignored files and local logs/results found no operator contact or key leaks. The contact remains exclusively in ignored .env with 0600 permissions; Git author/committer identities do not contain that contact. No Groq key is configured and free-only owner confirmation is still absent. The normal development database has **zero AI reservations**, two immutable report versions and one canonical record for OL45804W. No live inference, billing change or paid fallback was used. Generic repository scanning now also checks Groq key patterns.
 
 Owned Java/Vite processes were stopped, then only Compose project shapshan-ai's database service was stopped; its development volume is preserved. Disposable test containers were cleaned by their harnesses. No unrelated project, Music integration, repository visibility or public deployment changed. Week 3 can build on the verified deterministic foundation after owner review; full Week 2 live acceptance still requires confirmed free-only credentials, a bounded real inference with actual usage/output review and cache verification.
+
+## Hosted checkpoint verification — 2026-12-01
+
+Implementation commit **5ec610425146b55eb66eb589c2aaadd7e39131ac** was pushed to the existing private Aqyn97/ShapShan-AI main branch. Git ls-remote matched the local SHA, with zero commits ahead/behind and a clean working tree. GitHub API confirmed [Application verification run 46698085318](https://github.com/Aqyn97/ShapShan-AI/actions/runs/46698085318) completed with **success** for that exact commit: repository/wrapper policy, backend/provider/PostgreSQL checks, frontend checks and actual full-stack browser verification all passed. Normal CI used deterministic providers and no live credentials.
+
+This documentation follow-up records the observed checkpoint outcome. Its own remote SHA and newly triggered hosted run are checked after push and supplied in the final verification report; the successful run above applies specifically to the implementation commit. Full Week 2 live-model acceptance remains pending the owner's free-only Groq confirmation and private key.
