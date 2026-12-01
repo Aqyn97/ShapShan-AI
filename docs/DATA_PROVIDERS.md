@@ -28,3 +28,7 @@ Canonical snapshots persist locally until an explicit operator database removal;
 Case is preserved. Search size defaults to 20, maximum 40; page is 1–100; each query/author is at most 200 characters. Cache entries include only normalized eligible DTOs, never transient errors. Caffeine atomic loads prevent duplicate concurrent loads for one key. Empty search results are successful cacheable responses. A cache hit can serve during an outage; uncached operations return an understandable failure. Already persisted details and sources require no provider access. Resolution still needs provider metadata on a cache miss, even for an existing work.
 
 MusicBrainz and AI providers are not integrated.
+
+## Live compatibility observation — 2026-11-29
+
+The normal Java stack successfully searched title, author, combined title/author and ISBN. A real ISBN result linked edition `OL7353617M` to work `OL45804W`; selection resolved author `OL34184A` and persisted facts plus provenance. Narrow upstream field/type inspection confirmed the fixture assumptions: search `numFound` integer and `docs` array; work `authors` array; edition `works`, ISBNs, languages and publishers arrays; author key/name strings. Work `first_publish_date` was absent, and work/edition titles differed in punctuation. These are supported missing/distinct values, not metadata to invent or merge. No raw provider payloads or descriptions were retained. See RELEASE_READINESS.md for exact observations and limits; this small smoke is not a provider uptime or load guarantee.

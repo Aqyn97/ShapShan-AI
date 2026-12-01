@@ -6,7 +6,7 @@ An English, public-guest book discovery website that helps readers find the righ
 
 ## Current milestone
 
-Week 1 is implemented and deterministic local checks are passing. Live Open Library verification requires the operator contact User-Agent; hosted CI and publication status are recorded in [release readiness](docs/RELEASE_READINESS.md). No production deployment is claimed.
+**Week 1 is complete and fully verified** as of **2026-11-29**: title, author, combined title/author and ISBN searches passed through Java. Real book selection, persisted provenance and repeated-selection identity were verified. Hosted CI run [46251055306](https://github.com/Aqyn97/ShapShan-AI/actions/runs/46251055306) passed. Final verification evidence and any newer CI status are recorded in [release readiness](docs/RELEASE_READINESS.md). No production deployment is claimed.
 
 Implemented:
 
@@ -96,15 +96,22 @@ git diff --check
 
 The browser harness starts the actual Java backend and a disposable PostgreSQL container against a **synthetic Open Library-shaped HTTP server**. It cleans up only its own processes/container. Ports 8081, 5173, 55433 and 18082 must be free. Browser cases explicitly identify the one API-mocked failure test; other service journeys use the actual backend/database. Normal CI never calls Open Library or AI services.
 
-For a separately recorded live smoke, start the normal stack with a real contact configured, then run `python3 scripts/live-smoke.py`. This performs three controlled title/author/ISBN searches through Java. Fixture success does not establish live provider readiness.
+For opt-in live verification, start the normal stack with a real contact configured, then run:
+
+```bash
+python3 scripts/live-smoke.py
+(cd frontend && npm run verify:live)
+```
+
+The first command performs three controlled title/author/ISBN searches through Java. The second selects the real Fantastic Mr. Fox ISBN edition through the UI, checks source-supported persistence, repeats selection, runs desktop/mobile accessibility scans and captures live screenshots. It is an opt-in release check, never executed by CI. Its factual run summary stays in ignored `.local/`; the operator contact remains exclusively in ignored `.env`. Stop the normal stack before running `scripts/verify.sh`, whose disposable harness needs the same application ports.
 
 Production build, without deployment: `./scripts/build.sh`. Outputs are `backend/target/shapshan-api-0.1.0.jar` and `frontend/dist`. Future hosting requires an HTTPS same-origin reverse proxy, SPA history fallback, frontend security headers, trusted proxy design and network egress restrictions.
 
 ## Evidence in the UI
 
-![Running book details with a visible source trail](docs/screenshots/book-fixture.png)
+![Real Open Library metadata and provenance](docs/screenshots/book-live.png)
 
-This genuine full-stack screenshot uses **synthetic fixture metadata**. It illustrates the source/evidence UI and does not claim a successful live book lookup. Production-source links use Open Library identifiers.
+Genuine local full-stack screenshot using live Open Library metadata retrieved on **2026-11-29**. Work `OL45804W` and edition `OL7353617M` remain distinct; the missing work publication date is labeled explicitly. All artwork is original CSS. Also captured: [live search](docs/screenshots/search-live.png), [mobile details](docs/screenshots/book-live-mobile.png). The earlier [synthetic fixture screenshot](docs/screenshots/book-fixture.png) remains clearly identified for deterministic test reference.
 
 Open Library is a community catalog. Metadata is **source-supported**, not independently verified. Work dates may be absent even when search indexes have a first-publication year; the UI preserves that distinction. Only structured bibliographic facts are retained. No descriptions, covers, full book texts or lyrics are displayed or retained. Unrelated fields in upstream records are discarded.
 

@@ -4,7 +4,9 @@ Verification date: **2026-11-29**, Asia/Almaty.
 
 ## Status
 
-**Week 1 implemented with external verification pending.** Deterministic full-stack implementation is verified locally. Live provider smoke awaits an operator contact User-Agent, requested from the owner. No live-provider readiness claim is made. All required deterministic local checks passed. The implementation was published to private main at `19f69e11cb80b2cccf262e28edcc337b61168642`. Hosted CI results remain unverified: the connector exposes PR-triggered workflow listings, its commit status response was empty, and the browser was signed out of this private repository. No successful hosted run is claimed.
+**Week 1 complete and fully verified.** Final deterministic checks and the required live-provider verification succeeded on 2026-11-29. The normal development stack used real Open Library data with an operator contact configured only in ignored `.env`. Title, author, combined title/author and ISBN searches succeeded, and a real browser selection persisted canonical metadata with provenance. Repeated selection reused the same UUID. No production deployment is claimed.
+
+Hosted CI run [46251055306](https://github.com/Aqyn97/ShapShan-AI/actions/runs/46251055306) succeeded for the previously published verification baseline `e658ad6855d1d9340866f0d9c6bfd490d5eb1fcd`. The connected GitHub API independently confirmed job `verify` (141309204999), including all required verification steps; failure-diagnostic upload was correctly skipped. Any new commit's hosted result must be reported separately.
 
 ## Execution checklist
 
@@ -18,8 +20,8 @@ Verification date: **2026-11-29**, Asia/Almaty.
 - [x] Write architecture, policy, threat model, CI and development workflows.
 - [x] Perform separate skeptical engineering/security review and fix material findings.
 - [x] Complete final post-review verification and secret/artifact/whitespace checks.
-- [ ] Run separately identified live Open Library smoke with operator contact configured.
-- [x] Commit/push verified changes and inspect hosted GitHub Actions access (results unavailable; unverified).
+- [x] Run separately identified live Open Library smoke and real full-stack selection with operator contact configured.
+- [x] Commit/push verified changes and confirm hosted GitHub Actions run 46251055306 succeeded.
 
 ## Environment observed
 
@@ -37,10 +39,11 @@ Existing private `Aqyn97/ShapShan-AI`, main, initial commit `d92b263012c91a11f4c
 | Dependency audit | `npm audit --omit=dev --audit-level=moderate` | no reported production vulnerabilities at verification time; not a guarantee against undisclosed issues |
 | Wrapper / artifact policy / whitespace | `python3 scripts/check-wrapper.py`, `python3 scripts/check-repository.py`, `git diff --check` | passed on the final reviewed implementation; repository files checked |
 | Normal local startup/shutdown | `scripts/dev.sh` with real Compose PostgreSQL, then targeted Ctrl+C/stop | Java health and frontend HTTP 200; owned processes/service stopped, data preserved |
-| Live Open Library | `python3 scripts/live-smoke.py` | not run; contact configuration pending |
-| Hosted Actions | `.github/workflows/ci.yml`, connected commit statuses, browser Actions page | results unverified; push-workflow listing unavailable through connector and browser signed out |
+| Live Open Library | `python3 scripts/live-smoke.py` | passed: TITLE 10 matches, AUTHOR 273, ISBN 1; each HTTP 200 |
+| Live full-stack browser | `cd frontend && npm run verify:live` | passed: real selection/provenance, repeated UUID, desktop/mobile axe scans with zero violations |
+| Hosted Actions | GitHub API: run 46251055306, job 141309204999 | success: wrapper/repository policy, backend/PostgreSQL, frontend and full-stack browser steps |
 
-Browser suite: five cases per viewport use the actual Java backend, PostgreSQL and a synthetic upstream; one case per viewport mocks the API failure response. These are not live Open Library tests. Playwright device profiles emulate Chromium viewports, not real-device or Safari verification. Headless screenshot assets in docs/screenshots are genuine renders; the details data is synthetic.
+Browser suite: five cases per viewport use the actual Java backend, PostgreSQL and a synthetic upstream; one case per viewport mocks the API failure response. These are not live Open Library tests. Playwright device profiles emulate Chromium viewports, not real-device or Safari verification. Screenshots with `-live` in their names use real provider metadata; `book-fixture.png` explicitly retains synthetic data. All are genuine browser renders.
 
 ## Separate review pass
 
@@ -63,7 +66,7 @@ Also reviewed: exact work and edition IDs, ISBN normalization, immutable snapsho
 
 ## Remaining boundaries
 
-Operator contact and live smoke remain outstanding. A future public release needs policy registration review, project licensing/visibility decisions, HTTPS same-origin hosting, network egress enforcement, frontend static security headers, distributed abuse design and retention/refresh operations. These are not claimed as deployed controls. No production deployment, music integration, paid inference, AI jobs or report tables exist.
+The controlled live smoke is successful, but it is a small point-in-time sample and does not establish provider uptime, exhaustive catalogue correctness or load readiness. A future public release needs policy registration review, project licensing/visibility decisions, HTTPS same-origin hosting, network egress enforcement, frontend static security headers, distributed abuse design and retention/refresh operations. These are not claimed as deployed controls. No production deployment, music integration, paid inference, AI jobs or report tables exist.
 
 ## Publication evidence
 
@@ -71,3 +74,36 @@ Operator contact and live smoke remain outstanding. A future public release need
 - Implementation commit: `19f69e11cb80b2cccf262e28edcc337b61168642`, main; initial history preserved.
 - Push succeeded. `git ls-remote origin refs/heads/main` returned the same implementation SHA and `git rev-list --left-right --count HEAD...origin/main` returned `0 0` immediately after that push.
 - This subsequent documentation update records those observations; consult current Git history for its own commit SHA. No force push, branch deletion, visibility change or public deployment was performed.
+
+## Final live verification — 2026-11-29
+
+Normal stack: `scripts/dev.sh`, live provider origin, PostgreSQL development volume, guest access. No fixture server or API mocks were used for this section. Operator contact was entered privately into ignored `.env`, never copied into code, logs, documentation or screenshots.
+
+| Query | Mode | HTTP / observed matches |
+| --- | --- | --- |
+| The Left Hand of Darkness | TITLE | 200 / 10; 2 returned |
+| Ursula K. Le Guin | AUTHOR | 200 / 273; 2 returned |
+| The Left Hand of Darkness + Ursula K. Le Guin | combined TITLE/author | 200 / 5; 2 returned |
+| 9780140328721 | ISBN | 200 / 1; 1 returned |
+
+Live selection: work `OL45804W`, edition `OL7353617M`, author `OL34184A` (Roald Dahl), publisher Puffin, edition date October 1, 1988, normalized ISBN-13 `9780140328721`. The exact provider title is “Fantastic Mr Fox” at work level and “Fantastic Mr. Fox” at edition level. Work first-publication date was missing and remained explicitly unavailable.
+
+The actual browser search → select → details journey returned canonical UUID `05c15b79-aa37-48be-ab36-ba049f9dfd0b`. Repeated UI selection and API resolution reused it. Direct SQL after repetition confirmed **1 work, 1 edition, 3 sources and 13 evidence records** for this selected work. Source URLs, retrieval timestamps and SOURCE_SUPPORTED_METADATA evidence were present. The live browser made only same-origin requests; no book cover images or other third-party artwork were fetched by the page.
+
+Desktop 1280×800 and mobile 390×844: no horizontal overflow, zero axe violations. Captured `search-live.png`, `book-live.png` and `book-live-mobile.png`; visually inspected, with original CSS artwork and no operator contact displayed.
+
+Narrow upstream JSON field/type inspection matched deterministic fixture assumptions. Supported variations observed: missing work date, ISBN candidate author names unavailable before resolution, and different work/edition title punctuation. No material application defect was discovered. The opt-in release harness was corrected to assert the actual work title and use an explicit browser context for axe; normal CI remains deterministic and never executes live verification.
+
+## Final rerun and focused review
+
+After live verification, `./scripts/verify.sh` passed again: **40 backend unit/provider tests, 11 real PostgreSQL integration tests, 9 frontend tests and 18 deterministic browser tests**. Wrapper verification, locked npm installation, TypeScript, ESLint, production build, artifact/secret patterns and whitespace checks passed. `npm run format:check` passed for the new opt-in live harness. No tests were suppressed or weakened. The live harness is never part of normal CI.
+
+Focused independent review of this follow-up: no unresolved critical, high or material medium findings. No application runtime code or schema changes were necessary. Existing deterministic coverage already exercises missing work metadata and different work/edition titles; the new opt-in harness adds real-source identity/provenance and repeated-selection checks. Two low-severity harness assumptions were corrected (work title punctuation and axe's explicit-context requirement), with a successful full live rerun.
+
+Privacy verification compared the configured contact in memory against all tracked/non-ignored files and local logs/results without displaying it: no occurrences outside ignored `.env`. Local file permissions are 0600, and `.env` is not tracked. Screenshots were visually reviewed and contain no contact or third-party cover art. No unrelated files, repository visibility, deployment, AI or Music functionality changed.
+
+Only ShapShan AI's owned Java/Vite processes and dedicated Compose service were stopped. The development database volume and its verified real canonical record are preserved. Disposable test containers were cleaned up by their own harnesses. The final follow-up commit and its hosted workflow are verified after push and reported separately from the successful baseline run above.
+
+## Publication checks resumed — 2026-12-01
+
+The checkout and remote main still matched `e658ad6855d1d9340866f0d9c6bfd490d5eb1fcd`; only this reviewed release evidence and opt-in harness were pending. The November 29 live and deterministic verification results above were preserved, not relabeled as new runs. Rechecked the complete change set, wrapper integrity, repository artifact policy, whitespace and contact privacy before publication. The contact remained solely in ignored local configuration with 0600 permissions and was absent from tracked/non-ignored files and local logs/results. Both application ports were closed; Docker Desktop was stopped. No development volume deletion was performed. Repository ownership and private visibility were confirmed again. The newly pushed commit's hosted workflow is checked separately from the baseline run.
