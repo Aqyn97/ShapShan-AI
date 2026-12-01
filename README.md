@@ -4,7 +4,23 @@
 
 An English, public-guest book discovery website that helps readers find the right work, distinguish editions, and follow factual metadata back to its source. Built by Tulegen Yerassyl, SDU University, Kazakhstan.
 
-## Current milestone
+## Week 2 research
+
+Explicit book research now runs through a durable PostgreSQL job queue and publishes immutable, source-linked reports. Facts-only mode works without credentials. Optional Groq organization selects eligible evidence IDs; Java owns facts and citations. No generated summaries, quotations, themes or audience recommendations are fabricated from metadata.
+
+Use **Research this book** on book details; a completed report is shareable at `/reports/{id}`. **Try eligible AI organization** explicitly requests enrichment; it can honestly fall back to facts-only. No page view triggers inference. Optional Wikidata requires an exact external-ID match and defaults off.
+
+Live AI remains disabled until the owner confirms a free-only Groq organization and privately configures `GROQ_API_KEY`, `AI_FREE_ONLY_CONFIRMED=true` and `AI_ENABLED=true` in ignored `.env`. No paid fallback, account upgrade or payment configuration is supported. Do not paste keys in chat or commit them. `RESEARCH_WIKIDATA_ENABLED=true` enables optional contextual retrieval. Preserve the existing Open Library contact.
+
+Verification on **2026-12-01** includes live Open Library discovery, exact-ID Wikidata context and a persisted 17-fact report with repeated cache reuse. No live Groq call or human accuracy score is claimed.
+
+![Live source-supported research report](docs/screenshots/research-live-desktop.png)
+
+Actual application capture: live-source metadata and CC0 Wikidata statements, original CSS artwork, facts-only mode. [Mobile](docs/screenshots/research-live-mobile.png), [tablet](docs/screenshots/research-live-tablet.png). [Synthetic research fixture](docs/screenshots/research-fixture-desktop.png) is separately labeled.
+
+Week 2 verification status is recorded in [release readiness](docs/RELEASE_READINESS.md). The historical Week 1 evidence follows.
+
+## Verified Week 1 baseline
 
 **Week 1 is complete and fully verified** as of **2026-11-29**: title, author, combined title/author and ISBN searches passed through Java. Real book selection, persisted provenance and repeated-selection identity were verified. Hosted CI run [46251055306](https://github.com/Aqyn97/ShapShan-AI/actions/runs/46251055306) passed. Final verification evidence and any newer CI status are recorded in [release readiness](docs/RELEASE_READINESS.md). No production deployment is claimed.
 
@@ -19,7 +35,7 @@ Implemented:
 - Responsive premium dark React website, semantic controls, keyboard access and loading/empty/error states.
 - Deterministic backend, PostgreSQL, frontend and full-stack browser tests; read-only GitHub Actions workflow.
 
-Music and AI interpretations are planned. There is no inference, registration, authentication, payment or paid fallback.
+Music and free-text AI interpretations remain planned. Optional evidence organization is implemented; there is no authentication, payment integration or paid fallback.
 
 ![Running ShapShan AI homepage](docs/screenshots/homepage.png)
 
@@ -34,7 +50,7 @@ React / TypeScript / Vite
                          └─ PostgreSQL 17.12: Flyway + JPA reads / atomic JDBC writes
 ```
 
-A modular monolith organized by feature. Provider fetching completes before transactional canonical persistence. Facts and evidence commit together. No title-based identity merging or speculative Week 2 tables.
+A modular monolith organized by feature. Provider fetching completes before transactional canonical persistence. Facts and evidence commit together. Research collection and optional inference also run outside transactions; PostgreSQL owns the durable queue, quota reservations and immutable report cache. No title-based identity merging.
 
 Frontend: React 19, strict TypeScript 5.9, React Router, TanStack Query, Lucide. Backend: MVC, Validation, Jackson 3, Data JPA/JDBC, Flyway, Caffeine, Actuator, Springdoc. Testing: JUnit, MockWebServer, Testcontainers 2, Vitest, Testing Library, Playwright and axe.
 
@@ -101,9 +117,10 @@ For opt-in live verification, start the normal stack with a real contact configu
 ```bash
 python3 scripts/live-smoke.py
 (cd frontend && npm run verify:live)
+(cd frontend && node scripts/live-research-verification.mjs)
 ```
 
-The first command performs three controlled title/author/ISBN searches through Java. The second selects the real Fantastic Mr. Fox ISBN edition through the UI, checks source-supported persistence, repeats selection, runs desktop/mobile accessibility scans and captures live screenshots. It is an opt-in release check, never executed by CI. Its factual run summary stays in ignored `.local/`; the operator contact remains exclusively in ignored `.env`. Stop the normal stack before running `scripts/verify.sh`, whose disposable harness needs the same application ports.
+The first command performs three controlled title/author/ISBN searches through Java. The second selects the real Fantastic Mr. Fox ISBN edition through the UI, checks source-supported persistence, repeats selection, runs desktop/mobile accessibility scans and captures live screenshots. The final command explicitly requests a facts-only report, checks persistent report reuse and captures desktop/tablet/mobile research screenshots with axe scans. These are opt-in release checks, never executed by CI. Its factual run summary stays in ignored `.local/`; the operator contact remains exclusively in ignored `.env`. Stop the normal stack before running `scripts/verify.sh`, whose disposable harness needs the same application ports.
 
 Production build, without deployment: `./scripts/build.sh`. Outputs are `backend/target/shapshan-api-0.1.0.jar` and `frontend/dist`. Future hosting requires an HTTPS same-origin reverse proxy, SPA history fallback, frontend security headers, trusted proxy design and network egress restrictions.
 
@@ -111,14 +128,14 @@ Production build, without deployment: `./scripts/build.sh`. Outputs are `backend
 
 ![Real Open Library metadata and provenance](docs/screenshots/book-live.png)
 
-Genuine local full-stack screenshot using live Open Library metadata retrieved on **2026-11-29**. Work `OL45804W` and edition `OL7353617M` remain distinct; the missing work publication date is labeled explicitly. All artwork is original CSS. Also captured: [live search](docs/screenshots/search-live.png), [mobile details](docs/screenshots/book-live-mobile.png). The earlier [synthetic fixture screenshot](docs/screenshots/book-fixture.png) remains clearly identified for deterministic test reference.
+Genuine local full-stack screenshot using live Open Library metadata stored on **2026-11-29** and reverified through the live application on **2026-12-01**. Work `OL45804W` and edition `OL7353617M` remain distinct; the missing work publication date is labeled explicitly. All artwork is original CSS. Also captured: [live search](docs/screenshots/search-live.png), [mobile details](docs/screenshots/book-live-mobile.png). The earlier [synthetic fixture screenshot](docs/screenshots/book-fixture.png) remains clearly identified for deterministic test reference.
 
 Open Library is a community catalog. Metadata is **source-supported**, not independently verified. Work dates may be absent even when search indexes have a first-publication year; the UI preserves that distinction. Only structured bibliographic facts are retained. No descriptions, covers, full book texts or lyrics are displayed or retained. Unrelated fields in upstream records are discarded.
 
 ## Limits and next milestone
 
-Caches and abuse controls are single-instance. Canonical data is an immutable snapshot; there is no refresh/version-history interface. ISBN lookup follows the provider's selected edition rather than enumerating all duplicate ISBN catalogue records. No artwork rights are assumed. There are no AI reports or music APIs. The operator must configure the Open Library contact and review registration/policy before regular public operation. There is no public deployment or project open-source license grant.
+Open Library caches and its request pacing are single-instance. Research admission, worker limits, leases and quotas persist in PostgreSQL. Canonical data remains a source snapshot; reports have immutable versions. ISBN lookup follows the provider's selected edition rather than enumerating all duplicate ISBN catalogue records. No artwork rights are assumed. Optional AI only orders eligible evidence; there are no Music APIs. The operator must configure the Open Library contact and review registration/policy before regular public operation. There is no public deployment or project open-source license grant.
 
-Week 2 is planned: PostgreSQL durable research jobs, evidence-grounded optional free-tier interpretations, facts-only fallback and report caching. No Week 2 endpoints or tables are created.
+Week 2 is implemented with external verification pending: the owner must confirm free-only Groq organization status and privately configure credentials before any live inference. Human semantic evaluation is also outstanding. Week 3 work is outside this change.
 
 See [architecture](docs/ARCHITECTURE.md), [decisions](docs/DECISIONS.md), [API](docs/API.md), [database](docs/DATABASE.md), [provider policy](docs/DATA_PROVIDERS.md), [threat model](docs/THREAT_MODEL.md), [roadmap](docs/ROADMAP.md), [release readiness](docs/RELEASE_READINESS.md) and [third-party notices](THIRD_PARTY_NOTICES.md).

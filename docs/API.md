@@ -1,4 +1,4 @@
-# API — Week 1
+# API
 
 Base `/api/v1`. JSON, UTC ISO-8601 timestamps, UUID canonical IDs. Public guest access. Responses use `Cache-Control: no-store`; provider caching is internal. Enable optional OpenAPI JSON with `OPENAPI_ENABLED=true`, then GET `/v3/api-docs` on Java's loopback port. Swagger UI is not included.
 
@@ -14,6 +14,18 @@ Candidates include workId, nullable editionId, title, authors, nullable firstPub
 
 Canonical details include id, workId, title, nullable firstPublication, retrievedAt, authors and editions. Edition facts include publicationDate, languages (provider three-letter codes), publishers, normalized isbn13 and retrievedAt. Missing values remain null or empty; clients explicitly label them. Source evidence can include JSON null to record an unavailable field, with attribution to the retrieved record.
 
-Errors use Problem Details with status/detail: 400 invalid input, 403 guest mutation protection, 404 absent resource, 405 unsupported method, 409 inconsistent work/edition relationship, 413 excessive/unbounded body, 429 application limit, 502 invalid/timed-out upstream, 503 upstream or local capacity pause, 500 unexpected internal failure. 429/503 and provider failures can include Retry-After. Internal exceptions, SQL, stack traces and credentials are not public error content.
+Errors use Problem Details with status/detail: 400 invalid input, 403 guest mutation protection, 404 absent resource, 405 unsupported method, 409 inconsistent work/edition relationship, 413 excessive/unbounded body, 422 report evidence bounds, 429 application limit, 502 invalid/timed-out upstream, 503 upstream or local capacity pause, 500 unexpected internal failure. 429/503 and provider failures can include Retry-After. Internal exceptions, SQL, stack traces and credentials are not public error content.
 
 Default application bounds: 60 requests/minute per direct IP, 12 in-flight API requests; at most four concurrent admitted provider calls. Do not trust X-Forwarded-For. Limits are single-instance and unsuitable as a complete distributed abuse defense. Test fixture profile uses a higher local request quota for deterministic browser repetition.
+
+## Week 2 endpoints
+
+All existing guest JSON/custom-header, direct-IP, size and CORS controls apply.
+
+- POST /api/v1/research: `{contentId: UUID, enrich: boolean}`; 202 for a new/active job, 200 for a cached report. Returns `{jobId,reportId,state,reused}`. No public provider, model, quota or worker overrides. Work scope, English, schema/prompt/validator version 1.
+- GET /api/v1/research/jobs/{id}: safe state, content ID, timestamps, completed report ID and failure category. Worker identity, leases and internal errors are excluded.
+- GET /api/v1/content/{id}/report: current non-withdrawn report or 404.
+- GET /api/v1/reports/{id}: immutable report version, generation mode, creation time, limitations and exact source-supported claims.
+- GET /api/v1/reports/{id}/sources: snapshot claims with their genuine source URL, retrieval time, category and policy.
+
+States: QUEUED → FETCHING → optional GENERATING → VALIDATING → COMPLETED; failures retry after five seconds, at most three acquisitions, then FAILED. Leases expire after 90 seconds. UI polls every two seconds only while active, pauses after status errors until explicit retry, and aborts on navigation. Reports use /reports/{uuid} shareable routes. New per-client requests are capped at five/hour; pending jobs at 20. Cache/admitted-job reuse precedes new-work limits. Admission uses a persisted salted client hash, not raw IP storage.

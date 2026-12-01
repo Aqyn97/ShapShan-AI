@@ -107,3 +107,47 @@ Only ShapShan AI's owned Java/Vite processes and dedicated Compose service were 
 ## Publication checks resumed — 2026-12-01
 
 The checkout and remote main still matched `e658ad6855d1d9340866f0d9c6bfd490d5eb1fcd`; only this reviewed release evidence and opt-in harness were pending. The November 29 live and deterministic verification results above were preserved, not relabeled as new runs. Rechecked the complete change set, wrapper integrity, repository artifact policy, whitespace and contact privacy before publication. The contact remained solely in ignored local configuration with 0600 permissions and was absent from tracked/non-ignored files and local logs/results. Both application ports were closed; Docker Desktop was stopped. No development volume deletion was performed. Repository ownership and private visibility were confirmed again. The newly pushed commit's hosted workflow is checked separately from the baseline run.
+
+# Week 2 implementation verification — 2026-12-01
+
+Status: **Week 2 implemented with external verification pending.** Deterministic checks and live non-AI provider verification passed; no live AI success is claimed. Publication is recorded separately after push. Week 1 baseline `ee8f95de4a65128d6cb4fcd76953868e4f6ea0c5` passed unchanged verification before implementation: 40 backend unit/provider tests, 11 PostgreSQL integration tests, 9 frontend tests and 18 browser cases.
+
+Checklist:
+- [x] Inspect baseline, conventions, source policies and official provider documentation.
+- [x] Add forward-only V2 migration, durable admission/acquisition, leases/fencing and immutable reports/claims.
+- [x] Add facts-only pipeline, eligible contextual evidence, optional exact-ID Wikidata and original curated identity explanations.
+- [x] Add disabled-by-default Groq structured ID selection, local validator and persistent quotas.
+- [x] Add research UI, controlled polling and shareable source-linked reports.
+- [x] Add 40 distinct synthetic evaluation cases and new unit/integration/browser regressions.
+- [x] Migration-on-existing-data check and genuine live screenshots; final suite results recorded below.
+- [x] Complete focused engineering review and privacy/diff checks.
+- [ ] Publish the verified checkpoint and inspect hosted CI.
+- [ ] Live Groq: owner free-only confirmation and privately configured key; no live attempt has been made.
+
+Observed deterministic workload: 100 equivalent concurrent submissions through a 20-thread local pool returned one job; 8 competing acquisition callers returned one lease; 100 quota reservation callers yielded one reservation. These are controlled local tests on the existing ARM64 MacBook and PostgreSQL 17.12, not a production capacity benchmark. Initial migration failure (the existing multi-column source constraint is named sources_check) was corrected in V2 after inspecting the untouched Week 1 schema. No applied Week 1 migration was edited or database reset.
+
+Review corrections: final transaction-time lease/fence recheck prevents publication if a lease expires mid-transaction; a delayed-publication PostgreSQL regression verifies rollback. Withdrawal changes future request identity. Existing cached reports and active jobs are reused before admission limits. Structured classifications render actual JSON values rather than object placeholders. API/model endpoints remain fixed or validated; no prompts, API keys or operator contact are exposed.
+
+## Live normal-stack observations — 2026-12-01
+
+V2 upgraded the preserved Week 1 development database without resetting data. Work OL45804W, edition OL7353617M and canonical UUID 05c15b79-aa37-48be-ab36-ba049f9dfd0b were retained. The controlled live smoke returned title HTTP 200 (10 matches), author HTTP 200 (274 matches) and ISBN HTTP 200 (one match). Real UI selection and repeated selection retained the canonical ID and five source records.
+
+Exact-ID Wikidata enrichment matched Q2320903 and retained P31/P136/P577 structured statements with qualifiers and references. The final facts-only report 242c062b-1e82-442b-ac47-aecaf9962e1b (version 2 after stable fingerprint normalization) contains 17 facts: 13 existing bibliographic values, one original curated identity explanation and three Wikidata classification fields. Reload and explicit repeat reused the published report. Open Library facts remain excluded from inference. No live Groq request was made.
+
+Captured and visually inspected research-live-desktop.png (1280×800), research-live-tablet.png (768×1024) and research-live-mobile.png (390×844): no horizontal overflow, zero axe violations, original CSS artwork and no remote cover images. Existing live discovery/detail screenshots were recaptured on this date. Browser requests remained same-origin. Original metadata retrieval timestamps are retained.
+
+Separate skeptical engineering review by the implementing agent (not independent human approval): corrected material medium issues in end-of-transaction lease expiry, frozen report headers and polling after network errors; PostgreSQL/frontend regressions cover the corrections. Deprecated Wikidata identity statements are now rejected, and Retry-After HTTP dates use the shared parser. Reviewed cross-content keys, immutability, admission/queue limits, UNKNOWN reservation retention, outbound endpoints, source eligibility and redaction. Additional regressions verify persistent daily quota boundaries, recovery through new service instances, withdrawal, no-context fallback and safe public job DTOs.
+
+Further review corrected a material medium deduplication edge case when context collection updates the job snapshot: active collection is now reused before deriving a new request key, with a regression that adds edition evidence during collection. Fingerprints use canonical JSON and UTC timestamps; a timezone-change regression verifies stable identity. Strict AI parsing rejects trailing documents/prose. Research actions are keyed by book identity, and manually curated dates are labeled reviewed. No unresolved material finding is known; final verification remains the publication gate.
+
+## Final verification and operational state — 2026-12-01
+
+`./scripts/verify.sh` passed on the reviewed runtime: wrapper integrity; backend unit/provider and real PostgreSQL tests; locked npm install; TypeScript; ESLint; Vitest; production build; all 24 browser cases; repository policy; whitespace. After refining evaluation scenarios and adding key-redaction/unsafe-model-output regressions, backend `./mvnw -B -ntp verify` passed again: **96 unit/provider tests and 31 PostgreSQL integration tests**, zero failures/errors/skips. Frontend: **13 tests passed**. Browser: **24 passed** across desktop, tablet and mobile. `npm run format:check` passed. The intentional server-error fixture emits a safe RuntimeException category while verifying generic public errors; this is not a suite failure.
+
+All 40 synthetic contract cases passed with explicit agent-reviewed scenarios, scoped allowed IDs and expected outcomes. Eight accepted selections/abstentions and 32 malformed/unsafe outputs are contract checks, not a measured human accuracy score. Additional parser and relational tests cover trailing output, unknown IDs, cross-content claims, no-context fallback, immutable versions, rollback, daily quota persistence and restart recovery. One hundred equivalent submissions returned one job; eight acquisition contenders returned one lease; one hundred quota contenders returned one reservation. Local concurrency is not a production benchmark.
+
+No unresolved critical, high or material medium finding remained after the separate review and regressions. Residual limits: no human semantic evaluation or live Groq quality/usage result; optional AI orders evidence rather than writing literary prose; sparse catalog facts remain sparse; Wikidata request pacing/backoff is process-local and cached statements have no automatic refresh; guest quotas are not complete bot protection; operations require manual review of failed work and withdrawal; no production deployment or penetration-test claim.
+
+Private-value comparisons against all tracked/non-ignored files and local logs/results found no operator contact or key leaks. The contact remains exclusively in ignored .env with 0600 permissions; Git author/committer identities do not contain that contact. No Groq key is configured and free-only owner confirmation is still absent. The normal development database has **zero AI reservations**, two immutable report versions and one canonical record for OL45804W. No live inference, billing change or paid fallback was used. Generic repository scanning now also checks Groq key patterns.
+
+Owned Java/Vite processes were stopped, then only Compose project shapshan-ai's database service was stopped; its development volume is preserved. Disposable test containers were cleaned by their harnesses. No unrelated project, Music integration, repository visibility or public deployment changed. Week 3 can build on the verified deterministic foundation after owner review; full Week 2 live acceptance still requires confirmed free-only credentials, a bounded real inference with actual usage/output review and cache verification.

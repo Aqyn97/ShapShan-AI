@@ -59,7 +59,11 @@ try {
   for (const source of sources) {
     assert.match(
       source.url,
-      /^https:\/\/openlibrary\.org\/(works|books|authors)\/OL\d+[WMA]$/,
+      source.provider === "WIKIDATA"
+        ? /^https:\/\/www\.wikidata\.org\/wiki\/Q\d+$/
+        : source.provider === "CURATED"
+          ? /^https:\/\/openlibrary\.org\/dev\/docs\/api\/books$/
+          : /^https:\/\/openlibrary\.org\/(works|books|authors)\/OL\d+[WMA]$/,
     );
     assert.ok(Number.isFinite(Date.parse(source.retrievedAt)));
     assert.ok(source.evidence.length > 0);

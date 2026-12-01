@@ -16,6 +16,7 @@ class Fixture(BaseHTTPRequestHandler):
             else:
                 result = {"numFound": 1, "docs": [{"key": "/works/OL1W", "title": "Fixture Book", "author_name": ["Fixture Author"], "first_publish_year": 2001, "edition_count": 1}]}
         elif parsed.path == "/works/OL1W.json": result = WORK
+        elif parsed.path == "/works/OL45804W.json": result = {"key":"/works/OL45804W","title":"AI Fixture Book"}
         elif parsed.path == "/authors/OL2A.json": result = {"key": "/authors/OL2A", "name": "Fixture Author"}
         elif parsed.path in ("/isbn/9780306406157.json", "/books/OL3M.json"): result = EDITION
         else:

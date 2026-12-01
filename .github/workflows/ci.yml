@@ -1,4 +1,4 @@
-name: Week 1 verification
+name: Application verification
 on:
   push:
     branches: [main]

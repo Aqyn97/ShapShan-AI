@@ -119,3 +119,76 @@ test("actual backend: empty query result and invalid ISBN remain distinct", asyn
   await page.goto("/search?mode=ISBN&q=123");
   await expect(page.getByRole("alert")).toContainText("valid ISBN");
 });
+
+test("actual durable research publishes facts-only report and reuses it after reload", async ({
+  page,
+}, testInfo) => {
+  await page.goto("/search?mode=TITLE&q=Fixture");
+  await page
+    .getByRole("button", { name: "Explore Fixture Book", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Research this book", exact: true })
+    .click();
+  await page.waitForURL(/\/reports\/[0-9a-f-]+$/);
+  const url = page.url();
+  await expect(
+    page.getByText("Facts-only report", { exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "Source 1 · Inspect evidence" }),
+  ).toBeVisible();
+  const scan = await new AxeBuilder({ page }).analyze();
+  expect(scan.violations).toEqual([]);
+  if (process.env.CAPTURE_SCREENSHOTS === "1")
+    await page.screenshot({
+      path: `../docs/screenshots/research-fixture-${testInfo.project.name}.png`,
+      fullPage: true,
+    });
+  await page.reload();
+  await expect(
+    page.getByText("Facts-only report", { exact: true }),
+  ).toBeVisible();
+  await page.getByRole("link", { name: "Back to book", exact: true }).click();
+  await page
+    .getByRole("button", { name: "Research this book", exact: true })
+    .click();
+  await page.waitForURL(url);
+});
+
+test("actual backend: deterministic AI organization is labeled and cached", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const selected = await page.request.post("/api/v1/catalog/books/resolve", {
+    headers: { "X-ShapShan-Guest": "1" },
+    data: { workId: "OL45804W" },
+  });
+  expect(selected.status()).toBe(200);
+  const { id } = await selected.json();
+  await page.goto("/books/" + id);
+  await page
+    .getByRole("button", { name: "Try eligible AI organization" })
+    .click();
+  await page.waitForURL(/\/reports\/[0-9a-f-]+$/);
+  await expect(
+    page.getByText("AI-organized evidence · Java-rendered facts", {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(/Synthetic deterministic AI fixture; no live inference/),
+  ).toBeVisible();
+  const url = page.url();
+  await page.reload();
+  await expect(
+    page.getByText("AI-organized evidence · Java-rendered facts", {
+      exact: true,
+    }),
+  ).toBeVisible();
+  await page.goto("/books/" + id);
+  await page
+    .getByRole("button", { name: "Try eligible AI organization" })
+    .click();
+  await page.waitForURL(url);
+});

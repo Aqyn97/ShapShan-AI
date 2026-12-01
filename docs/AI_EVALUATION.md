@@ -1,5 +1,9 @@
-# AI evaluation — planned
+# Week 2 evaluation
 
-No AI evaluation results exist in Week 1 because no model is integrated.
+`evaluation/cases.jsonl` contains 40 distinct synthetic contract cases; normal Maven execution runs them through AiSelectionValidatorTest. Additional tests cover duplicate/non-string IDs, evidence eligibility, HTTP failures, quota concurrency and deterministic AI publication/cache reuse. Test output uses JUnit XML in target/surefire-reports and target/failsafe-reports. Command: `cd backend && ./mvnw verify`.
 
-Future acceptance needs a versioned, rights-reviewed book test set with exact work/edition identities, factual expected values, ambiguous titles, translations and unavailable evidence. Measure claim attribution, unsupported assertion rate, citation correctness, factual agreement and interpretation labeling. Test prompt injection, provider failures, free-tier exhaustion, deterministic facts-only fallback and report-cache invalidation. Record model/version, evidence timestamps, actual counts and manual reviewer disagreement. Do not invent benchmark scores or describe this plan as executed.
+Cases cover ordinary selection, abstention, sparse evidence, ambiguous identities, edition scopes, unknown/cross-content IDs, unsupported metadata, fabricated quotations, celebrity associations, injection, unsafe strings and schema/type violations. They are synthetic and not human-reviewed factual accuracy judgments. Invalid examples are never published. Local contract validity and reference isolation are measured; semantic source truth, useful literary coverage and independent human review are not inferred from citation presence.
+
+Live Groq evaluation is pending owner free-only confirmation and private credentials. No live-model token count or quality score is claimed. Optional AI organizes source values rather than creating free-text interpretations. Full release quality evaluation remains Week 4 work.
+
+Observed 2026-12-01: all 40 dataset contract cases passed (eight accepted selections/abstentions; 32 rejected outputs). The broader backend suite passed 96 unit/provider and 31 PostgreSQL integration tests. Human factual accuracy, literary usefulness and live provider token usage remain unmeasured. JUnit XML is the machine-readable result format; synthetic fixture token counts are not provider-reported live usage.

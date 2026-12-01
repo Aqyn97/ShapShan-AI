@@ -3,7 +3,7 @@
 import pathlib, re, subprocess, sys
 root = pathlib.Path(__file__).resolve().parents[1]
 files = subprocess.check_output(["git", "ls-files", "--cached", "--others", "--exclude-standard", "-z"], cwd=root).decode().split("\0")
-patterns = [re.compile(p) for p in [r"gh[pousr]_[A-Za-z0-9]{30,}", r"github_pat_[A-Za-z0-9_]{40,}", r"AKIA[A-Z0-9]{16}", r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----", r"sk-[A-Za-z0-9]{32,}"]]
+patterns = [re.compile(p) for p in [r"gh[pousr]_[A-Za-z0-9]{30,}", r"github_pat_[A-Za-z0-9_]{40,}", r"AKIA[A-Z0-9]{16}", r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----", r"sk-[A-Za-z0-9]{32,}", r"gsk_[A-Za-z0-9]{20,}"]]
 errors=[]
 for name in sorted(set(files)):
     if not name: continue

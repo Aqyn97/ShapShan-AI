@@ -190,7 +190,7 @@ public class OpenLibraryClient {
         nextRequest = System.currentTimeMillis() + config.interval().toMillis();
     }
 
-    static long retrySeconds(String header) {
+    public static long retrySeconds(String header) {
         if (header != null) {
             try {
                 return Math.max(1, Long.parseLong(header));

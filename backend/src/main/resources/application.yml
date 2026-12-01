@@ -46,3 +46,13 @@ provider:
   interval: 1s
   timeout: 5s
   max-bytes: 1048576
+ai:
+  enabled: ${AI_ENABLED:false}
+  free-only-confirmed: ${AI_FREE_ONLY_CONFIRMED:false}
+  api-key: ${GROQ_API_KEY:}
+  provider: groq
+  model: openai/gpt-oss-20b
+  connect-timeout: 3s
+  response-timeout: 8s
+  max-output-tokens: 1000
+  max-response-bytes: 65536

@@ -1,3 +1,4 @@
+import { ResearchAction, ResearchReportPage } from "./Research";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   Link,
@@ -485,11 +486,15 @@ function SourcePanel({ id }: { id: string }) {
         <details key={source.id}>
           <summary>
             <span>
-              {source.externalId.endsWith("A")
-                ? "Author record"
-                : source.externalId.endsWith("M")
-                  ? "Edition record"
-                  : "Work record"}{" "}
+              {source.provider === "CURATED"
+                ? "Manually curated context"
+                : source.provider === "WIKIDATA"
+                  ? "Wikidata record"
+                  : source.externalId.endsWith("A")
+                    ? "Author record"
+                    : source.externalId.endsWith("M")
+                      ? "Edition record"
+                      : "Work record"}{" "}
               · {source.externalId}
             </span>
           </summary>
@@ -499,9 +504,15 @@ function SourcePanel({ id }: { id: string }) {
             target="_blank"
             rel="noreferrer"
           >
-            View on Open Library <ExternalLink size={14} />
+            {source.provider === "OPEN_LIBRARY"
+              ? "View on Open Library"
+              : "View source documentation"}{" "}
+            <ExternalLink size={14} />
           </a>
-          <p className="small-label">Retrieved {date(source.retrievedAt)}</p>
+          <p className="small-label">
+            {source.provider === "CURATED" ? "Reviewed" : "Retrieved"}{" "}
+            {date(source.retrievedAt)}
+          </p>
           <dl className="evidence-list">
             {source.evidence.map((e) => (
               <div key={e.field}>
@@ -640,6 +651,7 @@ function Details() {
         ))}
       </section>
       <SourcePanel id={id} />
+      <ResearchAction key={id} contentId={id} />
       <section className="future-strip small">
         <div>
           <span className="eyebrow">A FUTURE CHAPTER</span>
@@ -659,7 +671,7 @@ const supporting = {
     lead: "ShapShan AI helps you understand content before investing your time.",
     paragraphs: [
       "Our first chapter is book discovery: real bibliographic metadata, distinct work and edition identities, and a visible source trail. Music discovery and evidence-grounded AI interpretations are planned.",
-      "Built by Tulegen Yerassyl at SDU University, Kazakhstan. Public guest access requires no account. The current application makes no AI inference calls.",
+      "Built by Tulegen Yerassyl at SDU University, Kazakhstan. Public guest access requires no account. Optional AI organization is disabled by default. When an operator enables it on a confirmed free-only account, only eligible contextual evidence is sent to Groq; search queries are not sent to a model.",
     ],
   },
   methodology: {
@@ -676,7 +688,7 @@ const supporting = {
     lead: "We collect only what this discovery experience needs.",
     paragraphs: [
       "Your search query, optional author and search mode are sent to our Java backend and to Open Library when a cached response is unavailable. Search terms appear in the browser URL and may remain in browser history. Avoid entering sensitive personal information.",
-      "Queries are kept in bounded in-memory caches for up to 10 minutes. The backend uses the direct connection IP for temporary abuse prevention, for up to two minutes of inactivity. We do not trust forwarded IP headers or log raw search terms. No analytics, advertising cookies or user accounts are implemented.",
+      "Queries are kept in bounded in-memory caches for up to 10 minutes. The backend uses the direct connection IP for temporary abuse prevention, for up to two minutes of inactivity. We do not trust forwarded IP headers or log raw search terms. No analytics, advertising cookies or user accounts are implemented. Research admission uses a salted hash of the direct client address for persistent hourly limits. If optional free-only inference is enabled, eligible evidence may be processed by Groq under its data policy; raw prompts and model responses are not retained by ShapShan.",
       "Selecting a result saves factual book and author metadata and its provenance in PostgreSQL, without a user profile. Records currently remain until the operator removes the dedicated development database. Open Library processes requests under its own policies. This is a local development application; no public deployment is claimed.",
     ],
   },
@@ -741,6 +753,7 @@ export function App() {
           <Route path="/" element={<Home />} />
           <Route path="/search" element={<Results />} />
           <Route path="/books/:id" element={<Details />} />
+          <Route path="/reports/:id" element={<ResearchReportPage />} />
           <Route path="/about" element={<Supporting page="about" />} />
           <Route
             path="/methodology"

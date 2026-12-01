@@ -20,6 +20,14 @@ Local topology is one PostgreSQL container plus host Java and Vite processes. Po
 
 Production target (not deployed): static frontend and API behind a single HTTPS origin, `/api` reverse proxy and SPA history fallback. No CORS is enabled. Bind and forwarding trust must be explicitly reviewed for any future container/reverse proxy deployment. Restrict network egress at the deployment boundary to the provider and required infrastructure; the current application also validates the provider origin and redirect paths.
 
-## Planned, not implemented
+## Week 1 design context
 
-Week 2 introduces PostgreSQL durable research jobs, report persistence and claim-level evidence. Optional free-tier AI consumes curated evidence; factual metadata remains deterministic. No Redis, queue broker, vector database, Python service, microservice or paid fallback is planned for this milestone.
+The Week 1 plan anticipated PostgreSQL durable research jobs, report persistence and claim-level evidence; these are implemented in Week 2 below. Optional free-tier AI consumes curated evidence; factual metadata remains deterministic. No Redis, queue broker, vector database, Python service, microservice or paid fallback is planned for this milestone.
+
+## Week 2 research implementation
+
+The research package adds a PostgreSQL durable queue, immutable evidence snapshots, reports, claims and a persistent quota ledger. Two bounded worker threads poll every second. PostgreSQL admission/acquisition locks coordinate multiple application instances; SKIP LOCKED selects queued work. No network request occurs inside a research database transaction. Context collection, optional AI selection and local validation precede atomic publication. Java renders factual values; AI can only select/reorder eligible snapshot IDs. No free-text literary interpretation or generated summary is supported.
+
+Facts-only reports work without credentials. Wikidata is optional and disabled by default. Two original curated work/edition explanations are explicitly agent-reviewed, not independent human semantic approval. The fixture profile provides a synthetic AI selector only for disposable browser verification. The normal profile has no synthetic inference fallback.
+
+Snapshot fingerprints use canonical JSON with UTC instants and explicit scope/language/schema/prompt/validator/model markers, independent of the host timezone. No literary narrative is generated: AI may organize eligible evidence IDs only.

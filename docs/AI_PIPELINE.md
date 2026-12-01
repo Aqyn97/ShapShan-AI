@@ -1,5 +1,13 @@
-# AI pipeline — planned
+# Week 2 research pipeline
 
-Week 1 performs **no inference**, sends no queries to an LLM, holds no AI keys and incurs no AI inference cost.
+Explicit submission → atomic admission/snapshot → durable queue → leased context collection → immutable input snapshot → optional reserved AI selection → local validation → atomic publication/current pointer.
 
-Week 2 design: exact content selection → durable PostgreSQL research job → approved factual evidence retrieval → bounded optional free-tier inference → claim/evidence validation → persistent report. Clearly separate sourced facts, attributed claims and AI interpretations. Provider unavailability, exhausted free limits or unsupported evidence must return a facts-only result. Never use paid fallback. Treat source text as untrusted data and reject instructions embedded in evidence. Do not create job/report tables or endpoints until implementation begins.
+Facts-only mode is mandatory and works with no key. AI_ENABLED=false by default. The only approved model is openai/gpt-oss-20b at the fixed Groq chat-completions endpoint. AI_FREE_ONLY_CONFIRMED must be explicitly true and GROQ_API_KEY privately configured. No paid/model/provider fallback exists. AI and Wikidata are independent optional capabilities.
+
+Java owns all facts and citations. The model can only select/order allowed contextual evidence UUIDs; no quotes, plots, themes, prose, URLs or metadata proposals are accepted. The output has exactly one evidenceIds array, at most 20 unique eligible IDs. Bibliographic storage eligibility alone never grants inference eligibility. Unknown IDs, duplicates, unsafe/schema-changing fields and invalid JSON fall back to facts-only. This constrains unsupported output; it does not guarantee source truth.
+
+Two workers, one reserved AI request at a time, one AI reservation per job, 20 per UTC day, at least one minute between reservations, 20 pending jobs, five new jobs/client/hour. Input is conservatively estimated at 4000 tokens and the complete encoded request is capped at 3500 UTF-8 bytes; output maximum 1000 tokens, response 64 KiB, connect timeout 3 seconds and response timeout 8 seconds. These limits may only be reduced via typed approved configuration. Provider reported token usage is reconciled when available. UNKNOWN calls continue counting; neither timeout nor crash triggers a second inference for that job. Retry-After pauses persist in PostgreSQL. No raw prompt or provider response is stored.
+
+Lease recovery is bounded to three acquisitions. No network call holds a database lock. Source fetching can repeat; external AI execution is not claimed exactly-once. Report, claim and snapshot history is immutable. Facts-only reports can be explicitly enriched after the hourly cooldown; old reports remain readable. New inference never starts just because a report is opened.
+
+Published headers are read from the immutable evidence snapshot, so later canonical corrections do not rewrite report history. Network errors pause frontend job polling until an explicit status retry. Terminal failed facts requests keep their deduplication identity; the explicit hourly enrichment action offers a new bounded attempt, or an operator can investigate the recorded safe failure. No guest deletion/reset endpoint exists.

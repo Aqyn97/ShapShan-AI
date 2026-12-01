@@ -11,3 +11,10 @@
 9. **No deployment.** Vite proxies to loopback Java locally. CI performs deterministic verification only.
 
 Sources verified on 2026-11-29: [Boot 4.1 requirements](https://docs.spring.io/spring-boot/4.1/system-requirements.html), [Boot 3.5 end of OSS support](https://spring.io/blog/2026/06/25/spring-boot-3-5-16-available-now/), [Springdoc](https://springdoc.org/), [Vite requirements](https://vite.dev/guide/), [Node releases](https://nodejs.org/en/about/previous-releases), [PostgreSQL support](https://www.postgresql.org/support/versioning/).
+
+## Week 2 decisions — 2026-12-01
+
+- PostgreSQL queue avoids another broker and survives application restarts. Delivery is at least once for local processing; fencing and atomic unique publication prevent stale/double reports. External inference is not exactly once: ambiguous calls stay charged to the local ledger and are never automatically repeated.
+- Work-level reports aggregate the selected work's persisted editions. Snapshot fingerprints include eligible evidence values, IDs, categories, policy and retrieval times plus schema/prompt/validation versions. Enrichment requests have an hourly cooldown identity; cached compatible AI-organized reports are reused. No page load triggers inference.
+- Groq `openai/gpt-oss-20b` was selected from official model/structured-output documentation on 2026-12-01. The output contract is evidence IDs only, with local unknown-field/type/duplicate/membership checks. This permits semantic preservation by rendering original values and omits unreliable free-text fields.
+- Local limits do not prove the provider account is free. Both AI_ENABLED and AI_FREE_ONLY_CONFIRMED plus a privately configured GROQ_API_KEY are required. No account upgrade, payment setup, alternate model or paid fallback is implemented. Actual live model verification remains pending owner configuration.
