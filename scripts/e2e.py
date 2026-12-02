@@ -22,7 +22,7 @@ try:
         time.sleep(1)
     else: raise RuntimeError("PostgreSQL did not become ready")
     processes.append(subprocess.Popen([sys.executable, str(ROOT / "scripts/provider-fixture.py")]))
-    env.update(SPRING_DATASOURCE_URL="jdbc:postgresql://127.0.0.1:55433/shapshan", SPRING_DATASOURCE_USERNAME="shapshan", SPRING_DATASOURCE_PASSWORD=env["POSTGRES_PASSWORD"], SERVER_PORT="8081", FRONTEND_PORT="5173", DB_PORT="55433", POSTGRES_USER="shapshan", POSTGRES_DB="shapshan", SPRING_PROFILES_ACTIVE="fixture", PROVIDER_BASE_URL="http://127.0.0.1:18082", PROVIDER_INTERVAL="10ms", GUEST_REQUESTS_PER_MINUTE="600")
+    env.update(SPRING_DATASOURCE_URL="jdbc:postgresql://127.0.0.1:55433/shapshan", SPRING_DATASOURCE_USERNAME="shapshan", SPRING_DATASOURCE_PASSWORD=env["POSTGRES_PASSWORD"], SERVER_PORT="8081", FRONTEND_PORT="5173", DB_PORT="55433", POSTGRES_USER="shapshan", POSTGRES_DB="shapshan", SPRING_PROFILES_ACTIVE="fixture", PROVIDER_BASE_URL="http://127.0.0.1:18082", PROVIDER_INTERVAL="10ms", GUEST_REQUESTS_PER_MINUTE="600", MUSICBRAINZ_BASE_URL="http://127.0.0.1:18082/ws/2/", MUSICBRAINZ_INTERVAL="10ms")
     (ROOT/".local").mkdir(exist_ok=True)
     log = (ROOT/".local/fixture-backend.log").open("w")
     processes.append(subprocess.Popen(["java", "-Xmx384m", "-jar", str(ROOT/"backend/target/shapshan-api-0.1.0.jar")], env=env, stdout=log, stderr=subprocess.STDOUT))

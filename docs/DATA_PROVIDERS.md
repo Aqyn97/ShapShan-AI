@@ -27,7 +27,7 @@ Canonical snapshots persist locally until an explicit operator database removal;
 
 Case is preserved. Search size defaults to 20, maximum 40; page is 1–100; each query/author is at most 200 characters. Cache entries include only normalized eligible DTOs, never transient errors. Caffeine atomic loads prevent duplicate concurrent loads for one key. Empty search results are successful cacheable responses. A cache hit can serve during an outage; uncached operations return an understandable failure. Already persisted details and sources require no provider access. Resolution still needs provider metadata on a cache miss, even for an existing work.
 
-MusicBrainz is not integrated. The optional Week 2 Groq integration is described below.
+MusicBrainz is integrated in Week 3 under the separate core-field policy below. The optional Week 2 Groq integration remains shared.
 
 ## Live compatibility observation — 2026-11-29
 
@@ -50,3 +50,26 @@ Owner-confirmed Free plan; the privately configured key's authenticated model li
 Three actual canonical works have eligible context: Fantastic Mr Fox OL45804W ↔ Wikidata Q2320903 (four contextual/classification fields); The Left Hand of Darkness OL59800W ↔ Q2008211 (four fields); 1984 OL1168083W ↔ Q208460 (five fields). Exact P648 identities were checked; no title-based merge was used. Pride and Prejudice OL66554W received no exact enrichment and was skipped for AI evidence rather than assigned a guessed match. Curated work/edition explanations remain original agent-reviewed wording, not human literary evaluation.
 
 Live acceptance on 2026-12-02: authenticated model availability was rechecked and the second controlled inference selected four eligible records. The campaign used two requests total (one abstention, one AI-organized report), with provider-reported totals 1256 and 1702 tokens. Owner-confirmed Free status is not represented as an independent billing audit. No upgrade, billing change, paid fallback or permission expansion occurred. The exact-source policy and metadata/artwork restrictions remain unchanged.
+
+## MusicBrainz field policy and API review — 2026-12-02
+
+Official references reviewed: [API](https://musicbrainz.org/doc/MusicBrainz_API), [search](https://musicbrainz.org/doc/MusicBrainz_API/Search), [rate limiting](https://musicbrainz.org/doc/MusicBrainz_API/Rate_Limiting), [data licenses](https://musicbrainz.org/doc/About/Data_License), [database](https://musicbrainz.org/doc/MusicBrainz_Database), [recording](https://musicbrainz.org/doc/Recording), [work](https://musicbrainz.org/doc/Work), [artist credits](https://musicbrainz.org/doc/Artist_Credits), [relationships](https://musicbrainz.org/doc/Relationships), [genre](https://musicbrainz.org/doc/Genre). The Work page initially returned 429 to the documentation reader; a later paced read succeeded. This is distinct from live API verification. Data remains community-maintained and source-supported.
+
+| Field family | Retention/publication/inference decision |
+| --- | --- |
+| Recording MBID/title/duration/disambiguation; ordered artist identity/credited names/join phrases | Core CC0 normalized snapshots; publish with provenance; bibliographic fields excluded from inference |
+| Work identity/title/performance qualifiers; release identity/title/partial date; release-group identity/title/type | Core CC0; preserve separate entity identities and scope; publish; excluded from inference |
+| Allowlisted composer/lyricist/writer and recording/release production/performance relationships | Core CC0, retain exact scope, type ID, direction, credited text, attributes/values/credits and dates; publish. Only eligible composition writing and recording production context can enter inference; release credits excluded |
+| Original recording/composition identity explanation | Original project-authored agent-reviewed context for one exact selected recording, policy CURATED_MUSIC_ORIGINAL_2026_12_02; publish/eligible context; no independent human/music-history approval |
+| Community tags/genre associations, ratings, annotations, derived statistics/search score | Supplementary or unsuitable for this policy: not retained, published or processed by AI. No genre inference from artist/title |
+| External URLs, artwork, audio, lyrics | Not retrieved or displayed. Original CSS vinyl art only |
+
+Core policy ID: `MUSICBRAINZ_CORE_CC0_2026_12_02`. Provenance retains provider, typed external ID, canonical entity URL, retrieval instant, field value, eligibility category and relationship scope. Full upstream JSON is not persisted. Linked entities are represented by their canonical entity source URL even when read embedded in a recording/release lookup.
+
+Fixed origin https://musicbrainz.org/ws/2/, JSON `fmt=json`. Recording search uses literal `recording:"title" AND artist:"artist"`, limit/offset. Recording lookup includes space-separated `artist-credits releases release-groups work-rels work-level-rels artist-rels`; decoded spaces are required separators. Release detail includes `release-groups artist-rels`. Actual observations confirmed nested work composer/lyricist relations without work-recursion. Lookup-linked entity lists can themselves be limited to 25 by MusicBrainz; sampled lists do not establish earliest release.
+
+Reuse private OPEN_LIBRARY_USER_AGENT as the identifiable operator contact, with optional private MUSICBRAINZ_USER_AGENT override. No real contact is included in repository files. Shared Music limiter: one request/second, two admitted callers, five-second request timeout, 1 MiB response, JSON depth 30; no automatic retry or redirects. 429/503 publish a shared Retry-After pause; waiting callers recheck it before admission. Other invalid/timeout responses return 502. An optional sampled-release failure retains valid recording core data with an explicit coverage limitation; normalized partial snapshots cache for one hour.
+
+Search cache: normalized title/artist/page/size, 500 entries, ten minutes. Recording cache: exact MBID, 200 entries, one hour. Identical loads coalesce; errors are not successful cache values. No N+1 discovery lookup. Selected collection caps 12 artist credits, three compositions, five releases, two release HTTP details, 20 allowlisted credits/entity and 30 total. Excess or absent coverage is labeled. Attributes are bounded; malformed typed optional collections fail closed.
+
+[Wikidata P4404](https://www.wikidata.org/wiki/Property:P4404) was investigated as a recording identifier. Song/composition items and recording-qualified statements can differ in scope. Music automatic Wikidata matching is deferred because this milestone does not have a verified unambiguous item-selection contract; title matching is prohibited. Existing exact-P648 book enrichment is unchanged. No Music genre/award/mood enrichment is claimed.

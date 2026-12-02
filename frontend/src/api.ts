@@ -24,6 +24,7 @@ export interface Edition {
   retrievedAt: string;
 }
 export interface Book {
+  contentType?: "BOOK";
   id: string;
   workId: string;
   title: string;

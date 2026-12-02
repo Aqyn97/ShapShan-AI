@@ -27,3 +27,15 @@ New tables: research_control (persistent admission salt and provider pause), res
 Queue/lease/client-time indexes support acquisition, recovery and hourly admission. Quota timestamps support UTC-day accounting. Publication locks the job and canonical content, inserts the report and claims, updates the current pointer, then rechecks fence/worker/expiry before marking complete; any failure rolls back everything. Historical versions remain readable while a newer version is generated.
 
 Administrative withdrawal is direct operator SQL, never a guest endpoint: insert a reason into research_withdrawals and revoke evidence publication eligibility where necessary. Withdrawn reports return 404; withdrawal count changes future submission identity. Do not delete immutable history. The operator must review evidence before authorizing regeneration.
+
+## Week 3 forward migration V3 — 2026-12-02
+
+V1/V2 are unchanged. V3 adds `content_type` and a unique nullable `recording_mbid` to the existing root, permits null `work_id` only for MUSIC, and checks mutually exclusive provider identities. A trigger prevents category/provider identity mutation. Existing UUIDs remain unchanged. BOOK-only composite foreign keys protect editions and author relationships.
+
+Sources are unique by `(content_id,provider,external_id)` and reference the root category. Typed Music external IDs are `recording:MBID`, `work:MBID`, `release:MBID`, `release-group:MBID`; exact HTTPS URL/policy checks and a linked-entity trigger prevent foreign-source attachment. Existing book source policies remain valid. Source identities cannot move between content records.
+
+New tables: `music_recordings`, `music_artists`, `music_artist_credits`, `music_works`, `music_release_groups`, `music_releases`, `music_credits`. Artists and release groups have distinct provider identities; credited names, release/group titles and relationship qualifiers remain in the selected recording's source snapshot. Credits reference their exact recording/work/release using composite FKs and exclusive scope checks. A trigger checks source identity against the credit's scope. Release-level production is never converted to recording production. Partial dates remain strings, validated as year/year-month/date by Java; no January 1 placeholder is created.
+
+Music selection uses `INSERT ... ON CONFLICT(recording_mbid) DO NOTHING`, then locks the winning canonical row. The complete new metadata/provenance transaction rolls back together. Existing recording snapshots are reused. Artist inserts use sorted UUID order to avoid lock-order deadlocks. Five bounded detail queries avoid contributor N+1 reads. Research tables, immutable-history triggers, end-of-transaction lease check and cross-content composite FKs are unchanged.
+
+Disposable tests exercise fresh, actual V1 and representative V2 upgrades, including byte-equivalent historical report/snapshot/job/claim/reservation rows. See RELEASE_READINESS.md for the separate preserved-development backup and migration evidence.

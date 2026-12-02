@@ -3,13 +3,26 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 import json
+from pathlib import Path
+MUSIC = json.loads(Path(__file__).with_name("music-fixtures.json").read_text())
 
 WORK = {"key": "/works/OL1W", "title": "Fixture Book", "first_publish_date": "2001", "authors": [{"author": {"key": "/authors/OL2A"}}]}
 EDITION = {"key": "/books/OL3M", "title": "Fixture Edition", "publish_date": "2002", "works": [{"key": "/works/OL1W"}], "languages": [{"key": "/languages/eng"}], "publishers": ["Synthetic Press"], "isbn_10": ["0306406152"], "isbn_13": ["9780306406157"]}
 class Fixture(BaseHTTPRequestHandler):
     def do_GET(self):
         parsed = urlparse(self.path)
-        if parsed.path == "/search.json":
+        if parsed.path == "/ws/2/recording":
+            query = parse_qs(parsed.query).get("query", [""])[0]
+            if "empty" in query:
+                result = {"count": 0, "recordings": []}
+            elif "unavailable" in query:
+                self.send_response(503); self.send_header("Retry-After", "1"); self.end_headers(); return
+            else: result = MUSIC["search"]
+        elif parsed.path == "/ws/2/recording/" + MUSIC["recording"]["id"]: result = MUSIC["recording"]
+        elif parsed.path == "/ws/2/recording/" + MUSIC["cover"]["id"]: result = MUSIC["cover"]
+        elif parsed.path == "/ws/2/release/" + MUSIC["release1"]["id"]: result = MUSIC["release1"]
+        elif parsed.path == "/ws/2/release/" + MUSIC["release2"]["id"]: result = MUSIC["release2"]
+        elif parsed.path == "/search.json":
             query = parse_qs(parsed.query)
             if query.get("title") == ["empty"]:
                 result = {"numFound": 0, "docs": []}

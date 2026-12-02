@@ -156,7 +156,8 @@ class ResearchIT {
     void deterministicAiOrganizationUsesOnlyEligibleSnapshotAndCaches() {
         UUID source = UUID.randomUUID(), evidence = UUID.randomUUID();
         db.update(
-                "INSERT INTO sources VALUES"
+                "INSERT INTO sources(id,content_id,provider,external_id,url,retrieved_at,policy)"
+                    + " VALUES"
                     + " (?,?,'WIKIDATA','Q123','https://www.wikidata.org/wiki/Q123',now(),'WIKIDATA_CC0_2026_12_01')",
                 source,
                 content);
@@ -520,7 +521,8 @@ class ResearchIT {
     void unsafeModelSelectionFallsBackWithoutPublishingForeignReferencesOrRetrying() {
         UUID source = UUID.randomUUID(), evidence = UUID.randomUUID(), foreign = UUID.randomUUID();
         db.update(
-                "INSERT INTO sources VALUES"
+                "INSERT INTO sources(id,content_id,provider,external_id,url,retrieved_at,policy)"
+                    + " VALUES"
                     + " (?,?,'WIKIDATA','Q123','https://www.wikidata.org/wiki/Q123',now(),'WIKIDATA_CC0_2026_12_01')",
                 source,
                 content);

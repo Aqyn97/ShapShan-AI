@@ -34,4 +34,8 @@ public interface ResearchAiProvider {
     boolean enabled();
 
     Output select(List<ResearchStore.Fact> evidence);
+
+    default Output select(List<ResearchStore.Fact> evidence, String contentType) {
+        return select(evidence);
+    }
 }

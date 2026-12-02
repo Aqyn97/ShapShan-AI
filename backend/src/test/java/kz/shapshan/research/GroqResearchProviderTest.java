@@ -213,4 +213,58 @@ class GroqResearchProviderTest {
         assertThat(new ResearchAiProvider.ProviderFailure(408).rejected()).isFalse();
         assertThat(new ResearchAiProvider.ProviderFailure(500).rejected()).isFalse();
     }
+
+    @Test
+    void musicUsesScopedPromptAndPreservesCompleteEligibleValuesWithinBudget() throws Exception {
+        var facts =
+                java.util.stream.IntStream.range(0, 4)
+                        .mapToObj(
+                                i ->
+                                        new ResearchStore.Fact(
+                                                UUID.randomUUID(),
+                                                "credit."
+                                                        + (i < 2 ? "RECORDING" : "WORK")
+                                                        + "."
+                                                        + i,
+                                                Map.of(
+                                                        "scope",
+                                                        i < 2 ? "RECORDING" : "WORK",
+                                                        "entityId",
+                                                        UUID.randomUUID().toString(),
+                                                        "artistName",
+                                                        "Synthetic artist",
+                                                        "role",
+                                                        i < 2 ? "producer" : "composer",
+                                                        "attributes",
+                                                        List.of("synthetic qualifier")),
+                                                "https://musicbrainz.org/recording/11111111-1111-4111-8111-111111111111",
+                                                "MUSICBRAINZ_CORE_CC0_2026_12_02",
+                                                java.time.Instant.EPOCH,
+                                                "CONTEXT",
+                                                true))
+                        .toList();
+        server.enqueue(
+                new MockResponse()
+                        .setHeader("Content-Type", "application/json")
+                        .setBody(
+                                "{\"choices\":[{\"message\":{\"content\":\"{\\\"evidenceIds\\\":[]}\"}}],\"usage\":{\"prompt_tokens\":100,\"completion_tokens\":10,\"total_tokens\":110}}"));
+        provider.select(facts, "MUSIC");
+        String encoded = server.takeRequest().getBody().readUtf8();
+        assertThat(encoded.getBytes(java.nio.charset.StandardCharsets.UTF_8).length)
+                .isLessThanOrEqualTo(3500);
+        var json = new JsonMapper();
+        var body = json.readTree(encoded);
+        assertThat(body.path("messages").path(0).path("content").asString())
+                .contains(
+                        "recording fact sheet",
+                        "composition",
+                        "No audio analysis",
+                        "untrusted data")
+                .doesNotContain("book fact sheet");
+        var sent = json.readTree(body.path("messages").path(1).path("content").asString());
+        for (int i = 0; i < 4; i++)
+            assertThat(sent.path(i).path("value"))
+                    .isEqualTo(json.valueToTree(facts.get(i).value()));
+        assertThat(server.getRequestCount()).isEqualTo(1);
+    }
 }

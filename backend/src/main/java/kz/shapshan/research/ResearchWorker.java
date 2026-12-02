@@ -15,6 +15,7 @@ import java.util.concurrent.*;
 public class ResearchWorker {
     private final CuratedContext curated;
     private final WikidataContext context;
+    private final MusicContext musicContext;
     private final ResearchAiProvider ai;
     private final AiQuota quota;
     private final EvidenceEligibility eligibility;
@@ -29,6 +30,7 @@ public class ResearchWorker {
     public ResearchWorker(
             CuratedContext curated,
             WikidataContext context,
+            MusicContext musicContext,
             ResearchAiProvider ai,
             AiQuota quota,
             EvidenceEligibility eligibility,
@@ -38,6 +40,7 @@ public class ResearchWorker {
             @Value("${research.workers-enabled:true}") boolean enabled) {
         this.curated = curated;
         this.context = context;
+        this.musicContext = musicContext;
         this.ai = ai;
         this.quota = quota;
         this.eligibility = eligibility;
@@ -66,8 +69,12 @@ public class ResearchWorker {
     void run(ResearchStore.Lease lease) {
         long started = System.nanoTime();
         try {
-            curated.enrich(lease.contentId());
-            context.enrich(lease.contentId());
+            String contentType = store.contentType(lease.contentId());
+            if (contentType.equals("MUSIC")) musicContext.enrich(lease.contentId());
+            else {
+                curated.enrich(lease.contentId());
+                context.enrich(lease.contentId());
+            }
             lease = store.refreshSnapshot(lease);
             var facts = store.facts(lease.snapshotId());
             var selected = facts.stream().map(ResearchStore.Fact::id).toList();
@@ -75,14 +82,22 @@ public class ResearchWorker {
             String limitation =
                     "No supported summary, themes or audience recommendations are available. Facts"
                             + " are source-supported, not independently verified.";
-            var allowed = eligibility.forInference(facts);
+            if (contentType.equals("MUSIC"))
+                limitation =
+                        "Mood, listening suggestions and song interpretation are unavailable"
+                            + " without supported contextual evidence. This report contains scoped"
+                            + " metadata and credits, not audio analysis.";
+            var allowed = eligibility.forInference(facts, contentType);
             if (lease.mode().equals("ENRICH")
                     && ai.enabled()
                     && !allowed.isEmpty()
                     && quota.reserve(lease, 4000)) {
                 if (!store.stage(lease, "GENERATING")) return;
                 try {
-                    var output = ai.select(allowed);
+                    var output =
+                            contentType.equals("MUSIC")
+                                    ? ai.select(allowed, contentType)
+                                    : ai.select(allowed);
                     quota.outcome(
                             lease.id(), "SUCCEEDED", output.inputTokens(), output.outputTokens());
                     List<UUID> ordered;

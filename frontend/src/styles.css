@@ -1477,3 +1477,110 @@ summary > span {
   overflow-wrap: anywhere;
   font-size: 0.75rem;
 }
+.category-row button {
+  font: inherit;
+  cursor: pointer;
+  background: none;
+  border: 0;
+  color: var(--muted);
+}
+.category-row button.active {
+  color: var(--accent);
+}
+.music-query {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+}
+.music-results {
+  display: grid;
+  gap: 24px;
+  margin: 32px 0;
+}
+.music-result {
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr);
+  gap: 24px;
+  padding: 24px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+.music-art {
+  width: 100%;
+  min-height: 180px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(140deg, #26312a, #111b17);
+  border: 1px solid #3d4d42;
+  border-radius: 12px;
+  padding: 16px;
+}
+.vinyl-disc {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #101311 0 7px, #b8e986 8px 23px, transparent 24px),
+    repeating-radial-gradient(circle, #181e1a 0 2px, #3a453b 3px, #181e1a 4px);
+  box-shadow: 12px 12px 30px #0008;
+}
+.music-art span {
+  position: absolute;
+  bottom: 12px;
+  font-size: 8px;
+  letter-spacing: 0.12em;
+  color: #c4d1c5;
+}
+.music-result code,
+.music-result details,
+.music-result p {
+  overflow-wrap: anywhere;
+}
+.music-result .button {
+  margin-top: 16px;
+}
+.sources-panel .small-label,
+.sources-panel pre {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+@media (max-width: 600px) {
+  .music-result {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 20px;
+  }
+  .music-result .music-art {
+    min-height: 140px;
+  }
+  .music-result .vinyl-disc {
+    width: 110px;
+    height: 110px;
+  }
+  .music-result .button {
+    width: 100%;
+  }
+}
+.author-filter select {
+  color: #f1f2ec;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 8px;
+  min-height: 44px;
+  min-width: 72px;
+  font: inherit;
+}
+
+@media (max-width: 600px) {
+  .music-detail-hero {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .music-detail-hero .music-art {
+    max-width: 280px;
+    min-height: 200px;
+  }
+}

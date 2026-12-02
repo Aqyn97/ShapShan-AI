@@ -10,7 +10,20 @@ public record BookDetails(
         String firstPublication,
         Instant retrievedAt,
         List<Contributor> authors,
-        List<Edition> editions) {
+        List<Edition> editions,
+        String contentType)
+        implements ContentDetails {
+    public BookDetails(
+            UUID id,
+            String workId,
+            String title,
+            String firstPublication,
+            Instant retrievedAt,
+            List<Contributor> authors,
+            List<Edition> editions) {
+        this(id, workId, title, firstPublication, retrievedAt, authors, editions, "BOOK");
+    }
+
     public record Contributor(String authorId, String name) {}
 
     public record Edition(

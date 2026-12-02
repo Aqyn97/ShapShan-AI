@@ -31,3 +31,11 @@ The research package adds a PostgreSQL durable queue, immutable evidence snapsho
 Facts-only reports work without credentials. Wikidata is optional and disabled by default. Two original curated work/edition explanations are explicitly agent-reviewed, not independent human semantic approval. The fixture profile provides a synthetic AI selector only for disposable browser verification. The normal profile has no synthetic inference fallback.
 
 Snapshot fingerprints use canonical JSON with UTC instants and explicit scope/language/schema/prompt/validator/model markers, independent of the host timezone. No literary narrative is generated: AI may organize eligible evidence IDs only.
+
+## Week 3 shared Books and Music architecture — 2026-12-02
+
+The canonical `content_items` root now has immutable BOOK/MUSIC identity. Books retain exact Open Library work IDs and all existing UUIDs; Music uses a unique recording MBID. Category-specific tables hold recording, composition links, ordered artist credits, sampled releases and scoped contributor relationships. MusicBrainz lookup completes before the short atomic persistence transaction. No title matching, inferred producer credit or fake book identifier is used.
+
+The `music` feature owns literal-query discovery, bounded normalization and storage; `ContentCatalog` dispatches reads using the persisted category. The existing research worker dispatches context collection using that same category. One queue, lease/fence publication path, snapshot/report store and quota ledger serve both categories. Music and book inference policies are disjoint. Existing book fingerprint markers remain unchanged; Music adds category/recording scope and prompt `music1`. Historical report headers still come from immutable snapshot evidence.
+
+One shared MusicHttpClient gates search and selected-recording collection at one request/second with two admitted callers. Search results never trigger per-candidate lookups. Selected recording collection makes one recording lookup and at most two sampled release lookups; nested work relationships need no recursive traversal. PostgreSQL and the existing two worker threads are reused; no extra service is introduced. Multi-instance provider pacing and production capacity are outside this local milestone.

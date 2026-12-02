@@ -195,3 +195,92 @@ Separate skeptical review covered fixed endpoints/disabled redirects, key/contac
 The complete suite passed again after live acceptance: **101 backend unit/provider tests, 31 real PostgreSQL integration tests, 13 frontend tests and 24 deterministic browser tests**, zero failures/errors/skips. Wrapper integrity, locked npm installation, TypeScript, ESLint, production build, formatting, repository artifact/secret patterns and whitespace passed. Normal CI remains deterministic and uses no live credentials.
 
 Owned Java/Vite processes and only Compose project shapshan-ai's database service were stopped. The named development volume and all seven completed research jobs, historical reports and two provider reservations are preserved. No Music integration, Week 3 work, deployment, visibility change, billing upgrade or paid fallback occurred. Final privacy/scope checks precede the authorized private-main publication; the actual new remote SHA and hosted workflow outcome are verified afterward and reported separately.
+
+# Week 3 implementation and live acceptance — 2026-12-02
+
+Status at local publication preparation: **Week 3 implemented; local and bounded live acceptance passed. Hosted verification of the new commit is pending.** This supersedes earlier statements that Week 3 had not started. No independent human music-quality approval or production deployment is claimed.
+
+## Execution checklist
+
+- [x] Inspect private main at approved c78b0cb9cf1e8cb1b2cc3985575879bba1c7eb18; clean original tree; baseline 101 unit/provider, 31 PostgreSQL, 13 frontend, 24 browser tests passed.
+- [x] Review official MusicBrainz API, entity/relationship and core/supplementary licensing documentation.
+- [x] Implement typed canonical root, forward V3 and PostgreSQL identity/category/source constraints; preserve V1/V2.
+- [x] Verify fresh, actual V1 and representative populated V2 upgrades using disposable PostgreSQL.
+- [x] Back up and migrate preserved development database; compare historical table counts/digests.
+- [x] Implement bounded Music discovery/resolution, scoped provenance and shared research/quota/AI policy.
+- [x] Deliver Books/Music UI, deterministic Music evaluation and full-stack accessibility journeys.
+- [x] Complete controlled live discovery, exact canonical persistence, facts reports, one successful nonempty Music AI selection and cache checks.
+- [x] Capture genuine live-source screenshots, review presentation and privacy, perform separate skeptical engineering review.
+- [x] Final post-review complete suite passed: 174 unit/provider/evaluation, 44 PostgreSQL, 21 frontend and 36 browser tests; typecheck, ESLint, formatting, build, wrapper, repository policy and whitespace all passed.
+- [ ] Inspect hosted CI for the published Week 3 SHA.
+- [x] Stop owned Java/Vite and only the shapshan-ai database service; confirm named database volume preserved.
+- [ ] Commit/push reviewed files to private main and verify remote identity.
+
+## Preserved development migration
+
+Before normal startup, the preserved database was at V2. A custom-format pg_dump recovery archive (62,228 bytes) was created under ignored `.local/backups`, directory mode 0700/file 0600. `pg_restore --list` validated the archive structure; a full development restore was not performed. Disposable migrations passed before this backup and normal V3 application. Hibernate validated the resulting schema.
+
+All 13 historical table counts and normalized row digests matched immediately after migration. New category columns were excluded from comparisons of existing root/source/edition/author-link rows; existing factual and identity values were compared unchanged. Baseline counts: four content items, one edition, four contributors, four author links, 14 sources, 44 evidence records, ten snapshots, 120 snapshot-evidence rows, seven jobs, seven reports, 95 claims, four current pointers and two AI reservations. The populated V2 integration test separately proves unchanged serialized historical research/evidence/reservation rows.
+
+Existing canonical Book UUIDs remain unchanged. Week 2 report `0329dbdf-8506-4e6f-b112-276935d28c42`, version 4, remains AI_ORGANIZED with 17 original claims and genuine sources; its actual browser route passed. The original two Book reservations were neither deleted nor reset. After Music acceptance: four Books, two distinct same-title Music recordings, ten completed reports/jobs and three total reservations.
+
+## Actual live MusicBrainz observations
+
+The normal Java adapter used the privately configured genuine contact, fixed HTTPS origin, shared one-request/second pacing and bounded collection. Successful three-candidate search pages were observed:
+
+| Query | Provider total | Returned |
+| --- | ---: | ---: |
+| Title: Midnight City | 195 | 3 |
+| Artist only: M83 | 470 | 3 |
+| Midnight City + M83 | 43 | 3 |
+| Instant Crush + Daft Punk | 8 | 3 |
+| Bohemian Rhapsody + Queen | 236 | 3 |
+
+Totals are mutable provider index results, not popularity or independent truth. Search order changed from the earlier manual observation, reinforcing explicit selection. Recording `dd83a741-ffd9-4c9d-a027-9f09b72d1925` persisted as `2f3b37b4-bdb5-4156-b5dc-0e3455e7d1c7`: duration/release data unavailable, linked composition/writing credits retained, 15-claim facts report `19ef5f23-c098-453a-8c10-5fd57fd327c9`. It was not merged with a richer same-title candidate.
+
+Explicit selected recording `e83bc6ba-eff9-412c-8c11-5153672f25e7` persisted as `b385dda7-c2b0-4dfe-88d3-6bef42a0c5be`. Observed artist M83; duration 243,278 ms; no version disambiguation supplied. Linked composition `8ad1f700-b48a-41fe-bda4-35a1e09d6ca3` remains a distinct entity. Recording-level producers: Anthony Gonzalez and Justin Meldal-Johnsen. Composition-level composers/lyricists: Anthony Gonzalez, Justin Meldal-Johnsen and Morgan Kibby. Other observed recording roles include instrument, vocal and mix. Artist credit alone did not supply these roles.
+
+Five sampled releases include Hurry Up, We’re Dreaming (2011-10-17 and 2011-10-14) and Midnight City/Remix EP entries (2011-09-26 and 2011-09-27), with distinct release IDs and Album/Single groups. These samples do not establish an earliest release. Two sampled release-detail calls returned no retained release-level credits for this recording; no album producer was inferred. Fixture tests independently exercise explicit release-level producer scope and year/year-month precision.
+
+Repeated selection returned the same canonical UUID. Facts report `29f5d7da-98f3-449c-a7b3-48c2754e1267` contains 47 genuine source-supported fields with typed entity URLs, timestamps and reviewed policies. Repeated facts submission reused it before enrichment; afterward compatible current AI report reuse is allowed while the original facts URL remains immutable. Actual JSON shapes matched fixtures: recording IDs, ordered artist-credit arrays, nullable length, linked releases/groups and nested work/artist relationships. Search date samples and detailed lookup samples differed legitimately; both retain their source scope. No restricted tags, annotations, search scores, artwork, audio or lyrics were retained.
+
+Availability limitation: the first uncached live request returned transient 502; a later bounded manual attempt and campaign succeeded. Subsequent ten-result Music UI requests returned 502/503 with Retry-After. Pauses were honored without automatic retries. The browser completed using its normal three-result page-size control and the genuine metadata already retrieved by Java's cache; this does not claim the upstream service recovered. The final additional Open Library smoke returned title 502, author 502 and ISBN 200. Its successful actual browser title search and all deterministic Books regressions passed. These transient live failures remain disclosed; no provider uptime or exhaustive query coverage is claimed.
+
+## One actual Music inference
+
+The existing owner-confirmed Free plan and private flags were retained; authenticated model availability passed again on December 2. No account/billing change or paid fallback occurred. **One** actual Music inference was made (campaign maximum three) through Java's normal durable job, eligible snapshot and shared persistent quota. No inference was retried.
+
+Job `4dbaa61a-dbb5-45c1-8357-4d20f9cfe16a` published Music report `ce3dbcb2-e2db-4a63-a76c-147cce84e044`, version 2, AI_ORGANIZED, prompt music1/model openai/gpt-oss-20b. Eight core contextual credit fields were eligible; the deterministic four-entry input comprised two recording producers and two composition composers, retaining full scoped values. Groq selected all four in that order. Accepted ordered-ID SHA-256: `edf991e9d9e23180939d6ca03e7a6fddbb75db59f6670856836a1eea9e07231d`. All 47 published claim values were compared with original persisted source evidence and matched.
+
+Actual provider usage: **962 input + 210 output = 1172 total tokens**. Shared historical totals are now **3025 input + 1105 output = 4130 tokens** across three requests (two prior Book calls plus one Music call). The local ledger has three SUCCEEDED reservations; SUCCEEDED alone would not prove nonempty selection, so completed publication and selection digest were checked separately. Report reload and explicit enrichment returned HTTP 200 with the same report and no fourth reservation. There was no extra inference to improve presentation or screenshots.
+
+Implementing-agent relevance review: the selected production and composition credits are useful attributed catalog context. This is evidence organization, not music interpretation, audio analysis or independently reviewed semantic accuracy. No mood, listening suggestions, genre, lyrics or celebrity association was inferred.
+
+## Automated checks and genuine browser evidence
+
+Post-review target/result counts are 174 backend unit/provider/evaluation tests, 44 real PostgreSQL tests, 21 frontend tests and 36 full-stack browser tests. The final complete-suite result is recorded below after completion. The original 40 book synthetic AI cases remain unchanged; 40 new Music cases add 16 accepted contract selections/abstentions and 24 rejected outputs. These are synthetic contract outcomes, not human accuracy scores.
+
+Tests cover exact identities, concurrent repeated selection, distinct same-title recordings/compositions, scoped sources, cross-category FK rejection, transactional rollback, shared quota contention, existing recovery/fencing guarantees, literal Unicode/reserved queries, bounds, redirects, malformed collections, timeout/503 pauses and controlled cache reuse. Browser journeys use actual Java and disposable PostgreSQL against synthetic provider HTTP, plus fixture-only synthetic AI. The explicitly API-mocked Book failure case remains labeled; no normal CI calls live providers or requires keys.
+
+The genuine normal-stack Music browser journey selected the exact live candidate, opened persisted details, followed source links, inspected the immutable facts report, reloaded/reused compatible reports and opened the historical Book report. Fifteen home/book-search/music-search/details/facts accessibility scans passed across desktop 1280×800, tablet 768×1024 and mobile 390×844, with no horizontal overflow. The genuine AI report additionally passed desktop/mobile axe, keyboard-to-source, selection-digest and cache checks. A mobile detail layout refinement was recaptured and checked at all three sizes. Screens use source-supported metadata and original CSS artwork; no third-party images or contact details.
+
+Screenshot families under `docs/screenshots/`: `week3-home-live-*`, `week3-book-search-live-*`, `week3-music-search-live-*`, `week3-music-details-live-*`, `week3-music-facts-live-*` (desktop/tablet/mobile), plus `week3-music-ai-live-*` (desktop/mobile): **17 genuine images**, distinct from historical fixture screenshots.
+
+## Separate skeptical engineering/security review
+
+The implementing agent performed a distinct post-implementation review of identity, migration, concurrency/rollback, credit scope, licensing, strategy/fingerprint compatibility, persistent quotas, immutable publication, resources, API behavior, security, accessibility and documentation. This is not independent human approval or a penetration test.
+
+| Severity | Finding and resolution | Evidence |
+| --- | --- | --- |
+| Medium | Music pacing could hold a monitor during sleep and delay Retry-After publication; release the monitor and recheck backoff before admission | Concurrent regression proves a waiting caller makes no second HTTP request after an in-flight 503 |
+| Medium | Optional Music collections needed explicit array validation | Malformed relations/releases fail closed; provider regressions |
+| Medium | Foreign/scoped Music sources needed database enforcement | Typed category/composite FKs, linked-entity source trigger and scoped credit trigger; foreign-source/category/rollback tests |
+| Medium | Music report release fields shared a broad group, obscuring exact title/date associations | Group by exact entity source URL; regression verifies separate release dates stay with their source |
+| Low | Different recordings can encounter shared release groups in opposite order | Consistent sorted UUID insert order; existing atomic concurrency coverage and distinct same-title persistence regression |
+| Low | Shared controls/privacy copy and mobile title layout needed category-aware wording and presentation | Updated Books/Music controls/disclosures; keyboard, responsive, axe and visual checks |
+
+No unresolved critical, high or material medium findings remain. Private-value comparison scans repository files and ignored local audit logs/results in memory without printing values; configured contact, key and private password were absent outside owner-only ignored .env. Final scan/staged artifact checks are repeated before commit. Backups, volumes, env, logs, targets and node_modules are excluded. No unrelated changes, deployment, visibility/license choice, billing upgrade or Week 4 work is included.
+
+Remaining limits: small provider/model sample; transient live upstream failures; sampled/incomplete release history; missing credits remain absent; no automatic Music Wikidata matching, tags/genre storage, audio/lyrics/artwork, mood or unsupported recommendations; no human semantic quality measure, production penetration/capacity test or multi-instance provider pacing. Week 4 planning can use this verified architecture; no Week 4 implementation is authorized here.
+
+Final local execution on 2026-12-02: `./scripts/verify.sh` exited 0 after the separate review. Privacy comparison passed across 245 repository/local audit files without exposing values. Genuine captures were visually inspected; source-specific report grouping and the mobile title/touch target were refined and rechecked. V1/V2 and locked dependencies are unchanged. New private-main commit and hosted CI verification follow this local checkpoint.

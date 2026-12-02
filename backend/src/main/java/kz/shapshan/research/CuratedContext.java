@@ -35,9 +35,10 @@ public class CuratedContext {
             UUID source = UUID.randomUUID();
             int inserted =
                     db.update(
-                            "INSERT INTO sources VALUES"
-                                + " (?,?,'CURATED',?,?,?,'CURATED_ORIGINAL_2026_12_01') ON CONFLICT"
-                                + " DO NOTHING",
+                            "INSERT INTO"
+                                + " sources(id,content_id,provider,external_id,url,retrieved_at,policy)"
+                                + " VALUES (?,?,'CURATED',?,?,?,'CURATED_ORIGINAL_2026_12_01') ON"
+                                + " CONFLICT DO NOTHING",
                             source,
                             content,
                             "curated-" + work,

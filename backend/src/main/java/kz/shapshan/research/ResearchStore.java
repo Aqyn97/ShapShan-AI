@@ -58,7 +58,8 @@ public class ResearchStore {
             String generationMode,
             Instant createdAt,
             String limitation,
-            List<Fact> claims) {}
+            List<Fact> claims,
+            String contentType) {}
 
     public record Job(
             UUID id,
@@ -95,7 +96,7 @@ public class ResearchStore {
                 db.queryForObject(
                         "SELECT EXISTS(SELECT 1 FROM content_items WHERE id=?)",
                         Boolean.class,
-                        content))) throw new ApiFailure(404, "Book not found.");
+                        content))) throw new ApiFailure(404, "Content not found.");
         UUID snapshot = createSnapshot(content);
         String fingerprint =
                 db.queryForObject(
@@ -219,7 +220,9 @@ public class ResearchStore {
                                                                         r.get("ai_eligible"),
                                                                         r.get("category")))
                                                 .toList())
-                                + ":scope-work:language-en:schema1:prompt3:validation1:model-gpt-oss-20b");
+                                + (contentType(content).equals("MUSIC")
+                                        ? ":type-MUSIC:scope-recording:language-en:schema1:prompt-music1:validation1:model-gpt-oss-20b"
+                                        : ":scope-work:language-en:schema1:prompt3:validation1:model-gpt-oss-20b"));
         UUID proposed = UUID.randomUUID();
         db.update(
                 "INSERT INTO research_snapshots VALUES (?,?,?,?) ON"
@@ -376,13 +379,14 @@ public class ResearchStore {
                         l.contentId());
         UUID report = UUID.randomUUID();
         db.update(
-                "INSERT INTO research_reports VALUES (?,?,?,?,?,?, '1','3','1',?,?,?)",
+                "INSERT INTO research_reports VALUES (?,?,?,?,?,?, '1',?,'1',?,?,?)",
                 report,
                 l.contentId(),
                 l.snapshotId(),
                 l.id(),
                 version,
                 mode,
+                contentType(l.contentId()).equals("MUSIC") ? "music1" : "3",
                 mode.equals("AI_ORGANIZED") ? model : null,
                 now(),
                 limitation);
@@ -456,11 +460,12 @@ public class ResearchStore {
                         "SELECT r.*,coalesce((SELECT e.value #>> '{}' FROM"
                             + " research_snapshot_evidence e WHERE e.snapshot_id=r.snapshot_id AND"
                             + " e.field='title' AND jsonb_typeof(e.value)='string' ORDER BY"
-                            + " (e.source_url LIKE 'https://openlibrary.org/works/%')"
-                            + " DESC,e.evidence_id LIMIT 1),'Untitled book') title FROM"
-                            + " research_reports r JOIN content_items c ON c.id=r.content_id WHERE"
-                            + " r.id=? AND NOT EXISTS(SELECT 1 FROM research_withdrawals w WHERE"
-                            + " w.report_id=r.id)",
+                            + " (e.source_url LIKE 'https://openlibrary.org/works/%' OR"
+                            + " e.source_url LIKE 'https://musicbrainz.org/recording/%')"
+                            + " DESC,e.evidence_id LIMIT 1),'Untitled content')"
+                            + " title,c.content_type FROM research_reports r JOIN content_items c"
+                            + " ON c.id=r.content_id WHERE r.id=? AND NOT EXISTS(SELECT 1 FROM"
+                            + " research_withdrawals w WHERE w.report_id=r.id)",
                         (r, n) ->
                                 new Report(
                                         id,
@@ -490,7 +495,8 @@ public class ResearchStore {
                                                                         .toInstant(),
                                                                 e.getString("category"),
                                                                 e.getBoolean("ai_eligible")),
-                                                id)),
+                                                id),
+                                        r.getString("content_type")),
                         id);
         if (list.isEmpty()) throw new ApiFailure(404, "Report not found or withdrawn.");
         return list.getFirst();
@@ -504,5 +510,13 @@ public class ResearchStore {
                         content);
         if (ids.isEmpty()) throw new ApiFailure(404, "No report published yet.");
         return report(ids.getFirst());
+    }
+
+    public String contentType(UUID id) {
+        var types =
+                db.queryForList(
+                        "SELECT content_type FROM content_items WHERE id=?", String.class, id);
+        if (types.isEmpty()) throw new ApiFailure(404, "Content not found.");
+        return types.getFirst();
     }
 }

@@ -125,9 +125,11 @@ public class WikidataContext {
                         UUID source = UUID.randomUUID();
                         int inserted =
                                 db.update(
-                                        "INSERT INTO sources VALUES (?,?,"
-                                                + " 'WIKIDATA',?,?,?,'WIKIDATA_CC0_2026_12_01') ON"
-                                                + " CONFLICT DO NOTHING",
+                                        "INSERT INTO"
+                                            + " sources(id,content_id,provider,external_id,url,retrieved_at,policy)"
+                                            + " VALUES (?,?,"
+                                            + " 'WIKIDATA',?,?,?,'WIKIDATA_CC0_2026_12_01') ON"
+                                            + " CONFLICT DO NOTHING",
                                         source,
                                         content,
                                         id,

@@ -56,3 +56,10 @@ ai:
   response-timeout: 8s
   max-output-tokens: 1000
   max-response-bytes: 65536
+
+musicbrainz:
+  base-url: https://musicbrainz.org/ws/2/
+  user-agent: ${MUSICBRAINZ_USER_AGENT:${OPEN_LIBRARY_USER_AGENT:ShapShanAI/0.3}}
+  interval: 1s
+  timeout: 5s
+  max-bytes: 1048576

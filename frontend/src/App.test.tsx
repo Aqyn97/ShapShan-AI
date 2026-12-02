@@ -49,7 +49,7 @@ test("homepage search sends combined title and author with explicit mode", async
   expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(
     "Understand more.",
   );
-  expect(screen.getByText("Coming later")).toBeVisible();
+  expect(screen.getByRole("button", { name: "Music" })).toBeEnabled();
   await u.type(screen.getByLabelText("Book title"), "Dune");
   await u.type(screen.getByLabelText("Narrow by author (optional)"), "Herbert");
   await u.click(screen.getByRole("button", { name: "Search books" }));

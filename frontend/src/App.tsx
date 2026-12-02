@@ -1,3 +1,7 @@
+import { Failure } from "./Failure";
+import type { Recording } from "./Music";
+import { SourcePanel, date } from "./Sources";
+import { MusicSearchForm, MusicResults, MusicDetailsPage } from "./Music";
 import { ResearchAction, ResearchReportPage } from "./Research";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
@@ -28,12 +32,10 @@ import {
 } from "lucide-react";
 import {
   api,
-  ApiError,
   type Book,
   type Candidate,
   type Mode,
   type SearchResult,
-  type Source,
 } from "./api";
 
 function RouteFocus() {
@@ -150,6 +152,8 @@ function Artwork() {
   );
 }
 function Home() {
+  const [params, setParams] = useSearchParams();
+  const category = params.get("category") === "MUSIC" ? "MUSIC" : "BOOK";
   return (
     <>
       <section className="hero">
@@ -165,8 +169,8 @@ function Home() {
             </h1>
             <p className="hero-copy">
               Good discoveries begin with a little context.
-              <br className="desktop-break" /> Explore books, connect the facts,
-              and follow the sources.
+              <br className="desktop-break" /> Explore books and music, connect
+              the facts, and follow the sources.
             </p>
             <div className="hero-note">
               <ShieldCheck size={16} /> Real metadata. Visible sources. Your
@@ -177,26 +181,55 @@ function Home() {
         </div>
         <div className="discovery-panel">
           <div className="category-row">
-            <span className="category active">
-              <BookOpen size={17} /> Books
-            </span>
-            <span className="category muted">
-              <Music2 size={17} /> Music{" "}
-              <span className="soon">Coming later</span>
-            </span>
+            <button
+              className={"category " + (category === "BOOK" ? "active" : "")}
+              aria-pressed={category === "BOOK"}
+              onClick={() => setParams({ category: "BOOK" })}
+            >
+              <BookOpen size={17} />
+              Books
+            </button>
+            <button
+              className={"category " + (category === "MUSIC" ? "active" : "")}
+              aria-pressed={category === "MUSIC"}
+              onClick={() => setParams({ category: "MUSIC" })}
+            >
+              <Music2 size={17} />
+              Music
+            </button>
             <span className="panel-index">START WITH A QUESTION</span>
           </div>
-          <SearchForm />
+          {category === "MUSIC" ? <MusicSearchForm /> : <SearchForm />}
           <div className="examples">
             <span>Try a little curiosity</span>
-            {["The Left Hand of Darkness", "Atomic Habits", "Dune"].map((q) => (
-              <Link
-                key={q}
-                to={`/search?mode=TITLE&q=${encodeURIComponent(q)}`}
-              >
-                {q} <ArrowUpRight size={13} />
-              </Link>
-            ))}
+            {category === "MUSIC"
+              ? [
+                  ["Midnight City", "M83"],
+                  ["Instant Crush", "Daft Punk"],
+                  ["Bohemian Rhapsody", "Queen"],
+                ].map(([title, artist]) => (
+                  <Link
+                    key={title}
+                    to={
+                      "/music/search?" +
+                      new URLSearchParams({ q: title, artist })
+                    }
+                  >
+                    {title} · {artist}
+                    <ArrowUpRight size={13} />
+                  </Link>
+                ))
+              : ["The Left Hand of Darkness", "Atomic Habits", "Dune"].map(
+                  (q) => (
+                    <Link
+                      key={q}
+                      to={`/search?mode=TITLE&q=${encodeURIComponent(q)}`}
+                    >
+                      {q}
+                      <ArrowUpRight size={13} />
+                    </Link>
+                  ),
+                )}
           </div>
         </div>
       </section>
@@ -212,10 +245,10 @@ function Home() {
           <article>
             <span className="principle-num">01</span>
             <Layers3 />
-            <h3>Find the right book</h3>
+            <h3>Find the right version</h3>
             <p>
-              Separate a story from its editions. Explore titles, authors, and
-              ISBNs without losing the details.
+              Separate works from editions, recordings from compositions. Search
+              books or music without losing the details.
             </p>
           </article>
           <article>
@@ -223,8 +256,8 @@ function Home() {
             <Fingerprint />
             <h3>See where facts come from</h3>
             <p>
-              Source-supported metadata, with a clear trail back to Open
-              Library. Nothing quietly invented.
+              Source-supported metadata, with a clear trail back to Open Library
+              and MusicBrainz. Nothing quietly invented.
             </p>
           </article>
           <article>
@@ -243,35 +276,16 @@ function Home() {
           <span className="eyebrow">ON THE HORIZON</span>
           <h2>More understanding is on its way.</h2>
           <p>
-            Evidence-grounded AI explanations and music discovery are planned.
-            Today, we start with the facts.
+            Book and recording research follows genuine sources. Optional AI
+            organizes approved evidence; summaries, moods and listening advice
+            remain unavailable without support.
           </p>
         </div>
-        <span className="outline-badge">Books first. Curiosity always.</span>
+        <span className="outline-badge">
+          Stories and sounds. Sources always.
+        </span>
       </section>
     </>
-  );
-}
-function Failure({ error, retry }: { error: Error; retry: () => void }) {
-  const seconds = error instanceof ApiError ? error.retryAfter : 0;
-  const [until] = useState(() => Date.now() + seconds * 1000);
-  const [remaining, setRemaining] = useState(seconds);
-  useEffect(() => {
-    if (!seconds) return;
-    const timer = window.setInterval(
-      () => setRemaining(Math.max(0, Math.ceil((until - Date.now()) / 1000))),
-      1000,
-    );
-    return () => window.clearInterval(timer);
-  }, [seconds, until]);
-  return (
-    <div className="state-box error" role="alert">
-      <h2>We couldn’t complete that request.</h2>
-      <p>{error.message}</p>
-      <button className="button" disabled={remaining > 0} onClick={retry}>
-        {remaining > 0 ? `Retry in ${remaining}s` : "Try again"}
-      </button>
-    </div>
   );
 }
 function Loading({ label }: { label: string }) {
@@ -444,113 +458,12 @@ function Results() {
     </section>
   );
 }
-function date(value: string) {
-  return (
-    new Date(value).toLocaleString("en-GB", {
-      dateStyle: "medium",
-      timeStyle: "short",
-      timeZone: "UTC",
-    }) + " UTC"
-  );
-}
-function evidenceValue(value: unknown): string {
-  return value === null
-    ? "Not supplied by source"
-    : Array.isArray(value)
-      ? value.length
-        ? value.map(String).join(", ")
-        : "Not supplied by source"
-      : String(value);
-}
-function SourcePanel({ id }: { id: string }) {
-  const sources = useQuery({
-    queryKey: ["sources", id],
-    queryFn: ({ signal }) =>
-      api<Source[]>(`/content/${id}/sources`, { signal }),
-  });
-  return (
-    <section className="sources-panel">
-      <div className="section-heading">
-        <ShieldCheck />
-        <h2>The source trail</h2>
-      </div>
-      <p>
-        Source-supported metadata is attributed to Open Library. It has not been
-        independently verified.
-      </p>
-      {sources.isPending && <Loading label="Loading provenance…" />}
-      {sources.error && (
-        <Failure error={sources.error} retry={() => void sources.refetch()} />
-      )}
-      {sources.data?.map((source) => (
-        <details key={source.id}>
-          <summary>
-            <span>
-              {source.provider === "CURATED"
-                ? "Manually curated context"
-                : source.provider === "WIKIDATA"
-                  ? "Wikidata record"
-                  : source.externalId.endsWith("A")
-                    ? "Author record"
-                    : source.externalId.endsWith("M")
-                      ? "Edition record"
-                      : "Work record"}{" "}
-              · {source.externalId}
-            </span>
-          </summary>
-          <a
-            className="text-link source-link"
-            href={source.url}
-            target="_blank"
-            rel="noreferrer"
-          >
-            {source.provider === "OPEN_LIBRARY"
-              ? "View on Open Library"
-              : "View source documentation"}{" "}
-            <ExternalLink size={14} />
-          </a>
-          <p className="small-label">
-            {source.provider === "CURATED" ? "Reviewed" : "Retrieved"}{" "}
-            {date(source.retrievedAt)}
-          </p>
-          <dl className="evidence-list">
-            {source.evidence.map((e) => (
-              <div key={e.field}>
-                <dt>
-                  {(
-                    {
-                      workId: "Open Library work",
-                      editionId: "Open Library edition",
-                      title: "Title",
-                      firstPublication: "First publication",
-                      authors: "Author identifiers",
-                      authorId: "Open Library author",
-                      name: "Name",
-                      publicationDate: "Publication date",
-                      languages: "Language codes",
-                      publishers: "Publishers",
-                      isbn13: "ISBN-13",
-                    } as Record<string, string>
-                  )[e.field] || e.field}
-                </dt>
-                <dd>{evidenceValue(e.value)}</dd>
-              </div>
-            ))}
-          </dl>
-          <p className="policy">
-            Structured bibliographic metadata ·{" "}
-            <Link to="/methodology">Data methodology</Link>
-          </p>
-        </details>
-      ))}
-    </section>
-  );
-}
 function Details() {
   const { id = "" } = useParams();
   const book = useQuery({
     queryKey: ["book", id],
-    queryFn: ({ signal }) => api<Book>(`/content/${id}`, { signal }),
+    queryFn: ({ signal }) =>
+      api<Book | Recording>(`/content/${id}`, { signal }),
   });
   if (book.isPending)
     return (
@@ -571,6 +484,13 @@ function Details() {
       </section>
     );
   const b = book.data;
+  if (b.contentType === "MUSIC")
+    return (
+      <section className="page-section">
+        <h1>Music recording</h1>
+        <Link to={"/music/" + id}>Open recording details</Link>
+      </section>
+    );
   return (
     <section className="page-section">
       <Link className="back-link" to="/search?mode=TITLE&q=books">
@@ -670,7 +590,7 @@ const supporting = {
     title: "A little context goes a long way.",
     lead: "ShapShan AI helps you understand content before investing your time.",
     paragraphs: [
-      "Our first chapter is book discovery: real bibliographic metadata, distinct work and edition identities, and a visible source trail. Music discovery and evidence-grounded AI interpretations are planned.",
+      "Our first chapter is book discovery: real bibliographic metadata, distinct work and edition identities, and a visible source trail. MusicBrainz recording discovery shares the same research engine; AI selects eligible evidence instead of writing unrestricted interpretations.",
       "Built by Tulegen Yerassyl at SDU University, Kazakhstan. Public guest access requires no account. Optional AI organization is disabled by default. When an operator enables it on a confirmed free-only account, only eligible contextual evidence is sent to Groq; search queries are not sent to a model.",
     ],
   },
@@ -678,18 +598,18 @@ const supporting = {
     title: "Follow the facts back to their source.",
     lead: "Trust begins with knowing where information comes from.",
     paragraphs: [
-      "Search candidates come from Open Library. Selecting a candidate resolves its exact work identity; ISBN searches can identify a specific edition. Matching titles never automatically merge books. Incomplete or ambiguous identities require your selection.",
-      "Each saved factual field has a provider record, retrieval timestamp, source URL and normalized evidence value. Open Library is a community catalog. “Source-supported” describes attribution, not independent verification. Missing information is labeled explicitly.",
-      "Search responses are cached for 10 minutes. Resolved provider metadata is cached for one hour. Saved canonical records keep their original snapshot. We do not display or retain cover images, descriptions, book texts or lyrics. Unrelated fields in upstream records are discarded. AI explanations are not implemented.",
+      "Book candidates come from Open Library; music candidates come from MusicBrainz. Select an exact work/edition or recording. Matching titles never merge identities. A composition and a recording are separate, and release-level credits do not establish recording-level production roles.",
+      "Each saved factual field has a provider record, retrieval timestamp, source URL and normalized evidence value. Open Library and MusicBrainz are community catalogs. “Source-supported” describes attribution, not independent verification. Missing information is labeled explicitly.",
+      "Search responses are cached for 10 minutes. Resolved provider metadata is cached for one hour. Saved canonical records keep their original snapshot. We do not display or retain cover images, descriptions, book texts or lyrics. Unrelated fields in upstream records are discarded. Optional AI only selects and orders eligible evidence; Java preserves source values. MusicBrainz supplementary tags, genres, ratings and annotations are excluded. No audio analysis is performed.",
     ],
   },
   privacy: {
     title: "Curiosity without an account.",
     lead: "We collect only what this discovery experience needs.",
     paragraphs: [
-      "Your search query, optional author and search mode are sent to our Java backend and to Open Library when a cached response is unavailable. Search terms appear in the browser URL and may remain in browser history. Avoid entering sensitive personal information.",
+      "Your search query and optional author or artist are sent to our Java backend and the selected category provider, Open Library or MusicBrainz, when a cached response is unavailable. Search terms appear in the browser URL and may remain in browser history. Avoid entering sensitive personal information.",
       "Queries are kept in bounded in-memory caches for up to 10 minutes. The backend uses the direct connection IP for temporary abuse prevention, for up to two minutes of inactivity. We do not trust forwarded IP headers or log raw search terms. No analytics, advertising cookies or user accounts are implemented. Research admission uses a salted hash of the direct client address for persistent hourly limits. If optional free-only inference is enabled, eligible evidence may be processed by Groq under its data policy; raw prompts and model responses are not retained by ShapShan.",
-      "Selecting a result saves factual book and author metadata and its provenance in PostgreSQL, without a user profile. Records currently remain until the operator removes the dedicated development database. Open Library processes requests under its own policies. This is a local development application; no public deployment is claimed.",
+      "Selecting a result saves source-supported book/author or recording/artist/composition/release metadata and provenance in PostgreSQL, without a user profile. Records currently remain until the operator removes the dedicated development database. Open Library, MusicBrainz and optional Groq process requests under their own policies. This is a local development application; no public deployment is claimed.",
     ],
   },
 };
@@ -753,6 +673,8 @@ export function App() {
           <Route path="/" element={<Home />} />
           <Route path="/search" element={<Results />} />
           <Route path="/books/:id" element={<Details />} />
+          <Route path="/music/search" element={<MusicResults />} />
+          <Route path="/music/:id" element={<MusicDetailsPage />} />
           <Route path="/reports/:id" element={<ResearchReportPage />} />
           <Route path="/about" element={<Supporting page="about" />} />
           <Route
@@ -789,6 +711,10 @@ export function App() {
             Book metadata from{" "}
             <a href="https://openlibrary.org" target="_blank" rel="noreferrer">
               Open Library <ExternalLink size={12} />
+            </a>
+            {" · Music metadata from "}
+            <a href="https://musicbrainz.org" target="_blank" rel="noreferrer">
+              MusicBrainz <ExternalLink size={12} />
             </a>
           </span>
           <nav aria-label="Footer navigation">

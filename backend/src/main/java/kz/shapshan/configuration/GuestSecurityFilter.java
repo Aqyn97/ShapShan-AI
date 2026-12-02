@@ -75,7 +75,7 @@ public class GuestSecurityFilter extends OncePerRequestFilter {
                     || type == null
                     || !type.split(";")[0].strip().equalsIgnoreCase("application/json")
                     || "cross-site".equals(site)) {
-                reject(response, 403, "Use the same-origin application to select a book.", 0);
+                reject(response, 403, "Use the same-origin application to select content.", 0);
                 return;
             }
             if (request.getContentLengthLong() > 4096 || request.getContentLengthLong() < 0) {

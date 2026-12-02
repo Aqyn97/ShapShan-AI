@@ -1,6 +1,6 @@
 # Engineering rules
 
-- Preserve the Java 21 modular monolith, React/TypeScript, PostgreSQL and guest access. Books precede Music. Week 2 adds durable research; no paid AI fallback, authentication, microservices or Music integration.
+- Preserve the Java 21 modular monolith, React/TypeScript, PostgreSQL and guest access. Books precede Music. Week 3 adds MusicBrainz recording discovery and shared Books/Music research; no paid AI fallback, authentication, microservices or Week 4 implementation.
 - Use constructor injection, explicit DTOs, package by feature, clear names and narrow transactions. Do not expose entities, use Lombok, raw HTML, arbitrary outbound URLs or title-based identity merging.
 - Flyway alone manages schema. Hibernate validates. PostgreSQL uniqueness is authoritative; never depend on check-before-insert. Keep provider calls outside database transactions.
 - Provider identifiers and user input require bounds. Preserve the host allowlist, time/size limits, conservative rate control, transient error distinction and evidence for every persisted factual value. Do not log queries, IPs, credentials or private payloads.

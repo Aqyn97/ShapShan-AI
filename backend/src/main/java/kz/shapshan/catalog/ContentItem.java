@@ -11,7 +11,7 @@ import java.util.UUID;
 class ContentItem {
     @Id private UUID id;
 
-    @Column(name = "work_id", nullable = false, length = 40)
+    @Column(name = "work_id", length = 40)
     private String workId;
 
     @Column(nullable = false, length = 1000)

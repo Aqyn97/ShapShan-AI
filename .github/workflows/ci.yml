@@ -32,7 +32,7 @@ jobs:
           python3 scripts/check-wrapper.py
           python3 scripts/check-repository.py
           git diff --check
-      - name: Backend unit, provider fixture and PostgreSQL integration tests
+      - name: Books and Music provider, evaluation, migration and PostgreSQL tests
         working-directory: backend
         run: ./mvnw -B -ntp verify
       - name: Locked frontend verification
@@ -41,10 +41,11 @@ jobs:
           npm ci --no-fund
           npm run typecheck
           npm run lint
+          npm run format:check
           npm test
           npm run build
           npx playwright install --with-deps chromium
-      - name: Actual full-stack browser journeys with synthetic upstream
+      - name: Books and Music full-stack journeys and accessibility with synthetic upstream
         run: python3 scripts/e2e.py
       - name: Preserve failure diagnostics
         if: failure()

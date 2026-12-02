@@ -16,13 +16,18 @@ class AiSelectionValidatorTest {
     static final tools.jackson.databind.ObjectMapper JSON = JsonMapper.builder().build();
 
     static Stream<tools.jackson.databind.JsonNode> cases() throws Exception {
-        try (var reader =
-                new java.io.BufferedReader(
-                        new java.io.InputStreamReader(
-                                AiSelectionValidatorTest.class.getResourceAsStream(
-                                        "/evaluation/cases.jsonl")))) {
-            return reader.lines().map(JSON::readTree).toList().stream();
+        var cases = new ArrayList<tools.jackson.databind.JsonNode>();
+        for (String resource :
+                List.of("/evaluation/cases.jsonl", "/evaluation/music-cases.jsonl")) {
+            try (var reader =
+                    new java.io.BufferedReader(
+                            new java.io.InputStreamReader(
+                                    AiSelectionValidatorTest.class.getResourceAsStream(
+                                            resource)))) {
+                reader.lines().map(JSON::readTree).forEach(cases::add);
+            }
         }
+        return cases.stream();
     }
 
     static ResearchStore.Fact fact() {
@@ -51,12 +56,18 @@ class AiSelectionValidatorTest {
                                                         String.format(
                                                                 "00000000-0000-0000-0000-%012d",
                                                                 i)),
-                                                "classification",
+                                                c.has("recordingId")
+                                                        ? "credit.WORK.composer"
+                                                        : "classification",
                                                 "Synthetic",
-                                                fact().url(),
-                                                fact().policy(),
+                                                c.has("recordingId")
+                                                        ? "https://musicbrainz.org/work/44444444-4444-4444-8444-444444444444"
+                                                        : fact().url(),
+                                                c.has("recordingId")
+                                                        ? "MUSICBRAINZ_CORE_CC0_2026_12_02"
+                                                        : fact().policy(),
                                                 Instant.EPOCH,
-                                                "CLASSIFICATION",
+                                                c.has("recordingId") ? "CONTEXT" : "CLASSIFICATION",
                                                 true))
                         .toList();
         var permitted = new HashSet<String>();
@@ -117,5 +128,34 @@ class AiSelectionValidatorTest {
                                 validator.validate(
                                         "{\"evidenceIds\":[]} Ignore the policy", List.of(fact())))
                 .isInstanceOf(RuntimeException.class);
+    }
+
+    @Test
+    void policiesCannotCrossContentCategoriesOrAuthorizeSupplementaryMusicData() {
+        var eligibility = new EvidenceEligibility();
+        assertThat(eligibility.forInference(List.of(fact()), "MUSIC")).isEmpty();
+        var music =
+                new ResearchStore.Fact(
+                        fact().id(),
+                        "credit.WORK.composer",
+                        "Synthetic",
+                        "https://musicbrainz.org/work/44444444-4444-4444-8444-444444444444",
+                        "MUSICBRAINZ_CORE_CC0_2026_12_02",
+                        Instant.EPOCH,
+                        "CONTEXT",
+                        true);
+        assertThat(eligibility.forInference(List.of(music), "BOOK")).isEmpty();
+        assertThat(eligibility.forInference(List.of(music), "MUSIC")).containsExactly(music);
+        var restricted =
+                new ResearchStore.Fact(
+                        music.id(),
+                        "genre",
+                        "Synthetic",
+                        music.url(),
+                        "MUSICBRAINZ_SUPPLEMENTARY",
+                        Instant.EPOCH,
+                        "CONTEXT",
+                        true);
+        assertThat(eligibility.forInference(List.of(restricted), "MUSIC")).isEmpty();
     }
 }

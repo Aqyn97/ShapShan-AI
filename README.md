@@ -2,7 +2,28 @@
 
 **Understand more. Search less.**
 
-An English, public-guest book discovery website that helps readers find the right work, distinguish editions, and follow factual metadata back to its source. Built by Tulegen Yerassyl, SDU University, Kazakhstan.
+An English, public-guest Books and Music website for selecting exact works, editions and recordings, then following source-supported facts and scoped credits back to their evidence. Built by Tulegen Yerassyl, SDU University, Kazakhstan.
+
+## Week 3 Books and Music
+
+MusicBrainz recording search supports title, artist and combined literal queries. Select an exact recording to inspect ordered artist credits, linked compositions, sampled releases and explicitly scoped writing/production relationships. Missing metadata remains unavailable; release samples do not establish earliest release. Only reviewed CC0 core fields are retained. Original CSS artwork avoids third-party cover rights.
+
+Books and Music share canonical roots, durable research jobs, immutable reports, evidence validation and one persistent free-only quota ledger. **Research this recording** works without AI; optional AI selects/orders eligible evidence IDs. No audio analysis, lyrics, generated mood or unsupported listening recommendations are supplied. Existing book identities, historical report URLs and compatible book fingerprints are preserved.
+
+Verification date: **2026-12-02**. Actual migration, live-provider, inference, test and hosted CI results are recorded in [release readiness](docs/RELEASE_READINESS.md). Week 1/2 historical acceptance follows below.
+
+Observed live Music acceptance: Midnight City recording `e83bc6ba-eff9-412c-8c11-5153672f25e7`, distinct composition and scoped production/writing credits, five sampled releases, 47 source fields, canonical reuse and immutable facts report. One real Groq request selected four eligible IDs and published an AI-organized report: **962 input + 210 output = 1172 tokens**. Existing Book history and two prior reservations were preserved. Provider 502/503 failures also occurred; the bounded browser campaign reused the successful three-result live source page. No provider uptime or human music-quality claim is made.
+
+| Genuine normal-stack capture | Desktop | Mobile |
+| --- | --- | --- |
+| Unified homepage | [View](docs/screenshots/week3-home-live-desktop.png) | [View](docs/screenshots/week3-home-live-mobile.png) |
+| Book search | [View](docs/screenshots/week3-book-search-live-desktop.png) | [View](docs/screenshots/week3-book-search-live-mobile.png) |
+| Music search | [View](docs/screenshots/week3-music-search-live-desktop.png) | [View](docs/screenshots/week3-music-search-live-mobile.png) |
+| Recording details | [View](docs/screenshots/week3-music-details-live-desktop.png) | [View](docs/screenshots/week3-music-details-live-mobile.png) |
+| Music facts report | [View](docs/screenshots/week3-music-facts-live-desktop.png) | [View](docs/screenshots/week3-music-facts-live-mobile.png) |
+| Actual Music AI organization | [View](docs/screenshots/week3-music-ai-live-desktop.png) | [View](docs/screenshots/week3-music-ai-live-mobile.png) |
+
+All were captured on 2026-12-02 with original CSS artwork. The first five families also include tablet captures. Fixtures remain separately labeled. Final tests, security review and hosted CI are documented in the release record.
 
 ## Week 2 research
 
@@ -41,7 +62,7 @@ Implemented:
 - Responsive premium dark React website, semantic controls, keyboard access and loading/empty/error states.
 - Deterministic backend, PostgreSQL, frontend and full-stack browser tests; read-only GitHub Actions workflow.
 
-Music and free-text AI interpretations remain planned. Optional evidence organization is implemented; there is no authentication, payment integration or paid fallback.
+Music is implemented in Week 3. Free-text AI interpretations remain outside the approved capability. Optional evidence organization is implemented; there is no authentication, payment integration or paid fallback.
 
 ![Running ShapShan AI homepage](docs/screenshots/homepage.png)
 
@@ -52,7 +73,7 @@ Actual local application screenshot, captured with Playwright. Artwork is origin
 ```text
 React / TypeScript / Vite
   └─ same-origin /api → Java 21 / Spring Boot 4.1.3
-                         ├─ Open Library: RestClient + bounded Caffeine caches
+                         ├─ Open Library / MusicBrainz: bounded RestClient + Caffeine
                          └─ PostgreSQL 17.12: Flyway + JPA reads / atomic JDBC writes
 ```
 
@@ -70,7 +91,7 @@ From the repository root:
 nvm install
 nvm use
 cp .env.example .env
-# Edit .env: choose a local POSTGRES_PASSWORD and your real Open Library contact email.
+# Edit .env: choose a local POSTGRES_PASSWORD and your real operator contact email (also reused privately for MusicBrainz).
 # Keep User-Agent quoted. Example/noreply addresses cannot enable outbound requests.
 cd frontend
 npm ci
@@ -109,19 +130,21 @@ Separate commands:
 
 ```bash
 (cd backend && ./mvnw -B -ntp verify)
-(cd frontend && npm run typecheck && npm run lint && npm test && npm run build)
+(cd frontend && npm run typecheck && npm run lint && npm run format:check && npm test && npm run build)
 python3 scripts/e2e.py
 python3 scripts/check-wrapper.py
 python3 scripts/check-repository.py
 git diff --check
 ```
 
-The browser harness starts the actual Java backend and a disposable PostgreSQL container against a **synthetic Open Library-shaped HTTP server**. It cleans up only its own processes/container. Ports 8081, 5173, 55433 and 18082 must be free. Browser cases explicitly identify the one API-mocked failure test; other service journeys use the actual backend/database. Normal CI never calls Open Library or AI services.
+The browser harness starts the actual Java backend and a disposable PostgreSQL container against a **synthetic Open Library- and MusicBrainz-shaped HTTP server**. It cleans up only its own processes/container. Ports 8081, 5173, 55433 and 18082 must be free. Browser cases explicitly identify the one API-mocked failure test; other service journeys use the actual backend/database. Normal CI never calls live Open Library, MusicBrainz or AI services.
 
 For opt-in live verification, start the normal stack with a real contact configured, then run:
 
 ```bash
 python3 scripts/live-smoke.py
+python3 scripts/live-music-smoke.py --recording e83bc6ba-eff9-412c-8c11-5153672f25e7
+(cd frontend && node scripts/live-music-verification.mjs)
 (cd frontend && npm run verify:live)
 (cd frontend && node scripts/live-research-verification.mjs)
 # After a real AI-organized report is audited into ignored .local/final-live-inference.json:
@@ -142,8 +165,8 @@ Open Library is a community catalog. Metadata is **source-supported**, not indep
 
 ## Limits and next milestone
 
-Open Library caches and its request pacing are single-instance. Research admission, worker limits, leases and quotas persist in PostgreSQL. Canonical data remains a source snapshot; reports have immutable versions. ISBN lookup follows the provider's selected edition rather than enumerating all duplicate ISBN catalogue records. No artwork rights are assumed. Optional AI only orders eligible evidence; there are no Music APIs. The operator must configure the Open Library contact and review registration/policy before regular public operation. There is no public deployment or project open-source license grant.
+Open Library and MusicBrainz caches and provider pacing are single-instance. Research admission, worker limits, leases and quotas persist in PostgreSQL. Canonical data remains a source snapshot; reports have immutable versions. ISBN lookup follows the provider's selected edition rather than enumerating all duplicate ISBN catalogue records. No artwork rights are assumed. Optional AI only orders eligible evidence; MusicBrainz core metadata and scoped credits share the research pipeline. The operator must configure the Open Library contact and review registration/policy before regular public operation. There is no public deployment or project open-source license grant.
 
-Week 2 live acceptance passed for bounded evidence selection on the owner-confirmed Free plan. Human literary evaluation and broader model-quality testing remain outstanding. Week 3 work is outside this change.
+Week 2 live acceptance passed for bounded evidence selection on the owner-confirmed Free plan. Human literary evaluation and broader model-quality testing remain outstanding. Week 3 extends the verified foundation; see its current acceptance record above.
 
 See [architecture](docs/ARCHITECTURE.md), [decisions](docs/DECISIONS.md), [API](docs/API.md), [database](docs/DATABASE.md), [provider policy](docs/DATA_PROVIDERS.md), [threat model](docs/THREAT_MODEL.md), [roadmap](docs/ROADMAP.md), [release readiness](docs/RELEASE_READINESS.md) and [third-party notices](THIRD_PARTY_NOTICES.md).

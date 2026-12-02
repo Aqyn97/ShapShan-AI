@@ -17,10 +17,12 @@ import java.util.*;
 public class CatalogController {
     private final OpenLibrary provider;
     private final CatalogStore store;
+    private final ContentCatalog catalog;
 
-    public CatalogController(OpenLibrary provider, CatalogStore store) {
+    public CatalogController(OpenLibrary provider, CatalogStore store, ContentCatalog catalog) {
         this.provider = provider;
         this.store = store;
+        this.catalog = catalog;
     }
 
     public record ResolveRequest(
@@ -42,8 +44,8 @@ public class CatalogController {
     }
 
     @GetMapping("/content/{id}")
-    public BookDetails content(@PathVariable UUID id) {
-        return store.find(id);
+    public ContentDetails content(@PathVariable UUID id) {
+        return catalog.find(id);
     }
 
     @GetMapping("/content/{id}/sources")
