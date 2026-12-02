@@ -47,10 +47,11 @@ class GroqResearchProviderTest {
                 new MockResponse()
                         .setHeader("Content-Type", "application/json")
                         .setBody(
-                                "{\"choices\":[{\"message\":{\"content\":\"{\\\"evidenceIds\\\":[]}\"}}],\"usage\":{\"prompt_tokens\":100,\"completion_tokens\":10}}"));
+                                "{\"choices\":[{\"message\":{\"content\":\"{\\\"evidenceIds\\\":[]}\"}}],\"usage\":{\"prompt_tokens\":100,\"completion_tokens\":10,\"total_tokens\":110}}"));
         var output = provider.select(List.of());
         assertThat(output.inputTokens()).isEqualTo(100);
         assertThat(output.outputTokens()).isEqualTo(10);
+        assertThat(output.totalTokens()).isEqualTo(110);
         var request = server.takeRequest();
         assertThat(request.getBody().readUtf8())
                 .contains("json_schema")
@@ -120,5 +121,96 @@ class GroqResearchProviderTest {
                                 .enabled())
                 .isFalse();
         assertThat(server.getRequestCount()).isZero();
+    }
+
+    @Test
+    void eligibleLiveShapedEvidenceFitsWithoutDuplicatedAttributionAndPreservesValues()
+            throws Exception {
+        var facts =
+                java.util.stream.IntStream.range(0, 4)
+                        .mapToObj(
+                                i ->
+                                        new ResearchStore.Fact(
+                                                UUID.randomUUID(),
+                                                "P136",
+                                                Map.of(
+                                                        "value",
+                                                        "synthetic " + "x".repeat(430),
+                                                        "qualifiers",
+                                                        List.of("synthetic qualifier"),
+                                                        "references",
+                                                        List.of("synthetic reference")),
+                                                "https://www.wikidata.org/wiki/Q123",
+                                                "WIKIDATA_CC0_2026_12_01",
+                                                java.time.Instant.EPOCH,
+                                                "CLASSIFICATION",
+                                                true))
+                        .toList();
+        server.enqueue(
+                new MockResponse()
+                        .setHeader("Content-Type", "application/json")
+                        .setBody(
+                                "{\"choices\":[{\"message\":{\"content\":\"{\\\"evidenceIds\\\":[]}\"}}],\"usage\":{\"prompt_tokens\":100,\"completion_tokens\":10,\"total_tokens\":110}}"));
+        provider.select(facts);
+        String encoded = server.takeRequest().getBody().readUtf8();
+        assertThat(encoded.getBytes(java.nio.charset.StandardCharsets.UTF_8).length)
+                .isLessThanOrEqualTo(3500);
+        assertThat(encoded)
+                .doesNotContain(
+                        "https://www.wikidata.org", "WIKIDATA_CC0", "retrievedAt", "aiEligible");
+        var json = new JsonMapper();
+        var sent =
+                json.readTree(
+                        json.readTree(encoded).path("messages").path(1).path("content").asString());
+        assertThat(sent.size()).isEqualTo(facts.size());
+        for (int i = 0; i < facts.size(); i++) {
+            assertThat(sent.path(i).path("id").asString()).isEqualTo(facts.get(i).id().toString());
+            assertThat(sent.path(i).path("value"))
+                    .isEqualTo(json.valueToTree(facts.get(i).value()));
+        }
+    }
+
+    @Test
+    void oversizedEvidenceStillFailsBeforeTransmission() {
+        var fact =
+                new ResearchStore.Fact(
+                        UUID.randomUUID(),
+                        "identityContext",
+                        "x".repeat(4000),
+                        "https://openlibrary.org/dev/docs/api/books",
+                        "CURATED_ORIGINAL_2026_12_01",
+                        java.time.Instant.EPOCH,
+                        "CONTEXT",
+                        true);
+        assertThatThrownBy(() -> provider.select(List.of(fact)))
+                .isInstanceOf(ResearchAiProvider.ProviderFailure.class);
+        assertThat(server.getRequestCount()).isZero();
+    }
+
+    @org.junit.jupiter.params.ParameterizedTest
+    @org.junit.jupiter.params.provider.ValueSource(
+            strings = {
+                "{\"prompt_tokens\":-1,\"completion_tokens\":10}",
+                "{\"prompt_tokens\":100,\"completion_tokens\":10,\"total_tokens\":111}"
+            })
+    void invalidUsageIsNotReconciledAsSuccessful(String usage) {
+        server.enqueue(
+                new MockResponse()
+                        .setBody(
+                                "{\"choices\":[{\"message\":{\"content\":\"{\\\"evidenceIds\\\":[]}\"}}],\"usage\":"
+                                        + usage
+                                        + "}"));
+        assertThatThrownBy(() -> provider.select(List.of()))
+                .isInstanceOf(IllegalArgumentException.class);
+        assertThat(server.getRequestCount()).isEqualTo(1);
+    }
+
+    @Test
+    void explicitRejectionsAndAmbiguousStatusesRemainDistinct() {
+        assertThat(new ResearchAiProvider.ProviderFailure(0).rejected()).isTrue();
+        assertThat(new ResearchAiProvider.ProviderFailure(400).rejected()).isTrue();
+        assertThat(new ResearchAiProvider.ProviderFailure(429).rejected()).isTrue();
+        assertThat(new ResearchAiProvider.ProviderFailure(408).rejected()).isFalse();
+        assertThat(new ResearchAiProvider.ProviderFailure(500).rejected()).isFalse();
     }
 }

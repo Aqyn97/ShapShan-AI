@@ -22,7 +22,7 @@ Default application bounds: 60 requests/minute per direct IP, 12 in-flight API r
 
 All existing guest JSON/custom-header, direct-IP, size and CORS controls apply.
 
-- POST /api/v1/research: `{contentId: UUID, enrich: boolean}`; 202 for a new/active job, 200 for a cached report. Returns `{jobId,reportId,state,reused}`. No public provider, model, quota or worker overrides. Work scope, English, schema/prompt/validator version 1.
+- POST /api/v1/research: `{contentId: UUID, enrich: boolean}`; 202 for a new/active job, 200 for a cached report. Returns `{jobId,reportId,state,reused}`. No public provider, model, quota or worker overrides. Work scope, English, schema/validator version 1 and prompt version 3.
 - GET /api/v1/research/jobs/{id}: safe state, content ID, timestamps, completed report ID and failure category. Worker identity, leases and internal errors are excluded.
 - GET /api/v1/content/{id}/report: current non-withdrawn report or 404.
 - GET /api/v1/reports/{id}: immutable report version, generation mode, creation time, limitations and exact source-supported claims.

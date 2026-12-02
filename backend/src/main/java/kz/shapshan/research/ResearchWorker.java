@@ -92,6 +92,22 @@ public class ResearchWorker {
                         metrics.counter("research.validation_rejected").increment();
                         throw rejected;
                     }
+                    org.slf4j.LoggerFactory.getLogger(getClass())
+                            .info(
+                                    "event=research_ai_validated job_id={} selected_count={}"
+                                            + " selection_fingerprint={} input_tokens={}"
+                                            + " output_tokens={} total_tokens={}",
+                                    lease.id(),
+                                    ordered.size(),
+                                    ResearchStore.hash(
+                                            ordered.stream()
+                                                    .map(UUID::toString)
+                                                    .collect(
+                                                            java.util.stream.Collectors.joining(
+                                                                    ","))),
+                                    output.inputTokens(),
+                                    output.outputTokens(),
+                                    output.totalTokens());
                     if (!ordered.isEmpty()) {
                         var combined = new java.util.ArrayList<UUID>(ordered);
                         for (var id : selected) if (!combined.contains(id)) combined.add(id);
@@ -99,7 +115,24 @@ public class ResearchWorker {
                         mode = "AI_ORGANIZED";
                     }
                 } catch (Exception unavailable) {
-                    quota.outcome(lease.id(), "UNKNOWN", null, null);
+                    int status =
+                            unavailable instanceof ResearchAiProvider.ProviderFailure failure
+                                    ? failure.status()
+                                    : -1;
+                    quota.outcome(
+                            lease.id(),
+                            unavailable instanceof ResearchAiProvider.ProviderFailure failure
+                                            && failure.rejected()
+                                    ? "REJECTED"
+                                    : "UNKNOWN",
+                            null,
+                            null);
+                    org.slf4j.LoggerFactory.getLogger(getClass())
+                            .warn(
+                                    "event=research_ai_fallback job_id={} type={} status={}",
+                                    lease.id(),
+                                    unavailable.getClass().getSimpleName(),
+                                    status);
                     metrics.counter("research.ai_fallback").increment();
                 }
             }

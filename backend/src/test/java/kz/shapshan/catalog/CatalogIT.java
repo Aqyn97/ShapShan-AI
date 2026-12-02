@@ -24,7 +24,7 @@ import java.util.*;
 import java.util.concurrent.*;
 
 @Testcontainers
-@SpringBootTest
+@SpringBootTest(properties = "research.workers-enabled=false")
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
 class CatalogIT {

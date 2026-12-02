@@ -10,11 +10,15 @@ Explicit book research now runs through a durable PostgreSQL job queue and publi
 
 Use **Research this book** on book details; a completed report is shareable at `/reports/{id}`. **Try eligible AI organization** explicitly requests enrichment; it can honestly fall back to facts-only. No page view triggers inference. Optional Wikidata requires an exact external-ID match and defaults off.
 
-Live AI remains disabled until the owner confirms a free-only Groq organization and privately configures `GROQ_API_KEY`, `AI_FREE_ONLY_CONFIRMED=true` and `AI_ENABLED=true` in ignored `.env`. No paid fallback, account upgrade or payment configuration is supported. Do not paste keys in chat or commit them. `RESEARCH_WIKIDATA_ENABLED=true` enables optional contextual retrieval. Preserve the existing Open Library contact.
+AI is disabled by default. For live use, the owner must confirm a free-only Groq organization and privately configure `GROQ_API_KEY`, `AI_FREE_ONLY_CONFIRMED=true` and `AI_ENABLED=true` in ignored `.env`. The owner supplied this confirmation and configuration for the bounded acceptance below. No paid fallback, account upgrade or payment configuration is supported. Do not paste keys in chat or commit them. `RESEARCH_WIKIDATA_ENABLED=true` enables optional contextual retrieval. Preserve the existing Open Library contact.
 
-Status: **Week 2 implemented with external verification pending**. Deterministic verification passed: 96 backend unit/provider tests, 31 PostgreSQL integration tests, 13 frontend tests and 24 browser cases. Hosted [implementation CI](https://github.com/Aqyn97/ShapShan-AI/actions/runs/46698085318) passed.
+Status: **Week 2 complete and fully verified for the constrained evidence-selection architecture**, as of **2026-12-02**. The bounded live campaign made two Groq inference requests: one validated abstention and one successful AI-organized publication. No literary accuracy score or comprehensive model-quality claim is made. Post-live checks passed: **101 backend unit/provider tests, 31 PostgreSQL integration tests, 13 frontend tests and 24 browser tests**, plus formatting and repository checks.
 
-Verification on **2026-12-01** includes live Open Library discovery, exact-ID Wikidata context and a persisted 17-fact report with repeated cache reuse. No live Groq call or human accuracy score is claimed.
+Model `openai/gpt-oss-20b` selected four eligible contextual/classification records for Fantastic Mr Fox; all 17 report fields retain their original source values. Actual provider-reported campaign usage: **2063 input + 895 output = 2958 total tokens**. Report reload and explicit cached enrichment caused no additional reservation or generation. Three real books were prepared with exact-ID eligible evidence. See [release readiness](docs/RELEASE_READINESS.md) for the complete results and final checks.
+
+![Genuine live AI-organized report](docs/screenshots/research-ai-live-desktop.png)
+
+Captured from the normal application on **2026-12-02**, using a real Groq selection, source-supported metadata and original CSS artwork. [Live AI mobile](docs/screenshots/research-ai-live-mobile.png). The model organizes approved evidence; it does not write book summaries or literary analysis. The earlier facts-only capture follows.
 
 ![Live source-supported research report](docs/screenshots/research-live-desktop.png)
 
@@ -120,9 +124,11 @@ For opt-in live verification, start the normal stack with a real contact configu
 python3 scripts/live-smoke.py
 (cd frontend && npm run verify:live)
 (cd frontend && node scripts/live-research-verification.mjs)
+# After a real AI-organized report is audited into ignored .local/final-live-inference.json:
+(cd frontend && node scripts/live-ai-verification.mjs)
 ```
 
-The first command performs three controlled title/author/ISBN searches through Java. The second selects the real Fantastic Mr. Fox ISBN edition through the UI, checks source-supported persistence, repeats selection, runs desktop/mobile accessibility scans and captures live screenshots. The final command explicitly requests a facts-only report, checks persistent report reuse and captures desktop/tablet/mobile research screenshots with axe scans. These are opt-in release checks, never executed by CI. Its factual run summary stays in ignored `.local/`; the operator contact remains exclusively in ignored `.env`. Stop the normal stack before running `scripts/verify.sh`, whose disposable harness needs the same application ports.
+The first command performs three controlled title/author/ISBN searches through Java. The second selects the real Fantastic Mr. Fox ISBN edition through the UI, checks source-supported persistence, repeats selection, runs desktop/mobile accessibility scans and captures live screenshots. The research command explicitly requests a facts-only report and captures desktop/tablet/mobile evidence. The final AI browser check requires an already audited real AI-organized report; it verifies reload, keyboard access, desktop/mobile axe and one explicit cached enrichment without requesting fresh generation. These are opt-in release checks, never executed by CI. Its factual run summary stays in ignored `.local/`; the operator contact remains exclusively in ignored `.env`. Stop the normal stack before running `scripts/verify.sh`, whose disposable harness needs the same application ports.
 
 Production build, without deployment: `./scripts/build.sh`. Outputs are `backend/target/shapshan-api-0.1.0.jar` and `frontend/dist`. Future hosting requires an HTTPS same-origin reverse proxy, SPA history fallback, frontend security headers, trusted proxy design and network egress restrictions.
 
@@ -138,6 +144,6 @@ Open Library is a community catalog. Metadata is **source-supported**, not indep
 
 Open Library caches and its request pacing are single-instance. Research admission, worker limits, leases and quotas persist in PostgreSQL. Canonical data remains a source snapshot; reports have immutable versions. ISBN lookup follows the provider's selected edition rather than enumerating all duplicate ISBN catalogue records. No artwork rights are assumed. Optional AI only orders eligible evidence; there are no Music APIs. The operator must configure the Open Library contact and review registration/policy before regular public operation. There is no public deployment or project open-source license grant.
 
-Week 2 is implemented with external verification pending: the owner must confirm free-only Groq organization status and privately configure credentials before any live inference. Human semantic evaluation is also outstanding. Week 3 work is outside this change.
+Week 2 live acceptance passed for bounded evidence selection on the owner-confirmed Free plan. Human literary evaluation and broader model-quality testing remain outstanding. Week 3 work is outside this change.
 
 See [architecture](docs/ARCHITECTURE.md), [decisions](docs/DECISIONS.md), [API](docs/API.md), [database](docs/DATABASE.md), [provider policy](docs/DATA_PROVIDERS.md), [threat model](docs/THREAT_MODEL.md), [roadmap](docs/ROADMAP.md), [release readiness](docs/RELEASE_READINESS.md) and [third-party notices](THIRD_PARTY_NOTICES.md).

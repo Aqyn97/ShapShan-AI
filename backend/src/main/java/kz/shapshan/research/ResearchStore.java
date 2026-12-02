@@ -105,8 +105,8 @@ public class ResearchStore {
         var active =
                 db.queryForList(
                         "SELECT id,state FROM research_jobs WHERE content_id=? AND mode=? AND state"
-                            + " NOT IN ('COMPLETED','FAILED') AND (snapshot_id=? OR state IN"
-                            + " ('QUEUED','FETCHING')) ORDER BY created_at LIMIT 1",
+                                + " NOT IN ('COMPLETED','FAILED') AND (snapshot_id=? OR state IN"
+                                + " ('QUEUED','FETCHING')) ORDER BY created_at LIMIT 1",
                         content,
                         enrich ? "ENRICH" : "FACTS_ONLY",
                         snapshot);
@@ -219,7 +219,7 @@ public class ResearchStore {
                                                                         r.get("ai_eligible"),
                                                                         r.get("category")))
                                                 .toList())
-                                + ":scope-work:language-en:schema1:prompt1:validation1:model-gpt-oss-20b");
+                                + ":scope-work:language-en:schema1:prompt3:validation1:model-gpt-oss-20b");
         UUID proposed = UUID.randomUUID();
         db.update(
                 "INSERT INTO research_snapshots VALUES (?,?,?,?) ON"
@@ -376,7 +376,7 @@ public class ResearchStore {
                         l.contentId());
         UUID report = UUID.randomUUID();
         db.update(
-                "INSERT INTO research_reports VALUES (?,?,?,?,?,?, '1','1','1',?,?,?)",
+                "INSERT INTO research_reports VALUES (?,?,?,?,?,?, '1','3','1',?,?,?)",
                 report,
                 l.contentId(),
                 l.snapshotId(),

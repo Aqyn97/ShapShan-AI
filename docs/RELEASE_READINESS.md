@@ -1,3 +1,7 @@
+# Release readiness
+
+Latest acceptance date: **2026-12-02**, Asia/Almaty. **Week 2 complete and fully verified for bounded evidence selection**, including one genuine AI-assisted publication and cache/reload verification. The completed live acceptance and post-live checks are recorded at the end of this document; earlier pending statuses are historical. The new publication's exact SHA and hosted CI outcome are checked after push and returned in the final verification report.
+
 # Week 1 release readiness
 
 Verification date: **2026-11-29**, Asia/Almaty.
@@ -110,7 +114,7 @@ The checkout and remote main still matched `e658ad6855d1d9340866f0d9c6bfd490d5eb
 
 # Week 2 implementation verification — 2026-12-01
 
-Status: **Week 2 implemented with external verification pending.** Deterministic checks and live non-AI provider verification passed; no live AI success is claimed. The implementation checkpoint and successful hosted verification are recorded below. Week 1 baseline `ee8f95de4a65128d6cb4fcd76953868e4f6ea0c5` passed unchanged verification before implementation: 40 backend unit/provider tests, 11 PostgreSQL integration tests, 9 frontend tests and 18 browser cases.
+Status at the initial December 1 checkpoint: **Week 2 implemented with external verification pending.** Deterministic checks and live non-AI provider verification had passed; no live AI success was claimed at that point. The implementation checkpoint and successful hosted verification are recorded below. Week 1 baseline `ee8f95de4a65128d6cb4fcd76953868e4f6ea0c5` passed unchanged verification before implementation: 40 backend unit/provider tests, 11 PostgreSQL integration tests, 9 frontend tests and 18 browser cases.
 
 Checklist:
 - [x] Inspect baseline, conventions, source policies and official provider documentation.
@@ -156,4 +160,38 @@ Owned Java/Vite processes were stopped, then only Compose project shapshan-ai's 
 
 Implementation commit **5ec610425146b55eb66eb589c2aaadd7e39131ac** was pushed to the existing private Aqyn97/ShapShan-AI main branch. Git ls-remote matched the local SHA, with zero commits ahead/behind and a clean working tree. GitHub API confirmed [Application verification run 46698085318](https://github.com/Aqyn97/ShapShan-AI/actions/runs/46698085318) completed with **success** for that exact commit: repository/wrapper policy, backend/provider/PostgreSQL checks, frontend checks and actual full-stack browser verification all passed. Normal CI used deterministic providers and no live credentials.
 
-This documentation follow-up records the observed checkpoint outcome. Its own remote SHA and newly triggered hosted run are checked after push and supplied in the final verification report; the successful run above applies specifically to the implementation commit. Full Week 2 live-model acceptance remains pending the owner's free-only Groq confirmation and private key.
+This documentation follow-up records the observed checkpoint outcome. Its own remote SHA and newly triggered hosted run are checked after push and supplied in the final verification report; the successful run above applies specifically to the implementation commit. At that checkpoint, full Week 2 live-model acceptance still required the owner's free-only Groq confirmation and private key.
+
+# Final Week 2 live acceptance follow-up — 2026-12-01
+
+Preflight status on December 1 remained **implemented with external verification pending** until a genuine nonempty validated selection could be published. The owner explicitly confirmed the Free plan and privately configured the key. Authenticated model availability passed. The approved runtime configuration is kept solely in ignored owner-only local .env; defaults in Git remain disabled.
+
+Prepared exact real-book identities OL45804W/Q2320903, OL59800W/Q2008211 and OL1168083W/Q208460 with four, four and five eligible contextual/classification fields respectively. The preserved database now also contains their facts-only reports. No reports, reservations or volumes were deleted. OL66554W lacked exact Wikidata enrichment and was not assigned a substitute identity.
+
+Corrected a material medium preflight defect: duplicated attribution caused otherwise eligible real evidence to exceed the unchanged 3500-byte request bound. Compact typed inputs preserve IDs, full values, categories, qualifiers and references; attribution and permissions stay authoritative in the snapshot. Added request-preservation/oversize regressions and safe numeric usage/status audit metadata. No inference validation was weakened.
+
+First actual inference job 4d585011-6084-4ab8-80f2-2d57b8d1d60b completed with accepted empty selection and FACTS_ONLY report 2a55ac3d-a5f9-4b2a-8f3f-8463581598d2. Actual provider usage: 1019 input + 237 output = 1256 total. Reservation outcome SUCCEEDED reflects usage reconciliation, not AI-assisted acceptance. Prompt version 3 clarifies attributed fact-sheet selection; a separate job must wait for normal admission. The original reservation is retained and never reused for another call.
+
+Full deterministic follow-up verification passed after fixing catalog-test isolation: **101 backend unit/provider tests, 31 PostgreSQL integration tests, 13 frontend tests and 24 browser cases**, with TypeScript, ESLint, production build, wrapper/repository policy and whitespace checks. The first full rerun exposed scheduled research workers contending with catalog-test TRUNCATE; catalog-only tests now disable the unrelated scheduler, while actual browser journeys retain real scheduled workers. No assertion or PostgreSQL requirement was suppressed. Formatting also passed.
+
+The persistent five-new-jobs/client/hour bound requires waiting until 17:56:27 UTC (22:56:27 Almaty) before a new live job. No clock, admission record, reservation or quota is altered to accelerate verification. The first successful provider response remains an abstention, so live AI-assisted acceptance is still pending.
+
+# Completed final live acceptance — 2026-12-02
+
+Latest status: **Week 2 complete and fully verified for the constrained evidence-selection architecture.** This bounded acceptance supersedes earlier pending statuses. It does not assert human literary accuracy or broad model-quality validation. Week 3 was not started.
+
+Owner explicitly confirmed the Free plan and configured the key privately on December 1. Authenticated model availability passed on both days. After the first valid abstention, prompt 3 clarified attributed fact-sheet organization. The second new job ran on December 2 after the admission window expired naturally; no clocks, records, reservations or limits were reset. An interrupted verification session was resumed with the preserved database.
+
+Actual campaign: **two live Groq requests**, both model openai/gpt-oss-20b. Request 1: 1019 input / 237 output / 1256 total, empty valid selection, FACTS_ONLY version 3. Request 2: 1044 input / 658 output / 1702 total, four eligible IDs, successfully published AI_ORGANIZED version 4. Campaign totals: 2063 input / 895 output / 2958 total, all derived from provider-reported fields. The input/output figures are durable in two SUCCEEDED reservations; provider totals are retained in safe audit metadata. One AI-assisted report was published: 0329dbdf-8506-4e6f-b112-276935d28c42, job 5949a657-b896-4a5a-8129-3a6c42e2bb0a.
+
+Validated selection: original work/edition context, P136 genre, P577 publication and P31 classification. The first four published claim IDs reproduce the accepted selection digest; all 17 report values match their original persisted source evidence. Cross-content mismatch query returned zero, canonical OL45804W count remained one, and facts-only versions 2 and 3 remain readable. No raw Open Library bibliographic data entered inference. The context is useful for an attributed catalog fact sheet, with no plot, theme or audience assertion. This is implementing-agent review, not human literary evaluation.
+
+Actual browser acceptance: desktop 1280×800 and mobile 390×844, zero axe violations, no overflow, keyboard navigation reaches evidence. Page view and reload submitted no research. An explicit repeated enrichment returned HTTP 200 with the same report; reservation count stayed two and job count stayed seven. Captured genuine research-ai-live-desktop.png and research-ai-live-mobile.png, visually inspected, original CSS artwork and no synthetic model output or remote covers.
+
+Separate skeptical review covered fixed endpoints/disabled redirects, key/contact handling, safe status/count/digest/usage logs, structured membership validation, cross-content keys, historical immutability, one-attempt reservations, ambiguous outcomes, cache identity and guest controls. The request-size issue and catalog-test scheduler contention were corrected with relevant regressions; eligibility and required failures were preserved. No unresolved critical, high or material medium finding is known. Final post-live suite, privacy checks and publication evidence follow.
+
+## Post-live release checks — 2026-12-02
+
+The complete suite passed again after live acceptance: **101 backend unit/provider tests, 31 real PostgreSQL integration tests, 13 frontend tests and 24 deterministic browser tests**, zero failures/errors/skips. Wrapper integrity, locked npm installation, TypeScript, ESLint, production build, formatting, repository artifact/secret patterns and whitespace passed. Normal CI remains deterministic and uses no live credentials.
+
+Owned Java/Vite processes and only Compose project shapshan-ai's database service were stopped. The named development volume and all seven completed research jobs, historical reports and two provider reservations are preserved. No Music integration, Week 3 work, deployment, visibility change, billing upgrade or paid fallback occurred. Final privacy/scope checks precede the authorized private-main publication; the actual new remote SHA and hosted workflow outcome are verified afterward and reported separately.
