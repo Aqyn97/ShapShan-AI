@@ -33,7 +33,9 @@ class MusicBrainzTest {
                         URI.create("http://127.0.0.1:" + server.getPort() + "/ws/2/"),
                         "Synthetic fixture",
                         Duration.ofMillis(20),
-                        Duration.ofMillis(250),
+                        // Ordinary response/identity tests must tolerate cold CI HTTP startup.
+                        // The dedicated timeout regression below keeps its own 250 ms bound.
+                        Duration.ofSeconds(2),
                         1048576);
         client = new MusicHttpClient(p, env);
         provider = new MusicBrainz(client, p);
@@ -176,9 +178,27 @@ class MusicBrainzTest {
 
     @Test
     void timeoutIsBoundedAndNotRetried() {
-        server.enqueue(new MockResponse().setHeadersDelay(1, TimeUnit.SECONDS).setBody("{}"));
-        assertThatThrownBy(() -> provider.search(new MusicQuery("slow", "", 1, 1)))
-                .isInstanceOf(ApiFailure.class);
+        var env = new MockEnvironment();
+        env.setActiveProfiles("test");
+        var config =
+                new MusicProperties(
+                        URI.create("http://127.0.0.1:" + server.getPort() + "/ws/2/"),
+                        "Synthetic fixture",
+                        Duration.ofMillis(20),
+                        Duration.ofMillis(250),
+                        1048576);
+        var bounded = new MusicBrainz(new MusicHttpClient(config, env), config);
+        server.enqueue(
+                new MockResponse()
+                        .setHeadersDelay(1, TimeUnit.SECONDS)
+                        .setBody("{\"count\":0,\"recordings\":[]}"));
+        assertThatThrownBy(() -> bounded.search(new MusicQuery("slow", "", 1, 1)))
+                .isInstanceOfSatisfying(
+                        ApiFailure.class,
+                        e -> {
+                            assertThat(e.status()).isEqualTo(502);
+                            assertThat(e.code()).isEqualTo("RESPONSE_TIMEOUT");
+                        });
         assertThat(server.getRequestCount()).isEqualTo(1);
     }
 
