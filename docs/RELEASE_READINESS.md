@@ -1,5 +1,7 @@
 # Release readiness
 
+Final portfolio owner steps are in [PUBLIC_RELEASE_PREPARATION.md](PUBLIC_RELEASE_PREPARATION.md); complete-history/privacy and publication-surface findings are in [PUBLIC_REPOSITORY_AUDIT.md](PUBLIC_REPOSITORY_AUDIT.md). No public release, visibility change or independent human review is claimed.
+
 Current Week 4 verification is recorded in [WEEK4_VERIFICATION.md](WEEK4_VERIFICATION.md). The earlier Week 1–3 sections below are preserved historical checkpoints; their pending Week 4 statements do not describe the current implementation.
 
 ## Historical Week 1–3 acceptance

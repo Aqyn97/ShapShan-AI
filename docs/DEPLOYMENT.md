@@ -1,5 +1,7 @@
 # Deployment candidate — 2026-12-04
 
+Owner account setup, provider single-IP clarification, exact initial AI-disabled settings and public acceptance steps are now in [PUBLIC_RELEASE_PREPARATION.md](PUBLIC_RELEASE_PREPARATION.md).
+
 Status: locally verified package; no public deployment, hosting account or public URL. No spending, payment attachment or legal acceptance occurred.
 
 ## Topology
@@ -49,7 +51,7 @@ Candidate, **not provisioned or guaranteed**: Render Free web service + separate
 
 - [Render Free](https://render.com/docs/free): 512 MiB/0.1 CPU, 750 free instance hours per workspace/month, idle sleep after 15 minutes and cold starts, ephemeral filesystem, no persistent disks; free Render PostgreSQL expires after 30 days, so it is unsuitable for this durable demonstration.
 - [Render outbound bandwidth](https://render.com/docs/outbound-bandwidth) and [FAQ](https://render.com/docs/faq): Hobby includes 5 GB. With no payment method, quota exhaustion can suspend services/builds; a payment method can permit billed overages. Do not attach one or upgrade. Confirm current build-minute and workspace limits in the owner's account. No artificial keep-alives.
-- [Neon pricing](https://neon.com/pricing) and [official Free-plan quota FAQ](https://github.com/neondatabase/website/blob/main/content/faqs/free-plan-limits-and-quotas.md): $0/no card or time limit, 100 CU-hours/month/project, 1 GB/project and 20 GB total free storage, 5 GB transfer/project, 5-minute idle scale-to-zero. Exhaustion can suspend compute/deny writes; that is an availability limit, not unlimited storage or a backup promise. Region, live quota and recovery options need account confirmation.
+- [Neon pricing](https://neon.com/pricing) and [current plan/quota table](https://neon.com/docs/introduction/plans): $0/no card or time limit, 100 CU-hours/month/project, 1 GB/project and 20 GB total free storage, 5 GB transfer/project, 5-minute idle scale-to-zero. Exhaustion can suspend compute/deny writes; that is an availability limit, not unlimited storage or a backup promise. Region, live quota and recovery options need account confirmation.
 - [pgJDBC TLS](https://jdbc.postgresql.org/documentation/ssl/): require hostname/certificate verification; `require` alone is insufficient. No nonvalidating SSL factory.
 
 Before public creation the owner must authorize deployment, choose/approve region and account/terms, confirm $0 limits without a payment method/paid overages, provider identification/registration and non-commercial compatibility, permissions/privacy, separate database, recovery copies and tested HTTPS/proxy behavior. Open Library registration and MusicBrainz non-commercial use must be resolved for the actual service. No stable release tag before those gates and independent human review.

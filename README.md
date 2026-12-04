@@ -69,7 +69,7 @@ Normal checks use deterministic upstream fixtures and disposable real PostgreSQL
 
 The production package uses one HTTPS origin and a separate verified-TLS PostgreSQL database. Providers and AI are disabled by default in production. No account, hosting plan, public service, paid fallback or visibility change has been created. Public deployment requires owner authorization, provider compliance, account/terms decisions, a verified cost ceiling and external HTTPS checks. Free-tier memory and local test results are not production capacity guarantees.
 
-[Deployment](docs/DEPLOYMENT.md) · [Operations and recovery](docs/OPERATIONS.md) · [API](docs/API.md) · [Database](docs/DATABASE.md) · [Provider rights](docs/DATA_PROVIDERS.md) · [Security](SECURITY.md) · [Threat model](docs/THREAT_MODEL.md) · [Portfolio](docs/PORTFOLIO.md) · [Release notes](docs/RELEASE_NOTES_1.0.0-rc.1.md) · [Milestone history](docs/VERIFICATION_HISTORY.md).
+[Public release preparation](docs/PUBLIC_RELEASE_PREPARATION.md) · [Deployment](docs/DEPLOYMENT.md) · [Operations and recovery](docs/OPERATIONS.md) · [API](docs/API.md) · [Database](docs/DATABASE.md) · [Provider rights](docs/DATA_PROVIDERS.md) · [Security](SECURITY.md) · [Threat model](docs/THREAT_MODEL.md) · [Portfolio](docs/PORTFOLIO.md) · [Release notes](docs/RELEASE_NOTES_1.0.0-rc.1.md) · [Milestone history](docs/VERIFICATION_HISTORY.md).
 
 Built by **Tulegen Yerassyl**, SDU University, Kazakhstan. This repository includes agent-assisted engineering; no claim of solely handwritten implementation or independent human approval is made.
 

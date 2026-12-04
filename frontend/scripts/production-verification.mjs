@@ -96,6 +96,10 @@ try {
     assert.equal(r.status(), 200);
     assert.match(r.headers()["content-type"], /javascript/);
     assert.match(r.headers()["cache-control"], /immutable/);
+    assert.match(
+      await r.text(),
+      /Third-party notices: \/THIRD_PARTY_LICENSES[.]txt/,
+    );
   }
   const missing = await page.request.get(
     origin + "/api/v1/not-a-real-endpoint",

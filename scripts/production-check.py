@@ -50,7 +50,9 @@ try:
   if subprocess.run(['docker','exec',db,'pg_isready','-h','127.0.0.1','-U','shapshan'],stdout=subprocess.DEVNULL,stderr=subprocess.DEVNULL).returncode==0:break
   time.sleep(.5)
  else:raise RuntimeError('Production test database not ready')
- values=dict(DATABASE_JDBC_URL='jdbc:postgresql://db:5432/release?sslmode=verify-full&sslrootcert=/run/release/ca.crt',DATABASE_USERNAME='shapshan',DATABASE_PASSWORD=password,APP_PUBLIC_ORIGIN='https://127.0.0.1:18443',PRIVATE_DATABASE_CONFIRMED='true',DEMO_SEED_ENABLED='true',OPEN_LIBRARY_ENABLED='false',MUSICBRAINZ_ENABLED='false',RESEARCH_WIKIDATA_ENABLED='false',AI_ENABLED='false',AI_FREE_ONLY_CONFIRMED='false',PORT='8443',SERVER_SSL_ENABLED='true',SERVER_SSL_KEY_STORE='file:/run/release/app.p12',SERVER_SSL_KEY_STORE_TYPE='PKCS12',SERVER_SSL_KEY_STORE_PASSWORD=p12password)
+ # Render supplies its assigned HTTPS origin at runtime. Exercise Spring's nested
+ # placeholder resolution so the owner need not guess the URL before creation.
+ values=dict(DATABASE_JDBC_URL='jdbc:postgresql://db:5432/release?sslmode=verify-full&sslrootcert=/run/release/ca.crt',DATABASE_USERNAME='shapshan',DATABASE_PASSWORD=password,APP_PUBLIC_ORIGIN='${RENDER_EXTERNAL_URL}',RENDER_EXTERNAL_URL='https://127.0.0.1:18443',PRIVATE_DATABASE_CONFIRMED='true',DEMO_SEED_ENABLED='true',OPEN_LIBRARY_ENABLED='false',MUSICBRAINZ_ENABLED='false',RESEARCH_WIKIDATA_ENABLED='false',AI_ENABLED='false',AI_FREE_ONLY_CONFIRMED='false',PORT='8443',SERVER_SSL_ENABLED='true',SERVER_SSL_KEY_STORE='file:/run/release/app.p12',SERVER_SSL_KEY_STORE_TYPE='PKCS12',SERVER_SSL_KEY_STORE_PASSWORD=p12password)
  envfile=state/'runtime.env';envfile.write_text(''.join(k+'='+v+'\n' for k,v in values.items()));os.chmod(envfile,0o600)
  mounts=['-v',certvolume+':/run/release:ro']
  common=['--network',network,'--env-file',str(envfile),*mounts,'--read-only','--tmpfs','/tmp:rw,nosuid,noexec,size=64m,mode=1777','--cap-drop','ALL','--security-opt','no-new-privileges:true','--pids-limit','128','--memory','512m']
@@ -64,6 +66,10 @@ try:
  status,headers,html=request('/reports/'+reports[0]['reportId']);assert status==200 and b'<html' in html
  assert "script-src 'self'" in headers['Content-Security-Policy'] and 'unsafe-inline' not in headers['Content-Security-Policy']
  assert headers['X-Frame-Options']=='DENY' and 'max-age=' in headers['Strict-Transport-Security']
+ notice_status,notice_headers,notice_body=request('/THIRD_PARTY_LICENSES.txt')
+ assert notice_status==200 and 'text/plain' in notice_headers['Content-Type']
+ for expected in [b'Permission is hereby granted',b'react@',b'lucide-react@']:
+  assert expected in notice_body,'Packaged upstream license notice missing'
  for r in reports:
   assert json.loads(request('/api/v1/reports/'+r['reportId'])[2])['generationMode']=='FACTS_ONLY'
   assert json.loads(request('/api/v1/reports/'+r['reportId']+'/understanding')[2])['quickUnderstanding']
@@ -78,7 +84,7 @@ try:
  run(['docker','restart','-t','30',app],stdout=subprocess.DEVNULL);wait()
  for id,original in before.items():assert json.loads(request('/api/v1/reports/'+id)[2])==original
  assert sql('SELECT count(*) FROM ai_reservations;')=='0'
- result=dict(verifiedAt=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),image='shapshan-ai:1.0.0-rc.1',runtimeUser=user,readOnlyRoot=True,capabilitiesDropped=True,privateTlsPostgresVerified=True,localHttpsVerified=True,insecureConfigRejectedBeforeConnection=True,demoReports=reports,preservedAfterRestart=True,aiReservations=0,memorySamples=dict(afterSeed=stat,afterBrowser=after_browser),memoryLimitMiB=512,notPeakOrCapacityMeasurement=True,publicDeployment=False)
+ result=dict(verifiedAt=time.strftime('%Y-%m-%dT%H:%M:%SZ',time.gmtime()),image='shapshan-ai:1.0.0-rc.1',runtimeUser=user,readOnlyRoot=True,capabilitiesDropped=True,privateTlsPostgresVerified=True,localHttpsVerified=True,renderOriginPlaceholderVerified=True,insecureConfigRejectedBeforeConnection=True,demoReports=reports,preservedAfterRestart=True,aiReservations=0,memorySamples=dict(afterSeed=stat,afterBrowser=after_browser),memoryLimitMiB=512,notPeakOrCapacityMeasurement=True,publicDeployment=False)
  (ROOT/'.local/week4-production-result.json').write_text(json.dumps(result,indent=2)+'\n');print(json.dumps({k:v for k,v in result.items() if k!='demoReports'},indent=2))
 finally:
  for container in reversed(created):

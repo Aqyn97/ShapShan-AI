@@ -8,14 +8,16 @@
   },
   "scripts": {
     "dev": "vite --host 127.0.0.1",
-    "build": "tsc -b && vite build",
+    "build": "npm run check:notices && tsc -b && vite build",
     "typecheck": "tsc -b",
     "lint": "eslint .",
     "test": "vitest run",
     "test:browser": "playwright test",
     "preview": "vite preview --host 127.0.0.1",
     "format:check": "prettier --check src tests scripts *.ts *.js *.json",
-    "verify:live": "node scripts/live-verification.mjs"
+    "verify:live": "node scripts/live-verification.mjs",
+    "check:notices": "node scripts/check-notices.mjs",
+    "notices:write": "node scripts/check-notices.mjs --write"
   },
   "dependencies": {
     "@tanstack/react-query": "5.108.4",
