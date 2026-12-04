@@ -11,7 +11,7 @@ A separate review pass by the implementing agent covers the application across W
 | New context made the old universal “no audience recommendations” disclaimer inaccurate | Low | New reports disclose original source-linked wording, subjective suggestions and no comprehensive analysis; historical reports remain unchanged |
 | HTTPS-origin rejection response needed the same API security headers | Low | Headers set before early rejection; production filter and container checks |
 | Known Java/npm advisories | No finding in observed sets | npm audit zero known advisories; OSV query for 103 runtime coordinates returned no entries. Point-in-time, incomplete security coverage |
-| Container OS advisory coverage | Limitation | Docker Scout requires login; no account registration or billing change performed. No clean OS-scan claim |
+| Runtime OS advisories discovered after the first checkpoint | High / medium | Checksum-verified Trivy 0.77.0 found seven unique advisories / 13 package findings; exact vendor fixes pinned, final all-severity scan zero known findings across 73 runtime OS packages, and production browser/TLS/restart verification passed again. No account/payment change |
 | Independent human usefulness / semantic quality | External prerequisite | Rubric and 20 honest cases prepared, zero human reviews; 12 previews/eight versions/two published identities disclosed |
 | Public infrastructure / proxy / cost / registration | External prerequisite | No deployment; exact gates and local package in DEPLOYMENT.md |
 

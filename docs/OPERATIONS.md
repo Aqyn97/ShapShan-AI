@@ -55,7 +55,7 @@ Feedback deletion has no report cascade. No other destructive cleanup is current
 
 ## Backup and real restore
 
-Before V4 a custom-format `pg_dump -Fc` was written into ignored owner-only `.local/backups` (directory 0700, archive 0600). The actual December 3 restore into a separate disposable PostgreSQL compared all 24 public tables by count and sorted-row digest and verified historical Book/Music AI reports: all matched. Archive size 101,572 bytes; 10 reports, 204 claims and three AI reservations preserved. This is local recovery evidence, not managed-provider recovery certification.
+Before V4 a custom-format `pg_dump -Fc` was written into ignored owner-only `.local/backups` (directory 0700, archive 0600). The actual December 3 restore into a separate disposable PostgreSQL compared all 24 public tables by count and sorted-row digest and verified historical Book/Music AI reports: all matched. Archive size 101,572 bytes; 10 reports, 204 claims and three AI reservations preserved. A second December 4 restore verified the final populated V4 archive (116,913 bytes): all 28 tables matched counts/digests, including six canonical items, 14 reports and five reservations. Both ignored owner-only archives are retained. This is local recovery evidence, not managed-provider recovery certification.
 
 Use private connection configuration or the project container's existing variables, never a password on a command line:
 

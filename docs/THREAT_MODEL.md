@@ -6,7 +6,7 @@ New boundaries: compiled HTML served by Java, category feedback, static reviewed
 
 PostgreSQL serializes provider starts and pauses across overlap/restart without HTTP transactions. Feedback accepts only five enums and stores a private salted hash under shared rate limits; no anonymous guest correction/withdrawal authority is granted. Retention is an operator-enforced 90-day target, not automatic deletion. Immutable history is retained. Direct proxy IPs share quotas; arbitrary forwarded headers are never trusted.
 
-Known-advisory checks: npm audit and 103 Java runtime coordinates queried against OSV reported no known findings in the observed sets. Docker Scout required sign-in and could not complete without account involvement; image/OS vulnerability coverage remains incomplete. No penetration test, zero-vulnerability guarantee, full WCAG certification or independent human approval is claimed. Focused implementing-agent review and regression findings are in RELEASE_READINESS.md.
+Known-advisory checks: npm audit and 103 Java runtime coordinates queried against OSV reported no known findings in the observed sets. Docker Scout required sign-in; checksum-verified Trivy 0.77.0 supplied local runtime OS coverage instead. The base image had three unique high and four medium advisories (BusyBox/OpenSSL/Expat/zlib), addressed with exact vendor package pins on both architecture indexes. Final all-severity scan and rebuilt-container outcomes are recorded in WEEK4_VERIFICATION.md. No penetration test, zero-vulnerability guarantee, full WCAG certification or independent human approval is claimed. Focused implementing-agent review and regression findings are in RELEASE_READINESS.md.
 
 ## Historical Week 1–3 notes
 
