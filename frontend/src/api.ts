@@ -9,6 +9,7 @@ export interface Candidate {
   publicationDate: string | null;
 }
 export interface SearchResult {
+  retrievedAt?: string;
   results: Candidate[];
   total: number;
   page: number;

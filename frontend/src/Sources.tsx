@@ -49,17 +49,19 @@ export function SourcePanel({ id }: { id: string }) {
         <details key={source.id}>
           <summary>
             <span>
-              {source.provider === "CURATED"
-                ? "Manually curated context"
-                : source.provider === "MUSICBRAINZ"
-                  ? source.externalId.split(":")[0] + " record"
-                  : source.provider === "WIKIDATA"
-                    ? "Wikidata record"
-                    : source.externalId.endsWith("A")
-                      ? "Author record"
-                      : source.externalId.endsWith("M")
-                        ? "Edition record"
-                        : "Work record"}{" "}
+              {source.provider === "EDITORIAL"
+                ? "Project-authored context"
+                : source.provider === "CURATED"
+                  ? "Manually curated context"
+                  : source.provider === "MUSICBRAINZ"
+                    ? source.externalId.split(":")[0] + " record"
+                    : source.provider === "WIKIDATA"
+                      ? "Wikidata record"
+                      : source.externalId.endsWith("A")
+                        ? "Author record"
+                        : source.externalId.endsWith("M")
+                          ? "Edition record"
+                          : "Work record"}{" "}
               · {source.externalId}
             </span>
           </summary>

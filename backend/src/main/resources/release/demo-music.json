@@ -1,0 +1,811 @@
+{
+  "recordingId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+  "title": "Midnight City",
+  "durationMs": 243278,
+  "disambiguation": "",
+  "retrievedAt": "2026-12-02T14:29:41.665517+00:00",
+  "coverage": [
+    "Selected snapshot: at most 12 artist credits, 3 compositions, 5 releases, and 20 allowlisted credits per entity. At most two release detail lookups; this is not an exhaustive release history.",
+    "Additional linked releases were omitted; MusicBrainz lookup itself caps linked entities at 25."
+  ],
+  "artistCredits": [
+    {
+      "artistId": "6d7b7cd4-254b-4c25-83f6-dd20f98ceacd",
+      "artistName": "M83",
+      "creditedName": "M83",
+      "joinPhrase": ""
+    }
+  ],
+  "works": [
+    {
+      "id": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+      "title": "Midnight City",
+      "performance": {
+        "end": null,
+        "begin": null,
+        "typeId": "a3005666-a872-32c3-ad06-98af558e99b0",
+        "direction": "forward",
+        "attributes": []
+      }
+    }
+  ],
+  "releases": [
+    {
+      "id": "0b87ebcf-216b-4255-9c19-93c12861f173",
+      "title": "Hurry Up, We’re Dreaming",
+      "date": "2011-10-17",
+      "releaseGroupId": "5f898a60-acc5-48fc-a11b-2926084c0924",
+      "releaseGroupTitle": "Hurry Up, We’re Dreaming",
+      "primaryType": "Album"
+    },
+    {
+      "id": "2651f1c2-1f99-4c7b-a62e-6a7fb8b71914",
+      "title": "Hurry Up, We’re Dreaming",
+      "date": "2011-10-14",
+      "releaseGroupId": "5f898a60-acc5-48fc-a11b-2926084c0924",
+      "releaseGroupTitle": "Hurry Up, We’re Dreaming",
+      "primaryType": "Album"
+    },
+    {
+      "id": "b4cf4c88-794b-4990-a954-f99bfd642bc8",
+      "title": "Midnight City: remix EP",
+      "date": "2011-09-26",
+      "releaseGroupId": "d89c6625-790c-471a-9f1a-a9a8592afee7",
+      "releaseGroupTitle": "Midnight City",
+      "primaryType": "Single"
+    },
+    {
+      "id": "e2d138e1-b519-4ae0-9d74-39a7a18ed649",
+      "title": "Midnight City: Remix EP",
+      "date": "2011-09-26",
+      "releaseGroupId": "d89c6625-790c-471a-9f1a-a9a8592afee7",
+      "releaseGroupTitle": "Midnight City",
+      "primaryType": "Single"
+    },
+    {
+      "id": "f63db902-5412-4e26-8512-9eb20d0d7009",
+      "title": "Midnight City",
+      "date": "2011-09-27",
+      "releaseGroupId": "d89c6625-790c-471a-9f1a-a9a8592afee7",
+      "releaseGroupTitle": "Midnight City",
+      "primaryType": "Single"
+    }
+  ],
+  "credits": [
+    {
+      "end": null,
+      "role": "instrument",
+      "begin": null,
+      "ended": false,
+      "scope": "RECORDING",
+      "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+      "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+      "direction": "backward",
+      "artistName": "Justin Meldal‐Johnsen",
+      "attributes": [
+        "drum machine"
+      ],
+      "sourceCredit": "",
+      "targetCredit": "",
+      "attributeValues": {},
+      "attributeCredits": {
+        "drum machine": "programming"
+      },
+      "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+    },
+    {
+      "end": null,
+      "role": "instrument",
+      "begin": null,
+      "ended": false,
+      "scope": "RECORDING",
+      "artistId": "b6927fc7-8a2f-48d9-a15c-9989606841f5",
+      "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+      "direction": "backward",
+      "artistName": "James King",
+      "attributes": [
+        "saxophone"
+      ],
+      "sourceCredit": "",
+      "targetCredit": "",
+      "attributeValues": {},
+      "attributeCredits": {},
+      "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+    },
+    {
+      "end": null,
+      "role": "instrument",
+      "begin": null,
+      "ended": false,
+      "scope": "RECORDING",
+      "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+      "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+      "direction": "backward",
+      "artistName": "Justin Meldal‐Johnsen",
+      "attributes": [
+        "electric guitar"
+      ],
+      "sourceCredit": "",
+      "targetCredit": "",
+      "attributeValues": {},
+      "attributeCredits": {},
+      "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+    },
+    {
+      "end": null,
+      "role": "composer",
+      "begin": null,
+      "ended": false,
+      "scope": "WORK",
+      "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+      "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+      "direction": "backward",
+      "artistName": "Anthony Gonzalez",
+      "attributes": [],
+      "sourceCredit": "",
+      "targetCredit": "",
+      "attributeValues": {},
+      "attributeCredits": {},
+      "relationshipTypeId": "d59d99ea-23d4-4a80-b066-edca32ee158f"
+    },
+    {
+      "end": null,
+      "role": "producer",
+      "begin": null,
+      "ended": false,
+      "scope": "RECORDING",
+      "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+      "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+      "direction": "backward",
+      "artistName": "Justin Meldal‐Johnsen",
+      "attributes": [],
+      "sourceCredit": "",
+      "targetCredit": "",
+      "attributeValues": {},
+      "attributeCredits": {},
+      "relationshipTypeId": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "end": null,
+      "role": "lyricist",
+      "begin": null,
+      "ended": false,
+      "scope": "WORK",
+      "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+      "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+      "direction": "backward",
+      "artistName": "Justin Meldal‐Johnsen",
+      "attributes": [],
+      "sourceCredit": "",
+      "targetCredit": "",
+      "attributeValues": {},
+      "attributeCredits": {},
+      "relationshipTypeId": "3e48faba-ec01-47fd-8e89-30e81161661c"
+    },
+    {
+      "end": null,
+      "role": "composer",
+      "begin": null,
+      "ended": false,
+      "scope": "WORK",
+      "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+      "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+      "direction": "backward",
+      "artistName": "Justin Meldal‐Johnsen",
+      "attributes": [],
+      "sourceCredit": "",
+      "targetCredit": "",
+      "attributeValues": {},
+      "attributeCredits": {},
+      "relationshipTypeId": "d59d99ea-23d4-4a80-b066-edca32ee158f"
+    },
+    {
+      "end": null,
+      "role": "instrument",
+      "begin": null,
+      "ended": false,
+      "scope": "RECORDING",
+      "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+      "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+      "direction": "backward",
+      "artistName": "Anthony Gonzalez",
+      "attributes": [
+        "keyboard"
+      ],
+      "sourceCredit": "",
+      "targetCredit": "",
+      "attributeValues": {},
+      "attributeCredits": {},
+      "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+    },
+    {
+      "end": null,
+      "role": "vocal",
+      "begin": null,
+      "ended": false,
+      "scope": "RECORDING",
+      "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+      "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+      "direction": "backward",
+      "artistName": "Anthony Gonzalez",
+      "attributes": [
+        "lead vocals"
+      ],
+      "sourceCredit": "",
+      "targetCredit": "",
+      "attributeValues": {},
+      "attributeCredits": {},
+      "relationshipTypeId": "0fdbe3c6-7700-4a31-ae54-b53f06ae1cfa"
+    },
+    {
+      "end": null,
+      "role": "mix",
+      "begin": null,
+      "ended": false,
+      "scope": "RECORDING",
+      "artistId": "5e4de81a-25de-45f0-bcc4-4e8c27f04112",
+      "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+      "direction": "backward",
+      "artistName": "Tony Hoffer",
+      "attributes": [],
+      "sourceCredit": "",
+      "targetCredit": "",
+      "attributeValues": {},
+      "attributeCredits": {},
+      "relationshipTypeId": "3e3102e1-1896-4f50-b5b2-dd9824e46efe"
+    },
+    {
+      "end": null,
+      "role": "producer",
+      "begin": null,
+      "ended": false,
+      "scope": "RECORDING",
+      "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+      "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+      "direction": "backward",
+      "artistName": "Anthony Gonzalez",
+      "attributes": [],
+      "sourceCredit": "",
+      "targetCredit": "",
+      "attributeValues": {},
+      "attributeCredits": {},
+      "relationshipTypeId": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+    },
+    {
+      "end": null,
+      "role": "lyricist",
+      "begin": null,
+      "ended": false,
+      "scope": "WORK",
+      "artistId": "ba1ba43e-80a8-4471-8d02-c31453f4aa88",
+      "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+      "direction": "backward",
+      "artistName": "Morgan Kibby",
+      "attributes": [],
+      "sourceCredit": "",
+      "targetCredit": "",
+      "attributeValues": {},
+      "attributeCredits": {},
+      "relationshipTypeId": "3e48faba-ec01-47fd-8e89-30e81161661c"
+    },
+    {
+      "end": null,
+      "role": "lyricist",
+      "begin": null,
+      "ended": false,
+      "scope": "WORK",
+      "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+      "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+      "direction": "backward",
+      "artistName": "Anthony Gonzalez",
+      "attributes": [],
+      "sourceCredit": "",
+      "targetCredit": "",
+      "attributeValues": {},
+      "attributeCredits": {},
+      "relationshipTypeId": "3e48faba-ec01-47fd-8e89-30e81161661c"
+    },
+    {
+      "end": null,
+      "role": "instrument",
+      "begin": null,
+      "ended": false,
+      "scope": "RECORDING",
+      "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+      "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+      "direction": "backward",
+      "artistName": "Anthony Gonzalez",
+      "attributes": [
+        "electric guitar"
+      ],
+      "sourceCredit": "",
+      "targetCredit": "",
+      "attributeValues": {},
+      "attributeCredits": {},
+      "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+    },
+    {
+      "end": null,
+      "role": "composer",
+      "begin": null,
+      "ended": false,
+      "scope": "WORK",
+      "artistId": "ba1ba43e-80a8-4471-8d02-c31453f4aa88",
+      "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+      "direction": "backward",
+      "artistName": "Morgan Kibby",
+      "attributes": [],
+      "sourceCredit": "",
+      "targetCredit": "",
+      "attributeValues": {},
+      "attributeCredits": {},
+      "relationshipTypeId": "d59d99ea-23d4-4a80-b066-edca32ee158f"
+    },
+    {
+      "end": null,
+      "role": "instrument",
+      "begin": null,
+      "ended": false,
+      "scope": "RECORDING",
+      "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+      "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+      "direction": "backward",
+      "artistName": "Anthony Gonzalez",
+      "attributes": [
+        "drum machine"
+      ],
+      "sourceCredit": "",
+      "targetCredit": "",
+      "attributeValues": {},
+      "attributeCredits": {
+        "drum machine": "programming"
+      },
+      "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+    },
+    {
+      "end": null,
+      "role": "instrument",
+      "begin": null,
+      "ended": false,
+      "scope": "RECORDING",
+      "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+      "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+      "direction": "backward",
+      "artistName": "Justin Meldal‐Johnsen",
+      "attributes": [
+        "keyboard"
+      ],
+      "sourceCredit": "",
+      "targetCredit": "",
+      "attributeValues": {},
+      "attributeCredits": {},
+      "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+    }
+  ],
+  "sources": [
+    {
+      "entityType": "recording",
+      "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+      "retrievedAt": "2026-12-02T14:29:41.665517+00:00",
+      "fields": {
+        "title": "Midnight City",
+        "coverage": [
+          "Selected snapshot: at most 12 artist credits, 3 compositions, 5 releases, and 20 allowlisted credits per entity. At most two release detail lookups; this is not an exhaustive release history.",
+          "Additional linked releases were omitted; MusicBrainz lookup itself caps linked entities at 25."
+        ],
+        "durationMs": 243278,
+        "recordingId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "artistCredits": [
+          {
+            "artistId": "6d7b7cd4-254b-4c25-83f6-dd20f98ceacd",
+            "artistName": "M83",
+            "joinPhrase": "",
+            "creditedName": "M83"
+          }
+        ],
+        "disambiguation": "",
+        "compositionLinks": [
+          {
+            "id": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+            "title": "Midnight City",
+            "performance": {
+              "end": null,
+              "begin": null,
+              "typeId": "a3005666-a872-32c3-ad06-98af558e99b0",
+              "direction": "forward",
+              "attributes": []
+            }
+          }
+        ],
+        "credit.RECORDING.0": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [
+            "keyboard"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "credit.RECORDING.1": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [
+            "drum machine"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {
+            "drum machine": "programming"
+          },
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "credit.RECORDING.2": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [
+            "electric guitar"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "credit.RECORDING.3": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "b6927fc7-8a2f-48d9-a15c-9989606841f5",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "James King",
+          "attributes": [
+            "saxophone"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "credit.RECORDING.4": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [
+            "keyboard"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "credit.RECORDING.5": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [
+            "drum machine"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {
+            "drum machine": "programming"
+          },
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "credit.RECORDING.6": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [
+            "electric guitar"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "credit.RECORDING.7": {
+          "end": null,
+          "role": "mix",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "5e4de81a-25de-45f0-bcc4-4e8c27f04112",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Tony Hoffer",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "3e3102e1-1896-4f50-b5b2-dd9824e46efe"
+        },
+        "credit.RECORDING.8": {
+          "end": null,
+          "role": "producer",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+        },
+        "credit.RECORDING.9": {
+          "end": null,
+          "role": "producer",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+        },
+        "credit.RECORDING.10": {
+          "end": null,
+          "role": "vocal",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [
+            "lead vocals"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "0fdbe3c6-7700-4a31-ae54-b53f06ae1cfa"
+        }
+      }
+    },
+    {
+      "entityType": "work",
+      "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+      "retrievedAt": "2026-12-02T14:29:41.665517+00:00",
+      "fields": {
+        "workId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "workTitle": "Midnight City",
+        "credit.WORK.0": {
+          "end": null,
+          "role": "composer",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "d59d99ea-23d4-4a80-b066-edca32ee158f"
+        },
+        "credit.WORK.1": {
+          "end": null,
+          "role": "composer",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "ba1ba43e-80a8-4471-8d02-c31453f4aa88",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Morgan Kibby",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "d59d99ea-23d4-4a80-b066-edca32ee158f"
+        },
+        "credit.WORK.2": {
+          "end": null,
+          "role": "composer",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "d59d99ea-23d4-4a80-b066-edca32ee158f"
+        },
+        "credit.WORK.3": {
+          "end": null,
+          "role": "lyricist",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "3e48faba-ec01-47fd-8e89-30e81161661c"
+        },
+        "credit.WORK.4": {
+          "end": null,
+          "role": "lyricist",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "ba1ba43e-80a8-4471-8d02-c31453f4aa88",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Morgan Kibby",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "3e48faba-ec01-47fd-8e89-30e81161661c"
+        },
+        "credit.WORK.5": {
+          "end": null,
+          "role": "lyricist",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "3e48faba-ec01-47fd-8e89-30e81161661c"
+        }
+      }
+    },
+    {
+      "entityType": "release",
+      "entityId": "b4cf4c88-794b-4990-a954-f99bfd642bc8",
+      "retrievedAt": "2026-12-02T14:29:42.158217+00:00",
+      "fields": {
+        "releaseId": "b4cf4c88-794b-4990-a954-f99bfd642bc8",
+        "releaseDate": "2011-09-26",
+        "releaseTitle": "Midnight City: remix EP"
+      }
+    },
+    {
+      "entityType": "release-group",
+      "entityId": "d89c6625-790c-471a-9f1a-a9a8592afee7",
+      "retrievedAt": "2026-12-02T14:29:42.158217+00:00",
+      "fields": {
+        "releaseGroupId": "d89c6625-790c-471a-9f1a-a9a8592afee7",
+        "releaseGroupType": "Single",
+        "releaseGroupTitle": "Midnight City"
+      }
+    },
+    {
+      "entityType": "release",
+      "entityId": "e2d138e1-b519-4ae0-9d74-39a7a18ed649",
+      "retrievedAt": "2026-12-02T14:29:43.081021+00:00",
+      "fields": {
+        "releaseId": "e2d138e1-b519-4ae0-9d74-39a7a18ed649",
+        "releaseDate": "2011-09-26",
+        "releaseTitle": "Midnight City: Remix EP"
+      }
+    },
+    {
+      "entityType": "release",
+      "entityId": "f63db902-5412-4e26-8512-9eb20d0d7009",
+      "retrievedAt": "2026-12-02T14:29:41.665517+00:00",
+      "fields": {
+        "releaseId": "f63db902-5412-4e26-8512-9eb20d0d7009",
+        "releaseDate": "2011-09-27",
+        "releaseTitle": "Midnight City"
+      }
+    },
+    {
+      "entityType": "release",
+      "entityId": "2651f1c2-1f99-4c7b-a62e-6a7fb8b71914",
+      "retrievedAt": "2026-12-02T14:29:41.665517+00:00",
+      "fields": {
+        "releaseId": "2651f1c2-1f99-4c7b-a62e-6a7fb8b71914",
+        "releaseDate": "2011-10-14",
+        "releaseTitle": "Hurry Up, We’re Dreaming"
+      }
+    },
+    {
+      "entityType": "release-group",
+      "entityId": "5f898a60-acc5-48fc-a11b-2926084c0924",
+      "retrievedAt": "2026-12-02T14:29:41.665517+00:00",
+      "fields": {
+        "releaseGroupId": "5f898a60-acc5-48fc-a11b-2926084c0924",
+        "releaseGroupType": "Album",
+        "releaseGroupTitle": "Hurry Up, We’re Dreaming"
+      }
+    },
+    {
+      "entityType": "release",
+      "entityId": "0b87ebcf-216b-4255-9c19-93c12861f173",
+      "retrievedAt": "2026-12-02T14:29:41.665517+00:00",
+      "fields": {
+        "releaseId": "0b87ebcf-216b-4255-9c19-93c12861f173",
+        "releaseDate": "2011-10-17",
+        "releaseTitle": "Hurry Up, We’re Dreaming"
+      }
+    }
+  ]
+}

@@ -1,5 +1,9 @@
 # Release readiness
 
+Current Week 4 verification is recorded in [WEEK4_VERIFICATION.md](WEEK4_VERIFICATION.md). The earlier Week 1–3 sections below are preserved historical checkpoints; their pending Week 4 statements do not describe the current implementation.
+
+## Historical Week 1–3 acceptance
+
 Latest acceptance date: **2026-12-02**, Asia/Almaty. **Week 2 complete and fully verified for bounded evidence selection**, including one genuine AI-assisted publication and cache/reload verification. The completed live acceptance and post-live checks are recorded at the end of this document; earlier pending statuses are historical. The new publication's exact SHA and hosted CI outcome are checked after push and returned in the final verification report.
 
 # Week 1 release readiness

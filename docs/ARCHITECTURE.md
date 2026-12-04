@@ -1,5 +1,49 @@
 # Architecture
 
+## Week 4 current architecture — 2026-12-04
+
+The production image serves compiled React and JSON APIs from one Java origin. `release` owns fail-closed production configuration, static routes and reviewed demo seeding; `providers` owns shared PostgreSQL admission/pauses, bounded cause diagnostics and wire-weight cache budgets; `feedback` owns category-only private flags. `ContextLibrary` adds exact-ID original units before research admission; Java renders them from immutable report values. It never rewrites an old snapshot or fetches on report view.
+
+Provider admission holds a short row lock, commits a next-start time, then any wait/network call occurs outside the transaction. PostgreSQL control survives process overlap/restart. Per-process semaphores still bound local work; global HTTP guest admission and end-to-end multi-instance capacity are not certified. Search timestamps disclose cache freshness; no stale-after-expiry response is introduced. Persisted reports need no provider access.
+
+```mermaid
+sequenceDiagram
+  participant B as Browser
+  participant A as Java API
+  participant P as PostgreSQL
+  participant W as Worker
+  participant E as Allowlisted providers / optional AI
+  B->>A: Select exact ID / submit research
+  A->>P: Canonical insert, reviewed context, snapshot + idempotent job
+  W->>P: Acquire SKIP LOCKED / lease + fence
+  W->>P: Short provider admission / optional quota reservation
+  W->>E: Bounded request outside transaction
+  W->>W: Validate allowed IDs / preserve original values
+  W->>P: Atomic publication + final lease/fence recheck
+  B->>A: Read immutable report / sources
+```
+
+```mermaid
+stateDiagram-v2
+  [*] --> QUEUED
+  QUEUED --> FETCHING: acquire lease/fence
+  FETCHING --> GENERATING: optional eligible AI + new reservation
+  FETCHING --> VALIDATING: facts only
+  GENERATING --> VALIDATING: valid selection or safe fallback
+  VALIDATING --> COMPLETED: atomic fenced publication
+  FETCHING --> QUEUED: bounded lease recovery
+  GENERATING --> QUEUED: bounded recovery / no reused AI reservation
+  VALIDATING --> QUEUED: bounded recovery
+  QUEUED --> FAILED: exhausted policy
+  COMPLETED --> [*]
+```
+
+See DEPLOYMENT.md for topology and DATABASE.md for relationships. The historical Week 1–3 sections below describe their original checkpoints; Week 4 replaces their process-local production pacing and future static-serving statements.
+
+## Historical Week 1–3 notes
+
+The following sections preserve the earlier milestone design and observations. Current Week 4 contracts above supersede their planned production/pacing statements.
+
 ## Implemented Week 1
 
 A Java-first modular monolith: Java 21, Spring Boot 4.1.3, MVC/Validation, Data JPA for canonical reads, JDBC for PostgreSQL atomic inserts, Flyway, Jackson, RestClient, Caffeine, Actuator and Springdoc 3.2.1. React 19, strict TypeScript, Vite 8, React Router and TanStack Query render the website.

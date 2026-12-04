@@ -60,7 +60,7 @@ try {
   assert.equal(submissions, 0, "Book view must not submit research");
   await page.goto(origin + "/reports/" + report.id);
   await expect(
-    page.getByText("AI-organized evidence · Java-rendered facts", {
+    page.getByText("AI-organized evidence", {
       exact: true,
     }),
   ).toBeVisible();
@@ -85,6 +85,9 @@ try {
       fullPage: true,
     });
   }
+  await page
+    .getByText("Inspect all source-supported facts", { exact: true })
+    .click();
   let keyboardSourceReached = false;
   const firstSource = page.getByRole("link", {
     name: "Source 1 · Inspect evidence",
@@ -107,7 +110,7 @@ try {
   );
   await page.reload();
   await expect(
-    page.getByText("AI-organized evidence · Java-rendered facts", {
+    page.getByText("AI-organized evidence", {
       exact: true,
     }),
   ).toBeVisible();
@@ -120,7 +123,10 @@ try {
       r.request().method() === "POST",
   );
   await page
-    .getByRole("button", { name: "Try eligible AI organization", exact: true })
+    .getByRole("button", {
+      name: "Organize approved context with AI",
+      exact: true,
+    })
     .click();
   const cached = await responsePromise;
   assert.equal(

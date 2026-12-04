@@ -1,0 +1,812 @@
+[
+  {
+    "contentType": "BOOK",
+    "canonicalId": "OL45804W",
+    "title": "Fantastic Mr Fox",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2320903",
+    "retrievedAt": "2026-12-03T18:21:14Z",
+    "reviewedAt": "2026-12-03T18:53:48Z",
+    "sourceRevision": 2573976759,
+    "version": 1,
+    "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+    "identityStatements": [
+      "Q2320903$C6A7EAB8-C1F2-434B-A5A2-8100FAA3406F"
+    ],
+    "units": [
+      {
+        "field": "editorial.overview",
+        "section": "QUICK_UNDERSTANDING",
+        "text": "Wikidata classifies this work as children's novel, fantasy. The source does not supply a subject-based synopsis in this reviewed selection.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "property": "P136",
+            "statementIds": [
+              "Q2320903$06E4214C-9990-4D15-86DA-E46235960E26",
+              "Q2320903$747D1960-C257-4E15-8F56-53C75EE08D60"
+            ]
+          },
+          {
+            "property": "P921",
+            "statementIds": []
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.author",
+        "section": "DOCUMENTED_CONTEXT",
+        "text": "The work entity credits Roald Dahl as author. This statement concerns the underlying work, not every edition or translation.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "property": "P50",
+            "statementIds": [
+              "q2320903$F6A40711-FDC6-4B00-8C38-35947B3B076A"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.interests",
+        "section": "SUITABILITY",
+        "text": "If you are interested in children's novel, fantasy, these documented classifications may be a useful starting point. This is an editorial browsing suggestion, not an assessment of reading difficulty or a literary review.",
+        "kind": "EDITORIAL_SUGGESTION",
+        "support": [
+          {
+            "property": "P136",
+            "statementIds": [
+              "Q2320903$06E4214C-9990-4D15-86DA-E46235960E26",
+              "Q2320903$747D1960-C257-4E15-8F56-53C75EE08D60"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      }
+    ]
+  },
+  {
+    "contentType": "BOOK",
+    "canonicalId": "OL59800W",
+    "title": "The Left Hand of Darkness",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q2008211",
+    "retrievedAt": "2026-12-03T18:21:16Z",
+    "reviewedAt": "2026-12-03T18:53:48Z",
+    "sourceRevision": 2568620834,
+    "version": 1,
+    "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+    "identityStatements": [
+      "Q2008211$A4B04AC5-5935-4FA8-8246-EB35A7A4EEF0"
+    ],
+    "units": [
+      {
+        "field": "editorial.overview",
+        "section": "QUICK_UNDERSTANDING",
+        "text": "Wikidata classifies this work as science fiction, gay literature, feminist science fiction. The source does not supply a subject-based synopsis in this reviewed selection.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "property": "P136",
+            "statementIds": [
+              "Q2008211$6EECD152-831F-4BCC-A391-3EAEC44D21C6",
+              "Q2008211$AD492092-3F7F-4AE0-B20D-D0380A1F1C63",
+              "Q2008211$38f4f6e4-47c9-cf62-cb08-0e22577d68af"
+            ]
+          },
+          {
+            "property": "P921",
+            "statementIds": []
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.author",
+        "section": "DOCUMENTED_CONTEXT",
+        "text": "The work entity credits Ursula K. Le Guin as author. This statement concerns the underlying work, not every edition or translation.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "property": "P50",
+            "statementIds": [
+              "q2008211$C2EAD31A-B3DF-4BFB-8987-DE2DE991ADCB"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.interests",
+        "section": "SUITABILITY",
+        "text": "If you are interested in science fiction, gay literature, feminist science fiction, these documented classifications may be a useful starting point. This is an editorial browsing suggestion, not an assessment of reading difficulty or a literary review.",
+        "kind": "EDITORIAL_SUGGESTION",
+        "support": [
+          {
+            "property": "P136",
+            "statementIds": [
+              "Q2008211$6EECD152-831F-4BCC-A391-3EAEC44D21C6",
+              "Q2008211$AD492092-3F7F-4AE0-B20D-D0380A1F1C63",
+              "Q2008211$38f4f6e4-47c9-cf62-cb08-0e22577d68af"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      }
+    ]
+  },
+  {
+    "contentType": "BOOK",
+    "canonicalId": "OL1168083W",
+    "title": "Nineteen Eighty-Four",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q208460",
+    "retrievedAt": "2026-12-03T18:21:18Z",
+    "reviewedAt": "2026-12-03T18:53:48Z",
+    "sourceRevision": 2569319571,
+    "version": 1,
+    "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+    "identityStatements": [
+      "Q208460$36BA06D4-3CAD-4C17-9F3F-6F22790DECA1"
+    ],
+    "units": [
+      {
+        "field": "editorial.overview",
+        "section": "QUICK_UNDERSTANDING",
+        "text": "Wikidata classifies this work as social science fiction, political fiction, science fiction. Its documented subjects include surveillance state, human rights, freedom of thought.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "property": "P136",
+            "statementIds": [
+              "Q208460$DE732092-E9BE-42F2-A581-94C0812BBFD2",
+              "Q208460$4D0BFB2E-7FF5-4765-8DD1-FFE2A5F0B52A",
+              "Q208460$FEA52B0A-99BE-48CE-BDB3-709FE17E137A"
+            ]
+          },
+          {
+            "property": "P921",
+            "statementIds": [
+              "Q208460$26e53ca8-4b68-8a78-8a63-c6d32fb3e398",
+              "Q208460$c3b756ee-4f5f-d3e3-9db8-8f7564c49a13",
+              "Q208460$e93439c4-4854-bf31-4c43-8ec05ac4eafe"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.author",
+        "section": "DOCUMENTED_CONTEXT",
+        "text": "The work entity credits George Orwell as author. This statement concerns the underlying work, not every edition or translation.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "property": "P50",
+            "statementIds": [
+              "q208460$68A0E220-8F30-4DD3-AD46-41ABB535BD35"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.interests",
+        "section": "SUITABILITY",
+        "text": "If you are interested in surveillance state, human rights, freedom of thought, these documented classifications may be a useful starting point. This is an editorial browsing suggestion, not an assessment of reading difficulty or a literary review.",
+        "kind": "EDITORIAL_SUGGESTION",
+        "support": [
+          {
+            "property": "P921",
+            "statementIds": [
+              "Q208460$26e53ca8-4b68-8a78-8a63-c6d32fb3e398",
+              "Q208460$c3b756ee-4f5f-d3e3-9db8-8f7564c49a13",
+              "Q208460$e93439c4-4854-bf31-4c43-8ec05ac4eafe"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      }
+    ]
+  },
+  {
+    "contentType": "BOOK",
+    "canonicalId": "OL66554W",
+    "title": "Pride and Prejudice",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q170583",
+    "retrievedAt": "2026-12-03T18:21:21Z",
+    "reviewedAt": "2026-12-03T18:53:48Z",
+    "sourceRevision": 2556968373,
+    "version": 1,
+    "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+    "identityStatements": [
+      "Q170583$D56839B2-81DA-4616-82A4-55E2319F033B"
+    ],
+    "units": [
+      {
+        "field": "editorial.overview",
+        "section": "QUICK_UNDERSTANDING",
+        "text": "Wikidata classifies this work as novel of manners, satirical fiction, psychological fiction. Its documented subjects include self-knowledge, happiness, femininity.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "property": "P136",
+            "statementIds": [
+              "q170583$79C83434-E320-4DE6-AC71-958B9ACAF507",
+              "q170583$cbe871d7-4e61-2ce8-27b1-62b6eba96abb",
+              "Q170583$7a429540-45ca-049c-a9a9-0fc06e1dbcbe"
+            ]
+          },
+          {
+            "property": "P921",
+            "statementIds": [
+              "Q170583$95b7f2fe-46c4-85d1-2816-9dcd2a633d7d",
+              "Q170583$68b9ea28-4457-523d-e169-53996f2d1ae7",
+              "Q170583$9405c10f-4410-d98b-81cc-faf39d2a927e"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.author",
+        "section": "DOCUMENTED_CONTEXT",
+        "text": "The work entity credits Jane Austen as author. This statement concerns the underlying work, not every edition or translation.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "property": "P50",
+            "statementIds": [
+              "q170583$B75E4AC3-63D2-446B-80A6-A9E358FEAC48"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.interests",
+        "section": "SUITABILITY",
+        "text": "If you are interested in self-knowledge, happiness, femininity, these documented classifications may be a useful starting point. This is an editorial browsing suggestion, not an assessment of reading difficulty or a literary review.",
+        "kind": "EDITORIAL_SUGGESTION",
+        "support": [
+          {
+            "property": "P921",
+            "statementIds": [
+              "Q170583$95b7f2fe-46c4-85d1-2816-9dcd2a633d7d",
+              "Q170583$68b9ea28-4457-523d-e169-53996f2d1ae7",
+              "Q170583$9405c10f-4410-d98b-81cc-faf39d2a927e"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      }
+    ]
+  },
+  {
+    "contentType": "BOOK",
+    "canonicalId": "OL450063W",
+    "title": "Frankenstein; or, The Modern Prometheus",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q150827",
+    "retrievedAt": "2026-12-03T18:21:23Z",
+    "reviewedAt": "2026-12-03T18:53:48Z",
+    "sourceRevision": 2576963311,
+    "version": 1,
+    "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+    "identityStatements": [
+      "Q150827$48DC070D-5BE1-4076-BF01-7888E34007E9"
+    ],
+    "units": [
+      {
+        "field": "editorial.overview",
+        "section": "QUICK_UNDERSTANDING",
+        "text": "Wikidata classifies this work as epistolary novel, body horror literature, Gothic fiction. The source does not supply a subject-based synopsis in this reviewed selection.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "property": "P136",
+            "statementIds": [
+              "Q150827$D56495B2-C299-4E1D-922C-2136F8CED102",
+              "Q150827$404fc3e6-4e99-9eeb-af6f-1bff9724548d",
+              "Q150827$D891A155-CBF1-465E-897D-27207D0185E3"
+            ]
+          },
+          {
+            "property": "P921",
+            "statementIds": []
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.author",
+        "section": "DOCUMENTED_CONTEXT",
+        "text": "The work entity credits Mary Shelley as author. This statement concerns the underlying work, not every edition or translation.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "property": "P50",
+            "statementIds": [
+              "Q150827$4690fd86-4d39-eea4-50bf-f7baf399470d"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.interests",
+        "section": "SUITABILITY",
+        "text": "If you are interested in epistolary novel, body horror literature, Gothic fiction, these documented classifications may be a useful starting point. This is an editorial browsing suggestion, not an assessment of reading difficulty or a literary review.",
+        "kind": "EDITORIAL_SUGGESTION",
+        "support": [
+          {
+            "property": "P136",
+            "statementIds": [
+              "Q150827$D56495B2-C299-4E1D-922C-2136F8CED102",
+              "Q150827$404fc3e6-4e99-9eeb-af6f-1bff9724548d",
+              "Q150827$D891A155-CBF1-465E-897D-27207D0185E3"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      }
+    ]
+  },
+  {
+    "contentType": "BOOK",
+    "canonicalId": "OL267171W",
+    "title": "War and Peace",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q161531",
+    "retrievedAt": "2026-12-03T18:21:25Z",
+    "reviewedAt": "2026-12-03T18:53:48Z",
+    "sourceRevision": 2574039145,
+    "version": 1,
+    "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+    "identityStatements": [
+      "Q161531$CE357BBD-BEF2-4B3A-AD38-5C8E4319D772"
+    ],
+    "units": [
+      {
+        "field": "editorial.overview",
+        "section": "QUICK_UNDERSTANDING",
+        "text": "Wikidata classifies this work as romantic fiction, war fiction, philosophical fiction. Its documented subjects include French invasion of Russia.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "property": "P136",
+            "statementIds": [
+              "Q161531$DA354A4A-D39F-4770-926C-79EAB53AC577",
+              "Q161531$DAF0BDE0-7B3D-4EB0-8489-A012E1102A4D",
+              "Q161531$549C8D47-4F76-4B95-9D46-705BDD237CA5"
+            ]
+          },
+          {
+            "property": "P921",
+            "statementIds": [
+              "Q161531$e94d860f-4f4a-480f-53bf-49e575702a74"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.author",
+        "section": "DOCUMENTED_CONTEXT",
+        "text": "The work entity credits Leo Tolstoy as author. This statement concerns the underlying work, not every edition or translation.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "property": "P50",
+            "statementIds": [
+              "q161531$87547902-5836-49F7-BA4B-927967E9A32A"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.interests",
+        "section": "SUITABILITY",
+        "text": "If you are interested in French invasion of Russia, these documented classifications may be a useful starting point. This is an editorial browsing suggestion, not an assessment of reading difficulty or a literary review.",
+        "kind": "EDITORIAL_SUGGESTION",
+        "support": [
+          {
+            "property": "P921",
+            "statementIds": [
+              "Q161531$e94d860f-4f4a-480f-53bf-49e575702a74"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      }
+    ]
+  },
+  {
+    "contentType": "BOOK",
+    "canonicalId": "OL10264W",
+    "title": "The Little Prince",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q25338",
+    "retrievedAt": "2026-12-03T18:21:27Z",
+    "reviewedAt": "2026-12-03T18:53:48Z",
+    "sourceRevision": 2573877108,
+    "version": 1,
+    "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+    "identityStatements": [
+      "Q25338$3f0182f8-4d76-9583-a425-3b60b2ced096"
+    ],
+    "units": [
+      {
+        "field": "editorial.overview",
+        "section": "QUICK_UNDERSTANDING",
+        "text": "Wikidata classifies this work as lyrical novel, philosophical fiction, tale. Its documented subjects include prince.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "property": "P136",
+            "statementIds": [
+              "Q25338$B7AC4918-1731-41FC-B8C2-164F5FEAC45A",
+              "Q25338$8AE167FF-53D4-4D9A-AF4B-AF81C9FA70FC",
+              "Q25338$31ef468e-471e-1e59-733f-cd38c9004f2f"
+            ]
+          },
+          {
+            "property": "P921",
+            "statementIds": [
+              "Q25338$D2E03004-7DFF-415A-8124-18793510166F"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.author",
+        "section": "DOCUMENTED_CONTEXT",
+        "text": "The work entity credits Antoine de Saint-Exupéry as author. This statement concerns the underlying work, not every edition or translation.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "property": "P50",
+            "statementIds": [
+              "q25338$3F76D7C8-8811-4556-985C-D204DD5C937A"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.interests",
+        "section": "SUITABILITY",
+        "text": "If you are interested in prince, these documented classifications may be a useful starting point. This is an editorial browsing suggestion, not an assessment of reading difficulty or a literary review.",
+        "kind": "EDITORIAL_SUGGESTION",
+        "support": [
+          {
+            "property": "P921",
+            "statementIds": [
+              "Q25338$D2E03004-7DFF-415A-8124-18793510166F"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      }
+    ]
+  },
+  {
+    "contentType": "BOOK",
+    "canonicalId": "OL82563W",
+    "title": "Harry Potter and the Philosopher's Stone",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q43361",
+    "retrievedAt": "2026-12-03T18:21:30Z",
+    "reviewedAt": "2026-12-03T18:53:48Z",
+    "sourceRevision": 2576836874,
+    "version": 1,
+    "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+    "identityStatements": [
+      "Q43361$1469A009-0A02-4671-941A-1A30D8941CAB"
+    ],
+    "units": [
+      {
+        "field": "editorial.overview",
+        "section": "QUICK_UNDERSTANDING",
+        "text": "Wikidata classifies this work as young adult fiction, fantasy, adventure fiction. Its documented subjects include magician, philosopher's stone.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "property": "P136",
+            "statementIds": [
+              "Q43361$227A9B26-B545-4810-AF75-BFDE8B7B596C",
+              "Q43361$C7C53500-A367-45E6-967E-2384EDC9198C",
+              "Q43361$33A74122-3EE6-4FB9-9880-6385B53F000A"
+            ]
+          },
+          {
+            "property": "P921",
+            "statementIds": [
+              "Q43361$DB21F7D3-7765-4275-8EC3-178B049D2DDB",
+              "Q43361$5386a035-4438-8e7a-57c1-04906af59651"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.author",
+        "section": "DOCUMENTED_CONTEXT",
+        "text": "The work entity credits J. K. Rowling as author. This statement concerns the underlying work, not every edition or translation.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "property": "P50",
+            "statementIds": [
+              "q43361$0537D4E1-98D5-4266-A78E-CC788851C7D5"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.interests",
+        "section": "SUITABILITY",
+        "text": "If you are interested in magician, philosopher's stone, these documented classifications may be a useful starting point. This is an editorial browsing suggestion, not an assessment of reading difficulty or a literary review.",
+        "kind": "EDITORIAL_SUGGESTION",
+        "support": [
+          {
+            "property": "P921",
+            "statementIds": [
+              "Q43361$DB21F7D3-7765-4275-8EC3-178B049D2DDB",
+              "Q43361$5386a035-4438-8e7a-57c1-04906af59651"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      }
+    ]
+  },
+  {
+    "contentType": "BOOK",
+    "canonicalId": "OL27448W",
+    "title": "The Lord of the Rings",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q15228",
+    "retrievedAt": "2026-12-03T18:21:32Z",
+    "reviewedAt": "2026-12-03T18:53:48Z",
+    "sourceRevision": 2577021205,
+    "version": 1,
+    "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+    "identityStatements": [
+      "Q15228$95F90997-90D7-4157-9263-EB14F0716F15"
+    ],
+    "units": [
+      {
+        "field": "editorial.overview",
+        "section": "QUICK_UNDERSTANDING",
+        "text": "Wikidata classifies this work as fantasy, high fantasy, adventure fiction. The source does not supply a subject-based synopsis in this reviewed selection.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "property": "P136",
+            "statementIds": [
+              "Q15228$5934A157-FD70-4E00-B973-9A1AB503DEE9",
+              "Q15228$2a397e57-49ea-82fa-6b11-9b3f5d643c91",
+              "Q15228$8991ca6f-43ee-0400-13a0-eb45a82acfb8"
+            ]
+          },
+          {
+            "property": "P921",
+            "statementIds": []
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.author",
+        "section": "DOCUMENTED_CONTEXT",
+        "text": "The work entity credits J. R. R. Tolkien as author. This statement concerns the underlying work, not every edition or translation.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "property": "P50",
+            "statementIds": [
+              "q15228$8ACC79E0-91C2-41B3-9868-F6B5E4C12022"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.interests",
+        "section": "SUITABILITY",
+        "text": "If you are interested in fantasy, high fantasy, adventure fiction, these documented classifications may be a useful starting point. This is an editorial browsing suggestion, not an assessment of reading difficulty or a literary review.",
+        "kind": "EDITORIAL_SUGGESTION",
+        "support": [
+          {
+            "property": "P136",
+            "statementIds": [
+              "Q15228$5934A157-FD70-4E00-B973-9A1AB503DEE9",
+              "Q15228$2a397e57-49ea-82fa-6b11-9b3f5d643c91",
+              "Q15228$8991ca6f-43ee-0400-13a0-eb45a82acfb8"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      }
+    ]
+  },
+  {
+    "contentType": "BOOK",
+    "canonicalId": "OL15331214W",
+    "title": "The Fellowship of the Ring",
+    "sourceUrl": "https://www.wikidata.org/wiki/Q208002",
+    "retrievedAt": "2026-12-03T18:21:34Z",
+    "reviewedAt": "2026-12-03T18:53:48Z",
+    "sourceRevision": 2576131751,
+    "version": 1,
+    "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+    "identityStatements": [
+      "Q208002$41534283-2531-4067-87C1-D7F1A39A0ED3"
+    ],
+    "units": [
+      {
+        "field": "editorial.overview",
+        "section": "QUICK_UNDERSTANDING",
+        "text": "Wikidata classifies this work as high fantasy, fantasy. Its documented subjects include Fellowship of the Ring.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "property": "P136",
+            "statementIds": [
+              "Q208002$3a2008f0-4cb7-1ef3-a673-43dfe3ff199c",
+              "Q208002$DA8E4A13-3504-41F3-893B-1EAC11290633"
+            ]
+          },
+          {
+            "property": "P921",
+            "statementIds": [
+              "Q208002$DCC5423B-845E-4EDA-AC25-9BDDC27682BE"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.author",
+        "section": "DOCUMENTED_CONTEXT",
+        "text": "The work entity credits J. R. R. Tolkien as author. This statement concerns the underlying work, not every edition or translation.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "property": "P50",
+            "statementIds": [
+              "q208002$530D177F-56F0-4B48-8342-82BF6301267B"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.interests",
+        "section": "SUITABILITY",
+        "text": "If you are interested in Fellowship of the Ring, these documented classifications may be a useful starting point. This is an editorial browsing suggestion, not an assessment of reading difficulty or a literary review.",
+        "kind": "EDITORIAL_SUGGESTION",
+        "support": [
+          {
+            "property": "P921",
+            "statementIds": [
+              "Q208002$DCC5423B-845E-4EDA-AC25-9BDDC27682BE"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      }
+    ]
+  },
+  {
+    "contentType": "MUSIC",
+    "canonicalId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+    "title": "Midnight City",
+    "sourceUrl": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+    "retrievedAt": "2026-12-03T18:23:55Z",
+    "reviewedAt": "2026-12-03T18:53:48Z",
+    "sourceRevision": null,
+    "version": 1,
+    "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+    "identityStatements": [
+      "e83bc6ba-eff9-412c-8c11-5153672f25e7"
+    ],
+    "units": [
+      {
+        "field": "editorial.overview",
+        "section": "QUICK_UNDERSTANDING",
+        "text": "This exact recording is credited to M83. The recording is linked to Midnight City as a separate composition.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "entity": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+            "fields": [
+              "artist-credit",
+              "disambiguation",
+              "relations"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.production",
+        "section": "DOCUMENTED_CONTEXT",
+        "text": "MusicBrainz documents Anthony Gonzalez, Justin Meldal‐Johnsen in recording-level production relationships. This is distinct from production attributed only to an album or release.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "entity": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+            "relationshipType": "producer"
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.scope",
+        "section": "IDEAS",
+        "text": "Compare recordings by their exact identity and credited contributors. A shared title or composition does not make two performances the same recording. Sampled releases do not establish a complete release history.",
+        "kind": "EDITORIAL_SUGGESTION",
+        "support": [
+          {
+            "entity": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+            "fields": [
+              "id",
+              "relations",
+              "releases"
+            ]
+          }
+        ],
+        "review": "Original editorial navigation suggestion grounded in the selected identity; not mood or audio analysis"
+      }
+    ]
+  },
+  {
+    "contentType": "MUSIC",
+    "canonicalId": "8e8825c5-8ce3-48de-87b6-76c1a9e2d859",
+    "title": "Instant Crush (Lewis Lastella edit)",
+    "sourceUrl": "https://musicbrainz.org/recording/8e8825c5-8ce3-48de-87b6-76c1a9e2d859",
+    "retrievedAt": "2026-12-03T18:23:57Z",
+    "reviewedAt": "2026-12-03T18:53:48Z",
+    "sourceRevision": null,
+    "version": 1,
+    "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+    "identityStatements": [
+      "8e8825c5-8ce3-48de-87b6-76c1a9e2d859"
+    ],
+    "units": [
+      {
+        "field": "editorial.overview",
+        "section": "QUICK_UNDERSTANDING",
+        "text": "This exact recording is credited to Daft Punk. No composition link was supplied in this reviewed snapshot; songwriting credits cannot be inferred from the artist credit.",
+        "kind": "DOCUMENTED_CONTEXT",
+        "support": [
+          {
+            "entity": "8e8825c5-8ce3-48de-87b6-76c1a9e2d859",
+            "fields": [
+              "artist-credit",
+              "disambiguation",
+              "relations"
+            ]
+          }
+        ],
+        "review": "Implementing-agent source/template review; independent human review pending"
+      },
+      {
+        "field": "editorial.scope",
+        "section": "IDEAS",
+        "text": "Compare recordings by their exact identity and credited contributors. A shared title or composition does not make two performances the same recording. Sampled releases do not establish a complete release history.",
+        "kind": "EDITORIAL_SUGGESTION",
+        "support": [
+          {
+            "entity": "8e8825c5-8ce3-48de-87b6-76c1a9e2d859",
+            "fields": [
+              "id",
+              "relations",
+              "releases"
+            ]
+          }
+        ],
+        "review": "Original editorial navigation suggestion grounded in the selected identity; not mood or audio analysis"
+      }
+    ]
+  }
+]

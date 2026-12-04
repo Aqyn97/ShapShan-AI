@@ -1,5 +1,21 @@
 # Data providers
 
+## Week 4 source policy and reliability — 2026-12-04
+
+The original context library contains 35 units for 10 exact Open Library works and two exact MusicBrainz recordings. Books use December 3 Wikidata P648 identity statements and reviewed CC0 structured author/classification/subject statements with source revision/statement IDs. Music uses exact recording/core relationship snapshots. Original templates are agent-reviewed; no independent human review is asserted. Suggestions are explicitly subjective. No synopsis, mood, restricted genre tags, lyrics, audio, cover or copyrighted description is added. `EDITORIAL_CC0_ORIGINAL_2026_12_03` does not grant a project-code/content license.
+
+Ten Music examples were targeted. After two successful recording samples the next MusicBrainz request returned 503 and the campaign stopped; eight missing recordings are not fabricated. Normal discovery still queries real providers; the library is not a replacement catalog.
+
+Open Library remains excluded from AI. MusicBrainz supplementary data remains excluded; only previously approved core contextual fields qualify. V4 records policy permission dimensions, review, scope and attribution. Storage permission never automatically grants inference/publication permission.
+
+Production instances sharing PostgreSQL coordinate provider-wide start spacing and pauses with short transactions; default one-second request pacing is not increased. The returned Retry-After survives restart. Local capacity, existing pause, DNS/TLS/connect/response failures, malformed/oversized payload and actual HTTP statuses remain distinguishable without logging payloads or operator contact. No automatic retries, alternate IPs or stale-after-expiry fallback. Search retrieval time and TTL are shown; saved reports remain readable offline. Wire-weighted caches are bounded, but weights are not a measured JVM heap bound.
+
+Provider terms and registration for an actual public service remain owner gates. Official references and preserved earlier policies follow below; current live acceptance is separate in RELEASE_READINESS.md.
+
+## Historical Week 1–3 notes
+
+The following sections preserve the earlier milestone design and observations. Current Week 4 contracts above supersede their planned production/pacing statements.
+
 Policy and API documentation checked **2026-11-29**. Live observations are recorded separately in RELEASE_READINESS.md.
 
 ## Open Library

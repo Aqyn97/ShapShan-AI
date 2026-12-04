@@ -97,7 +97,7 @@ class CatalogIT {
                         jdbc.queryForObject(
                                 "SELECT count(*) FROM flyway_schema_history WHERE success",
                                 Integer.class))
-                .isEqualTo(3);
+                .isEqualTo(4);
     }
 
     @Test

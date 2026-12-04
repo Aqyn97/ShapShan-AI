@@ -25,7 +25,7 @@ try:
     env.update(SPRING_DATASOURCE_URL="jdbc:postgresql://127.0.0.1:55433/shapshan", SPRING_DATASOURCE_USERNAME="shapshan", SPRING_DATASOURCE_PASSWORD=env["POSTGRES_PASSWORD"], SERVER_PORT="8081", FRONTEND_PORT="5173", DB_PORT="55433", POSTGRES_USER="shapshan", POSTGRES_DB="shapshan", SPRING_PROFILES_ACTIVE="fixture", PROVIDER_BASE_URL="http://127.0.0.1:18082", PROVIDER_INTERVAL="10ms", GUEST_REQUESTS_PER_MINUTE="600", MUSICBRAINZ_BASE_URL="http://127.0.0.1:18082/ws/2/", MUSICBRAINZ_INTERVAL="10ms")
     (ROOT/".local").mkdir(exist_ok=True)
     log = (ROOT/".local/fixture-backend.log").open("w")
-    processes.append(subprocess.Popen(["java", "-Xmx384m", "-jar", str(ROOT/"backend/target/shapshan-api-0.1.0.jar")], env=env, stdout=log, stderr=subprocess.STDOUT))
+    processes.append(subprocess.Popen(["java", "-Xmx384m", "-jar", str(ROOT/"backend/target/shapshan-api-1.0.0-rc.1.jar")], env=env, stdout=log, stderr=subprocess.STDOUT))
     for _ in range(90):
         try:
             with urllib.request.urlopen("http://127.0.0.1:8081/api/v1/health", timeout=2) as r:
@@ -34,6 +34,9 @@ try:
         if processes[-1].poll() is not None: raise RuntimeError("Backend exited. Inspect .local/fixture-backend.log")
         time.sleep(1)
     else: raise RuntimeError("Backend did not become ready")
+    if "--performance" in sys.argv:
+        perfenv=dict(env,SHAPSHAN_PERF_FIXTURE="1",PERF_JAVA_PID=str(processes[-1].pid))
+        subprocess.run([sys.executable,str(ROOT/"scripts/performance.py")],env=perfenv,check=True)
     result = subprocess.run(["npm", "run", "test:browser"], cwd=ROOT/"frontend", env=env)
     sys.exit(result.returncode)
 finally:

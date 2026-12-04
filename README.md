@@ -2,171 +2,75 @@
 
 **Understand more. Search less.**
 
-An English, public-guest Books and Music website for selecting exact works, editions and recordings, then following source-supported facts and scoped credits back to their evidence. Built by Tulegen Yerassyl, SDU University, Kazakhstan.
+Discover books and recordings, select their exact identities, and read concise, source-linked reports. ShapShan combines bibliographic facts, scoped music credits and a small reviewed contextual library. Guest access needs no account.
 
-## Week 3 Books and Music
+**1.0.0-rc.1 · verified local release candidate.** No public deployment or public URL. Independent human semantic review remains pending. [Verification and limitations](docs/RELEASE_READINESS.md).
 
-MusicBrainz recording search supports title, artist and combined literal queries. Select an exact recording to inspect ordered artist credits, linked compositions, sampled releases and explicitly scoped writing/production relationships. Missing metadata remains unavailable; release samples do not establish earliest release. Only reviewed CC0 core fields are retained. Original CSS artwork avoids third-party cover rights.
+![ShapShan homepage](docs/screenshots/week4-home-release-desktop.png)
 
-Books and Music share canonical roots, durable research jobs, immutable reports, evidence validation and one persistent free-only quota ledger. **Research this recording** works without AI; optional AI selects/orders eligible evidence IDs. No audio analysis, lyrics, generated mood or unsupported listening recommendations are supplied. Existing book identities, historical report URLs and compatible book fingerprints are preserved.
+- Books: title, author and ISBN discovery; distinct works and editions.
+- Music: title/artist discovery; exact recordings, compositions, sampled releases and scoped credits.
+- Reports: quick understanding, essential information, documented context, labeled editorial suggestions, sources and explicit missing information.
+- Optional AI organizes eligible evidence IDs. Java preserves factual values; facts-only reports work without credentials.
+- Previously retrieved demo reports stay readable when providers are unavailable. Opening a report never requests inference.
+- Private category-only feedback supports operator correction review.
 
-Status: **Week 3 complete and fully verified for the approved metadata/evidence-organization scope**, **2026-12-02**. Final local checks passed: **174 backend unit/provider/evaluation, 44 PostgreSQL, 21 frontend and 36 browser tests**, plus formatting/build/policy checks. [Hosted implementation CI 46906315305](https://github.com/Aqyn97/ShapShan-AI/actions/runs/46906315305) passed. Actual migration, live-provider, inference and remaining limits are recorded in [release readiness](docs/RELEASE_READINESS.md). Week 1/2 historical acceptance follows below.
+| Books | Music |
+| --- | --- |
+| ![Book report](docs/screenshots/week4-book-release-desktop.png) | ![Recording report](docs/screenshots/week4-music-release-desktop.png) |
 
-Observed live Music acceptance: Midnight City recording `e83bc6ba-eff9-412c-8c11-5153672f25e7`, distinct composition and scoped production/writing credits, five sampled releases, 47 source fields, canonical reuse and immutable facts report. One real Groq request selected four eligible IDs and published an AI-organized report: **962 input + 210 output = 1172 tokens**. Existing Book history and two prior reservations were preserved. Provider 502/503 failures also occurred; the bounded browser campaign reused the successful three-result live source page. No provider uptime or human music-quality claim is made.
+These genuine screenshots use the production Java image and isolated PostgreSQL with reviewed, previously retrieved public metadata. They show facts-only reports, not fabricated AI output. All visual artwork is original CSS/SVG; no third-party covers or audio are included.
 
-| Genuine normal-stack capture | Desktop | Mobile |
-| --- | --- | --- |
-| Unified homepage | [View](docs/screenshots/week3-home-live-desktop.png) | [View](docs/screenshots/week3-home-live-mobile.png) |
-| Book search | [View](docs/screenshots/week3-book-search-live-desktop.png) | [View](docs/screenshots/week3-book-search-live-mobile.png) |
-| Music search | [View](docs/screenshots/week3-music-search-live-desktop.png) | [View](docs/screenshots/week3-music-search-live-mobile.png) |
-| Recording details | [View](docs/screenshots/week3-music-details-live-desktop.png) | [View](docs/screenshots/week3-music-details-live-mobile.png) |
-| Music facts report | [View](docs/screenshots/week3-music-facts-live-desktop.png) | [View](docs/screenshots/week3-music-facts-live-mobile.png) |
-| Actual Music AI organization | [View](docs/screenshots/week3-music-ai-live-desktop.png) | [View](docs/screenshots/week3-music-ai-live-mobile.png) |
-
-All were captured on 2026-12-02 with original CSS artwork. The first five families also include tablet captures. Fixtures remain separately labeled. Final tests, security review and hosted CI are documented in the release record.
-
-## Week 2 research
-
-Explicit book research now runs through a durable PostgreSQL job queue and publishes immutable, source-linked reports. Facts-only mode works without credentials. Optional Groq organization selects eligible evidence IDs; Java owns facts and citations. No generated summaries, quotations, themes or audience recommendations are fabricated from metadata.
-
-Use **Research this book** on book details; a completed report is shareable at `/reports/{id}`. **Try eligible AI organization** explicitly requests enrichment; it can honestly fall back to facts-only. No page view triggers inference. Optional Wikidata requires an exact external-ID match and defaults off.
-
-AI is disabled by default. For live use, the owner must confirm a free-only Groq organization and privately configure `GROQ_API_KEY`, `AI_FREE_ONLY_CONFIRMED=true` and `AI_ENABLED=true` in ignored `.env`. The owner supplied this confirmation and configuration for the bounded acceptance below. No paid fallback, account upgrade or payment configuration is supported. Do not paste keys in chat or commit them. `RESEARCH_WIKIDATA_ENABLED=true` enables optional contextual retrieval. Preserve the existing Open Library contact.
-
-Status: **Week 2 complete and fully verified for the constrained evidence-selection architecture**, as of **2026-12-02**. The bounded live campaign made two Groq inference requests: one validated abstention and one successful AI-organized publication. No literary accuracy score or comprehensive model-quality claim is made. Post-live checks passed: **101 backend unit/provider tests, 31 PostgreSQL integration tests, 13 frontend tests and 24 browser tests**, plus formatting and repository checks.
-
-Model `openai/gpt-oss-20b` selected four eligible contextual/classification records for Fantastic Mr Fox; all 17 report fields retain their original source values. Actual provider-reported campaign usage: **2063 input + 895 output = 2958 total tokens**. Report reload and explicit cached enrichment caused no additional reservation or generation. Three real books were prepared with exact-ID eligible evidence. See [release readiness](docs/RELEASE_READINESS.md) for the complete results and final checks.
-
-![Genuine live AI-organized report](docs/screenshots/research-ai-live-desktop.png)
-
-Captured from the normal application on **2026-12-02**, using a real Groq selection, source-supported metadata and original CSS artwork. [Live AI mobile](docs/screenshots/research-ai-live-mobile.png). The model organizes approved evidence; it does not write book summaries or literary analysis. The earlier facts-only capture follows.
-
-![Live source-supported research report](docs/screenshots/research-live-desktop.png)
-
-Actual application capture: live-source metadata and CC0 Wikidata statements, original CSS artwork, facts-only mode. [Mobile](docs/screenshots/research-live-mobile.png), [tablet](docs/screenshots/research-live-tablet.png). [Synthetic research fixture](docs/screenshots/research-fixture-desktop.png) is separately labeled.
-
-Week 2 verification status is recorded in [release readiness](docs/RELEASE_READINESS.md). The historical Week 1 evidence follows.
-
-## Verified Week 1 baseline
-
-**Week 1 is complete and fully verified** as of **2026-11-29**: title, author, combined title/author and ISBN searches passed through Java. Real book selection, persisted provenance and repeated-selection identity were verified. Hosted CI run [46251055306](https://github.com/Aqyn97/ShapShan-AI/actions/runs/46251055306) passed. Final verification evidence and any newer CI status are recorded in [release readiness](docs/RELEASE_READINESS.md). No production deployment is claimed.
-
-Implemented:
-
-- Title, author and ISBN-10/13 discovery through a real Java Open Library adapter, including combined title/author queries.
-- Explicit candidate selection, exact work/edition/author identity and stable UUID canonical records.
-- PostgreSQL uniqueness, atomic conflict handling, ordered contributor locks and transactional provenance. Repeated/concurrent selection reuses canonical works.
-- Checksum validation, ISBN-10 → equivalent ISBN-13 normalization, separate edition ownership and conflict rollback.
-- Visible source records and normalized field evidence, including missing metadata indicators.
-- Bounded/coalesced provider caches, one request/second provider pacing, size/time limits, Retry-After pauses and understandable failures.
-- Responsive premium dark React website, semantic controls, keyboard access and loading/empty/error states.
-- Deterministic backend, PostgreSQL, frontend and full-stack browser tests; read-only GitHub Actions workflow.
-
-Music is implemented in Week 3. Free-text AI interpretations remain outside the approved capability. Optional evidence organization is implemented; there is no authentication, payment integration or paid fallback.
-
-![Running ShapShan AI homepage](docs/screenshots/homepage.png)
-
-Actual local application screenshot, captured with Playwright. Artwork is original CSS, not third-party book covers.
-
-## Architecture
-
-```text
-React / TypeScript / Vite
-  └─ same-origin /api → Java 21 / Spring Boot 4.1.3
-                         ├─ Open Library / MusicBrainz: bounded RestClient + Caffeine
-                         └─ PostgreSQL 17.12: Flyway + JPA reads / atomic JDBC writes
+```mermaid
+flowchart LR
+  Browser[React / TypeScript] --> Java["Java 21 modular monolith<br/>Compiled website + Spring API"]
+  Java --> PG[("PostgreSQL<br/>Canonical identities / durable jobs<br/>immutable reports / quota ledger")]
+  Java --> Sources["Open Library / MusicBrainz<br/>optional Wikidata"]
+  Java --> AI["Optional Groq Free<br/>evidence IDs only"]
 ```
 
-A modular monolith organized by feature. Provider fetching completes before transactional canonical persistence. Facts and evidence commit together. Research collection and optional inference also run outside transactions; PostgreSQL owns the durable queue, quota reservations and immutable report cache. No title-based identity merging.
+Java 21 · Spring Boot 4.1.3 · PostgreSQL 17.12 · Flyway · React 19 · TypeScript · Vite · TanStack Query · Docker · GitHub Actions.
 
-Frontend: React 19, strict TypeScript 5.9, React Router, TanStack Query, Lucide. Backend: MVC, Validation, Jackson 3, Data JPA/JDBC, Flyway, Caffeine, Actuator, Springdoc. Testing: JUnit, MockWebServer, Testcontainers 2, Vitest, Testing Library, Playwright and axe.
+The engineering focus is exact identity and safe publication: PostgreSQL uniqueness, idempotent admission, atomic queue acquisition, leases and fence checks, cross-content foreign keys, immutable snapshots, persistent provider pauses and one shared free-only AI ledger. Provider requests happen outside database transactions. [Architecture and diagrams](docs/ARCHITECTURE.md).
+
+AI selects and orders approved contextual units; it does not generate literary analysis, song meaning, mood, source URLs or unrestricted prose. Open Library metadata is excluded from inference. The original contextual library covers **10 books and 2 recordings**; most catalog items still have facts and explicit missing context. Source attribution is not independent factual verification. [AI design](docs/AI_PIPELINE.md) · [Evaluation](docs/AI_EVALUATION.md).
 
 ## Run locally
 
-Requires Java 21, Docker Desktop, Python 3.11+, Node **24.22.1** (see `.nvmrc`) and npm. Maven Wrapper downloads Maven 3.9.12 automatically. Maven dependencies, npm packages, PostgreSQL/Testcontainers images and Chromium require first-run internet downloads. The lightweight topology uses a single database container plus host Java/Vite processes.
+Install Java 21, Docker Desktop, Python 3.11+ and the Node version in `.nvmrc`.
 
-From the repository root:
-
-```bash
-nvm install
-nvm use
+```sh
 cp .env.example .env
-# Edit .env: choose a local POSTGRES_PASSWORD and your real operator contact email (also reused privately for MusicBrainz).
-# Keep User-Agent quoted. Example/noreply addresses cannot enable outbound requests.
-cd frontend
-npm ci
-cd ..
-./scripts/dev.sh
-```
-
-If `.env` already exists, retain your local configuration instead of replacing it. It is ignored by Git. The app starts without a configured contact but live provider requests fail closed until the contact is set. No registration is submitted automatically.
-
-- Website: [localhost:5173](http://localhost:5173)
-- API health: [localhost:8081/api/v1/health](http://localhost:8081/api/v1/health)
-- PostgreSQL: loopback port **55432**, dedicated Compose project **shapshan-ai** and its named volume.
-- Set `OPENAPI_ENABLED=true` before startup for [OpenAPI JSON](http://localhost:8081/v3/api-docs). It is off by default; no Swagger UI is bundled.
-
-`DB_PORT`, `SERVER_PORT` and optional `FRONTEND_PORT` are configurable. Vite's proxy reads `SERVER_PORT`. Stop the development processes with Ctrl+C. Stop only this project's database with:
-
-```bash
-docker compose --env-file .env -f infra/compose.yml stop
-```
-
-The stop command preserves data. Do not run broad Docker prune or volume deletion commands. No other portfolio project's containers or volumes are touched.
-
-## Verify
-
-With Docker Desktop running and Node 24 selected:
-
-```bash
+chmod 600 .env
+# Privately set a local database password and your real provider contact in .env.
 cd frontend
 npm ci
 npx playwright install chromium
 cd ..
+./scripts/dev.sh
+```
+
+Open `http://127.0.0.1:5173`. AI and optional Wikidata are off in repository defaults. Do not paste credentials into chat or commit environment files. Ctrl-C stops the owned Java/Vite processes; stop only the project database with `docker compose --env-file .env -f infra/compose.yml stop db`. Its volume is preserved.
+
+## Verify
+
+```sh
 ./scripts/verify.sh
+# Optional controlled fixture benchmark; never live-provider load testing:
+python3 scripts/e2e.py --performance
+# Separate production image / HTTPS / verified PostgreSQL TLS check:
+docker build -t shapshan-ai:1.0.0-rc.1 .
+python3 scripts/production-check.py
 ```
 
-Separate commands:
+Normal checks use deterministic upstream fixtures and disposable real PostgreSQL. They cover backend, migrations/concurrency, type checking, ESLint, formatting, Vitest, build, actual full-stack browser journeys, axe and repository policy. Production checks separately verify compiled routes, non-root startup, TLS, demo persistence and restart. Actual counts, measurements and hosted CI are in [release readiness](docs/RELEASE_READINESS.md).
 
-```bash
-(cd backend && ./mvnw -B -ntp verify)
-(cd frontend && npm run typecheck && npm run lint && npm run format:check && npm test && npm run build)
-python3 scripts/e2e.py
-python3 scripts/check-wrapper.py
-python3 scripts/check-repository.py
-git diff --check
-```
+## Operations and boundaries
 
-The browser harness starts the actual Java backend and a disposable PostgreSQL container against a **synthetic Open Library- and MusicBrainz-shaped HTTP server**. It cleans up only its own processes/container. Ports 8081, 5173, 55433 and 18082 must be free. Browser cases explicitly identify the one API-mocked failure test; other service journeys use the actual backend/database. Normal CI never calls live Open Library, MusicBrainz or AI services.
+The production package uses one HTTPS origin and a separate verified-TLS PostgreSQL database. Providers and AI are disabled by default in production. No account, hosting plan, public service, paid fallback or visibility change has been created. Public deployment requires owner authorization, provider compliance, account/terms decisions, a verified cost ceiling and external HTTPS checks. Free-tier memory and local test results are not production capacity guarantees.
 
-For opt-in live verification, start the normal stack with a real contact configured, then run:
+[Deployment](docs/DEPLOYMENT.md) · [Operations and recovery](docs/OPERATIONS.md) · [API](docs/API.md) · [Database](docs/DATABASE.md) · [Provider rights](docs/DATA_PROVIDERS.md) · [Security](SECURITY.md) · [Threat model](docs/THREAT_MODEL.md) · [Portfolio](docs/PORTFOLIO.md) · [Release notes](docs/RELEASE_NOTES_1.0.0-rc.1.md) · [Milestone history](docs/VERIFICATION_HISTORY.md).
 
-```bash
-python3 scripts/live-smoke.py
-python3 scripts/live-music-smoke.py --recording e83bc6ba-eff9-412c-8c11-5153672f25e7
-(cd frontend && node scripts/live-music-verification.mjs)
-(cd frontend && npm run verify:live)
-(cd frontend && node scripts/live-research-verification.mjs)
-# After a real AI-organized report is audited into ignored .local/final-live-inference.json:
-(cd frontend && node scripts/live-ai-verification.mjs)
-```
+Built by **Tulegen Yerassyl**, SDU University, Kazakhstan. This repository includes agent-assisted engineering; no claim of solely handwritten implementation or independent human approval is made.
 
-The first command performs three controlled title/author/ISBN searches through Java. The second selects the real Fantastic Mr. Fox ISBN edition through the UI, checks source-supported persistence, repeats selection, runs desktop/mobile accessibility scans and captures live screenshots. The research command explicitly requests a facts-only report and captures desktop/tablet/mobile evidence. The final AI browser check requires an already audited real AI-organized report; it verifies reload, keyboard access, desktop/mobile axe and one explicit cached enrichment without requesting fresh generation. These are opt-in release checks, never executed by CI. Its factual run summary stays in ignored `.local/`; the operator contact remains exclusively in ignored `.env`. Stop the normal stack before running `scripts/verify.sh`, whose disposable harness needs the same application ports.
-
-Production build, without deployment: `./scripts/build.sh`. Outputs are `backend/target/shapshan-api-0.1.0.jar` and `frontend/dist`. Future hosting requires an HTTPS same-origin reverse proxy, SPA history fallback, frontend security headers, trusted proxy design and network egress restrictions.
-
-## Evidence in the UI
-
-![Real Open Library metadata and provenance](docs/screenshots/book-live.png)
-
-Genuine local full-stack screenshot using live Open Library metadata stored on **2026-11-29** and reverified through the live application on **2026-12-01**. Work `OL45804W` and edition `OL7353617M` remain distinct; the missing work publication date is labeled explicitly. All artwork is original CSS. Also captured: [live search](docs/screenshots/search-live.png), [mobile details](docs/screenshots/book-live-mobile.png). The earlier [synthetic fixture screenshot](docs/screenshots/book-fixture.png) remains clearly identified for deterministic test reference.
-
-Open Library is a community catalog. Metadata is **source-supported**, not independently verified. Work dates may be absent even when search indexes have a first-publication year; the UI preserves that distinction. Only structured bibliographic facts are retained. No descriptions, covers, full book texts or lyrics are displayed or retained. Unrelated fields in upstream records are discarded.
-
-## Limits and next milestone
-
-Open Library and MusicBrainz caches and provider pacing are single-instance. Research admission, worker limits, leases and quotas persist in PostgreSQL. Canonical data remains a source snapshot; reports have immutable versions. ISBN lookup follows the provider's selected edition rather than enumerating all duplicate ISBN catalogue records. No artwork rights are assumed. Optional AI only orders eligible evidence; MusicBrainz core metadata and scoped credits share the research pipeline. The operator must configure the Open Library contact and review registration/policy before regular public operation. There is no public deployment or project open-source license grant.
-
-Week 2 live acceptance passed for bounded evidence selection on the owner-confirmed Free plan. Human literary evaluation and broader model-quality testing remain outstanding. Week 3 extends the verified foundation; see its current acceptance record above.
-
-See [architecture](docs/ARCHITECTURE.md), [decisions](docs/DECISIONS.md), [API](docs/API.md), [database](docs/DATABASE.md), [provider policy](docs/DATA_PROVIDERS.md), [threat model](docs/THREAT_MODEL.md), [roadmap](docs/ROADMAP.md), [release readiness](docs/RELEASE_READINESS.md) and [third-party notices](THIRD_PARTY_NOTICES.md).
+The repository is private and **no project license has been granted**. Third-party notices remain applicable, including Maven Wrapper notices. Visibility, redistribution and license selection require owner approval.

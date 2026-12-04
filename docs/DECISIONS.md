@@ -1,5 +1,18 @@
 # Decisions — 2026-11-29
 
+## Week 4 decisions — 2026-12-04
+
+- Explain with original, source-scoped units and Java templates; retain the evidence-ID AI contract instead of adding unverifiable prose. Smaller verified coverage is preferable to invented plot/mood/context.
+- Persist provider admission/pauses in existing PostgreSQL, without network transactions or new distributed infrastructure. Retain conservative default pacing and explicit outages; do not claim general production scaling.
+- Add private enum-only feedback, bounded persistent admission and manual retention/correction SQL rather than accounts/admin UI.
+- Serve compiled React and API from one non-root Java image with fail-closed production TLS/configuration. Test locally against separate TLS PostgreSQL; public deployment remains a separate authorization gate.
+- Ship only two reviewed public demo snapshots, never the development dump, private quota/client history or invented AI outputs. Seed facts through the real persistence/research workflow; view does not infer.
+- Prepare 1.0.0-rc.1, preserve earlier histories and keep no project license grant. Consider Render Free + Neon Free only after current owner account/terms/quotas and external HTTPS validation. No stable tag or public URL yet.
+
+## Historical Week 1–3 notes
+
+The following sections preserve the earlier milestone design and observations. Current Week 4 contracts above supersede their planned production/pacing statements.
+
 1. **Java 21 modular monolith.** One understandable deployable, low local resource consumption, clean feature boundaries. No speculative service layers or empty modules.
 2. **Supported maintenance dependencies.** Boot 4.1.3 is selected instead of the newest 4.2 feature line. Boot 3.5 is outside OSS support. Java 21 remains supported by 4.1. Springdoc 3.2.1 matches Boot 4; Jackson 3 is used consistently. TypeScript 5.9.3 satisfies typescript-eslint's supported range; ESLint 10 requires React Hooks plugin 7.1.1. Exact npm dependencies are locked.
 3. **PostgreSQL 17.12 and Flyway.** Supported PostgreSQL 17 has an upstream support window through 2029. JPA handles canonical reads; parameterized JDBC expresses `ON CONFLICT` and precise provenance writes without ORM race workarounds. Hibernate only validates.

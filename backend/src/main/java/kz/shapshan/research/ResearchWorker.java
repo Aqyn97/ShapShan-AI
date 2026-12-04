@@ -87,6 +87,12 @@ public class ResearchWorker {
                         "Mood, listening suggestions and song interpretation are unavailable"
                             + " without supported contextual evidence. This report contains scoped"
                             + " metadata and credits, not audio analysis.";
+            if (facts.stream().anyMatch(f -> f.field().startsWith("editorial.")))
+                limitation =
+                        "Contextual wording is project-authored and source-linked; editorial"
+                            + " suggestions are subjective. Attribution does not establish"
+                            + " independent factual verification or comprehensive literary or audio"
+                            + " analysis.";
             var allowed = eligibility.forInference(facts, contentType);
             if (lease.mode().equals("ENRICH")
                     && ai.enabled()

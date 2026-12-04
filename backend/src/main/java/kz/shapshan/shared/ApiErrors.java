@@ -15,6 +15,7 @@ public class ApiErrors {
         var problem =
                 ProblemDetail.forStatusAndDetail(
                         HttpStatusCode.valueOf(ex.status()), ex.publicMessage());
+        problem.setProperty("code", ex.code());
         var response = ResponseEntity.status(ex.status()).cacheControl(CacheControl.noStore());
         if (ex.retryAfter() > 0) response.header("Retry-After", Long.toString(ex.retryAfter()));
         return response.body(problem);

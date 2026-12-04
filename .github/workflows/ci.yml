@@ -11,7 +11,7 @@ concurrency:
 jobs:
   verify:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
@@ -47,6 +47,10 @@ jobs:
           npx playwright install --with-deps chromium
       - name: Books and Music full-stack journeys and accessibility with synthetic upstream
         run: python3 scripts/e2e.py
+      - name: Production image and isolated HTTPS/TLS database verification
+        run: |
+          docker build -t shapshan-ai:1.0.0-rc.1 .
+          python3 scripts/production-check.py
       - name: Preserve failure diagnostics
         if: failure()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

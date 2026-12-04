@@ -68,6 +68,7 @@ interface Candidate {
   releases: Release[];
 }
 interface Results {
+  retrievedAt?: string;
   contentType: "MUSIC";
   results: Candidate[];
   total: number;
@@ -221,6 +222,12 @@ export function MusicResults() {
       )}
       {results.data && !results.data.results.length && (
         <p className="state-box">No matching recordings on this page.</p>
+      )}
+      {results.data?.retrievedAt && (
+        <p className="small-label">
+          Provider snapshot retrieved {results.data.retrievedAt}. Cached for up
+          to 10 minutes; persisted reports have their own original source dates.
+        </p>
       )}
       <div className="music-results">
         {results.data?.results.map((r) => (

@@ -1,5 +1,27 @@
 # Week 2 research pipeline
 
+## Week 4 constrained contextual rendering — 2026-12-04
+
+```mermaid
+flowchart LR
+  Source[Exact-ID permitted structured facts] --> Units["Original reviewed contextual units<br/>statement IDs / scope / revision / policy"]
+  Units --> Snapshot[Immutable snapshot]
+  Snapshot --> Eligibility[Category + permission + whole-unit byte budget]
+  Eligibility --> Optional[Optional Free AI selects IDs only]
+  Optional --> Validator[Strict schema / membership / no foreign IDs]
+  Snapshot --> Java[Java original values + templates]
+  Validator --> Java
+  Java --> Report[Immutable report / sources / missing information]
+```
+
+The model contributes ordering/selection of eligible evidence; Java appends the original factual values and renders contextual text from source-approved units. Free-text generated explanations remain disabled. Overview, ideas and suggestions are supplied only for exact supported identities. Unsupported plot, mood, genre or meaning stays absent. Suggestions are labeled project-authored editorial opinion; source-supported does not imply human truth verification.
+
+Context is added before submission's snapshot/cache lookup, preserving old snapshots and allowing a compatible new version. View/reload never enriches or calls AI. Complete units are prioritized and budgeted at 2,000 twice-encoded bytes (maximum four) within the unchanged final 3,500-byte provider request guard; oversized units are omitted, never truncated. The complete original facts remain in reports regardless of the AI subset. No reservation is reused, including UNKNOWN. The same shared quota ledger and existing cooldown apply to Books and Music.
+
+## Historical Week 1–3 notes
+
+The following sections preserve the earlier milestone design and observations. Current Week 4 contracts above supersede their planned production/pacing statements.
+
 Explicit submission → atomic admission/snapshot → durable queue → leased context collection → immutable input snapshot → optional reserved AI selection → local validation → atomic publication/current pointer.
 
 Facts-only mode is mandatory and works with no key. AI_ENABLED=false by default. The only approved model is openai/gpt-oss-20b at the fixed Groq chat-completions endpoint. AI_FREE_ONLY_CONFIRMED must be explicitly true and GROQ_API_KEY privately configured. No paid/model/provider fallback exists. AI and Wikidata are independent optional capabilities.

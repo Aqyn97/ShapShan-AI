@@ -1,5 +1,32 @@
 # Database
 
+## V4 release operations — 2026-12-04
+
+V1–V3 remain byte-for-byte unchanged. Forward V4 adds `provider_control` (three provider timing/pause rows), immutable `evidence_policies` (version/license/review/attribution/scope/storage/inference/publication), private `report_feedback` (category/time/salted hash/report FK with authoritative unique deduplication) and `demo_reports` (reviewed report FK). Source identity constraints add the exact-ID EDITORIAL policy without relaxing existing Book/Music checks; the source trigger binds editorial identity to its canonical root. Existing reports/snapshots/claims/quota reservations are not updated.
+
+Contextual evidence values retain exact identity statement IDs, source revision when supplied, unit support references, review timestamp/status and library version; external source IDs are versioned. Policy registration is not blanket permission for every field returned by a provider. Original wording remains subject to repository licensing; CC0 describes underlying reviewed structured facts, not an owner license grant.
+
+```mermaid
+erDiagram
+  content_items ||--o{ sources : exact_identity
+  sources ||--o{ evidence_records : attributes
+  content_items ||--o{ research_snapshots : freezes
+  research_snapshots ||--o{ research_snapshot_evidence : contains
+  research_snapshots ||--o{ research_jobs : schedules
+  research_jobs ||--o| research_reports : publishes
+  research_reports ||--o{ research_claims : orders
+  research_snapshot_evidence ||--o{ research_claims : composite_content_FK
+  research_jobs ||--o| ai_reservations : reserves_once
+  research_reports ||--o{ report_feedback : private_flags
+  research_reports ||--o| demo_reports : reviewed_examples
+```
+
+Backup, populated migration comparison and restore evidence are in RELEASE_READINESS.md; retention and correction SQL are in OPERATIONS.md. Do not truncate audit tables or edit frozen history to fix source errors.
+
+## Historical Week 1–3 notes
+
+The following sections preserve the earlier milestone design and observations. Current Week 4 contracts above supersede their planned production/pacing statements.
+
 PostgreSQL **17.12**. `V1__book_catalog.sql` is the initial Week 1 schema migration. No H2 or Hibernate DDL mutation. Existing production migrations must never be rewritten after release.
 
 | Table | Purpose / integrity |

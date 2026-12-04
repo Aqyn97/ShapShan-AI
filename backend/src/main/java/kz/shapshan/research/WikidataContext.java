@@ -24,8 +24,18 @@ public class WikidataContext {
     private final ObjectMapper json;
     private final RestClient http;
     private final TransactionTemplate tx;
-    private long nextRequest;
-    private long pauseUntil;
+    private kz.shapshan.providers.ProviderGate gate = new kz.shapshan.providers.LocalProviderGate();
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public WikidataContext(
+            @Value("${research.wikidata-enabled:false}") boolean enabled,
+            JdbcTemplate db,
+            ObjectMapper json,
+            PlatformTransactionManager manager,
+            kz.shapshan.providers.ProviderCoordinator coordinator) {
+        this(enabled, db, json, manager);
+        this.gate = coordinator;
+    }
 
     public WikidataContext(
             @Value("${research.wikidata-enabled:false}") boolean enabled,
@@ -50,17 +60,8 @@ public class WikidataContext {
                         .build();
     }
 
-    private synchronized JsonNode read(java.net.URI uri) {
-        if (System.currentTimeMillis() < pauseUntil)
-            throw new IllegalStateException("Provider paused");
-        try {
-            long wait = nextRequest - System.currentTimeMillis();
-            if (wait > 0) Thread.sleep(wait);
-        } catch (InterruptedException ex) {
-            Thread.currentThread().interrupt();
-            throw new IllegalStateException();
-        }
-        nextRequest = System.currentTimeMillis() + 1000;
+    private JsonNode read(java.net.URI uri) {
+        gate.await("WIKIDATA", 1000);
         return http.get()
                 .uri(uri)
                 .exchange(
@@ -69,9 +70,7 @@ public class WikidataContext {
                                 long seconds =
                                         kz.shapshan.integrations.OpenLibraryClient.retrySeconds(
                                                 res.getHeaders().getFirst("Retry-After"));
-                                pauseUntil =
-                                        System.currentTimeMillis()
-                                                + Math.min(seconds, 86400 * 365L) * 1000;
+                                gate.pause("WIKIDATA", seconds);
                                 throw new IllegalStateException();
                             }
                             if (res.getStatusCode().value() != 200)

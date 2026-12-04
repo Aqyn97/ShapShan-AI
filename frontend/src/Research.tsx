@@ -1,3 +1,4 @@
+import { Understanding, Feedback } from "./Understanding";
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import { useMutation, useQuery } from "@tanstack/react-query";
@@ -13,7 +14,7 @@ interface Job {
   reportId: string | null;
   failure: string | null;
 }
-interface Fact {
+export interface Fact {
   id: string;
   field: string;
   value: unknown;
@@ -22,7 +23,7 @@ interface Fact {
   policy: string;
   retrievedAt: string;
 }
-interface Report {
+export interface Report {
   contentType?: "BOOK" | "MUSIC";
   id: string;
   contentId: string;
@@ -112,11 +113,20 @@ export function ResearchAction({
           disabled={busy}
           onClick={() => submit.mutate(true)}
         >
-          Try eligible AI organization
+          Organize approved context with AI
         </button>
         {state && (
           <p role="status" aria-live="polite">
-            {state.replaceAll("_", " ")}
+            {(
+              {
+                QUEUED: "Waiting to begin",
+                FETCHING: "Collecting available evidence",
+                GENERATING: "Organizing approved context",
+                VALIDATING: "Checking source references",
+                COMPLETED: "Report ready",
+                FAILED: "Research could not finish",
+              } as Record<string, string>
+            )[state] || "Research in progress"}
             {state === "FAILED" ? ": " + job.data?.failure : ""}
           </p>
         )}
@@ -179,92 +189,108 @@ export function ResearchReportPage() {
       <p className="supported-badge">
         {r.generationMode === "FACTS_ONLY"
           ? "Facts-only report"
-          : "AI-organized evidence · Java-rendered facts"}
+          : "AI-organized evidence"}
       </p>
       <p>
         Generated{" "}
         {new Date(r.createdAt).toLocaleString("en-GB", { timeZone: "UTC" })} UTC
       </p>
-      <section className="state-box">
+      {r.limitation.startsWith("Synthetic deterministic AI fixture") && (
+        <p className="state-box">
+          Synthetic deterministic AI fixture; no live inference.
+        </p>
+      )}
+      <Understanding report={r} />
+      <details className="state-box report-boundaries">
+        <summary>How this report was prepared</summary>
         <h2>Evidence boundaries</h2>
-        <p>{r.limitation}</p>
+        <p>
+          {r.limitation.replace(
+            "Synthetic deterministic AI fixture; no live inference. ",
+            "",
+          )}
+        </p>
         <p>
           Source-supported information is attributed, not independently
           verified.
         </p>
-      </section>
-      {r.contentType === "MUSIC" ? (
-        <MusicFacts facts={r.claims} />
-      ) : (
-        <section className="sources-panel">
-          <h2>Source-supported facts</h2>
-          <div className="research-facts">
-            {r.claims.map((fact, i) => (
-              <article
-                className="edition"
-                id={"claim-" + fact.id}
-                key={fact.id}
-              >
-                <p className="small-label">
-                  {fact.url.includes("/books/")
-                    ? "Edition metadata"
-                    : fact.url.includes("/authors/")
-                      ? "Author metadata"
-                      : fact.category === "CONTEXT"
-                        ? "Curated context"
-                        : fact.category === "CLASSIFICATION"
-                          ? "Documented classification"
-                          : "Work metadata"}
-                </p>
-                <h3>
-                  {(
-                    {
-                      title: "Title",
-                      name: "Author",
-                      firstPublication: "First publication",
-                      publicationDate: "Edition publication",
-                      isbn13: "ISBN-13",
-                      publishers: "Publisher",
-                      languages: "Language codes",
-                      workId: "Work identifier",
-                      editionId: "Edition identifier",
-                      authorId: "Author identifier",
-                      authors: "Author references",
-                      P31: "Work classification",
-                      P136: "Genre classification",
-                      P921: "Documented subject",
-                      P364: "Original language",
-                      P577: "Publication statement",
-                      P166: "Documented award",
-                      identityContext: "Work and edition context",
-                    } as Record<string, string>
-                  )[fact.field] || fact.field.replace(/([A-Z])/g, " $1")}
-                </h3>
-                <p className="research-value">{factValue(fact.value)}</p>
-                {fact.category === "CLASSIFICATION" && (
-                  <details className="statement-details">
-                    <summary>Statement data and references</summary>
-                    <pre>{JSON.stringify(fact.value, null, 2)}</pre>
-                  </details>
-                )}
-                <a
-                  className="text-link"
-                  href={fact.url}
-                  target="_blank"
-                  rel="noreferrer"
+      </details>
+      <details className="detailed-evidence">
+        <summary>Inspect all source-supported facts</summary>
+        {r.contentType === "MUSIC" ? (
+          <MusicFacts facts={r.claims} />
+        ) : (
+          <section className="sources-panel">
+            <h2>Source-supported facts</h2>
+            <div className="research-facts">
+              {r.claims.map((fact, i) => (
+                <article
+                  className="edition"
+                  id={"claim-" + fact.id}
+                  key={fact.id}
                 >
-                  Source {i + 1} · Inspect evidence
-                </a>
-                <p className="small-label">
-                  {fact.category} ·{" "}
-                  {fact.category === "CONTEXT" ? "Reviewed" : "Retrieved"}{" "}
-                  {new Date(fact.retrievedAt).toISOString()}
-                </p>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
+                  <p className="small-label">
+                    {fact.url.includes("/books/")
+                      ? "Edition metadata"
+                      : fact.url.includes("/authors/")
+                        ? "Author metadata"
+                        : fact.category === "CONTEXT"
+                          ? "Curated context"
+                          : fact.category === "CLASSIFICATION"
+                            ? "Documented classification"
+                            : "Work metadata"}
+                  </p>
+                  <h3>
+                    {(
+                      {
+                        title: "Title",
+                        name: "Author",
+                        firstPublication: "First publication",
+                        publicationDate: "Edition publication",
+                        isbn13: "ISBN-13",
+                        publishers: "Publisher",
+                        languages: "Language codes",
+                        workId: "Work identifier",
+                        editionId: "Edition identifier",
+                        authorId: "Author identifier",
+                        authors: "Author references",
+                        P31: "Work classification",
+                        P136: "Genre classification",
+                        P921: "Documented subject",
+                        P364: "Original language",
+                        P577: "Publication statement",
+                        P166: "Documented award",
+                        identityContext: "Work and edition context",
+                      } as Record<string, string>
+                    )[fact.field] || fact.field.replace(/([A-Z])/g, " $1")}
+                  </h3>
+                  <p className="research-value">{factValue(fact.value)}</p>
+                  {fact.category === "CLASSIFICATION" && (
+                    <details className="statement-details">
+                      <summary>Statement data and references</summary>
+                      <pre>{JSON.stringify(fact.value, null, 2)}</pre>
+                    </details>
+                  )}
+                  <a
+                    className="text-link"
+                    href={fact.url}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    Source {i + 1} · Inspect evidence
+                  </a>
+                  <p className="small-label">
+                    {fact.category} ·{" "}
+                    {fact.category === "CONTEXT" ? "Reviewed" : "Retrieved"}{" "}
+                    {new Date(fact.retrievedAt).toISOString()}
+                  </p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+      </details>
+      <Feedback reportId={r.id} />
       {!r.claims.length && (
         <p>No eligible evidence was available for publication.</p>
       )}
@@ -343,7 +369,11 @@ function MusicFacts({ facts }: { facts: Fact[] }) {
                 musicIdentityContext: "Recording and credit scope",
               };
               return (
-                <article className="edition" key={fact.id}>
+                <article
+                  className="edition"
+                  id={"claim-" + fact.id}
+                  key={fact.id}
+                >
                   <p className="small-label">{scope} · source-supported</p>
                   <h3>
                     {credit

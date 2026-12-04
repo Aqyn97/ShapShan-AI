@@ -1,3 +1,4 @@
+import { Demo } from "./Demo";
 import { Failure } from "./Failure";
 import type { Recording } from "./Music";
 import { SourcePanel, date } from "./Sources";
@@ -179,6 +180,12 @@ function Home() {
           </div>
           <Artwork />
         </div>
+        <p className="demo-entry">
+          <Link className="text-link" to="/demo">
+            Explore a prepared Book or Music report <ArrowRight size={16} />
+          </Link>
+          <span>Previously retrieved sources. No account or AI request.</span>
+        </p>
         <div className="discovery-panel">
           <div className="category-row">
             <button
@@ -273,12 +280,11 @@ function Home() {
       </section>
       <section className="future-strip">
         <div>
-          <span className="eyebrow">ON THE HORIZON</span>
-          <h2>More understanding is on its way.</h2>
+          <span className="eyebrow">SOURCE-LINKED REPORTS</span>
+          <h2>Keep the source in sight.</h2>
           <p>
-            Book and recording research follows genuine sources. Optional AI
-            organizes approved evidence; summaries, moods and listening advice
-            remain unavailable without support.
+            Open a report for essential facts, reviewed context where available,
+            and the full source trail. Missing information stays clear.
           </p>
         </div>
         <span className="outline-badge">
@@ -373,6 +379,12 @@ function Results() {
         <p role="status" className="selection-status">
           Resolving the selected identity and saving its sources. This can take
           a few seconds…
+        </p>
+      )}
+      {result.data?.retrievedAt && (
+        <p className="small-label">
+          Provider snapshot retrieved {result.data.retrievedAt}. Cached for up
+          to 10 minutes; report source dates remain separate.
         </p>
       )}
       {result.data && (
@@ -574,11 +586,12 @@ function Details() {
       <ResearchAction key={id} contentId={id} />
       <section className="future-strip small">
         <div>
-          <span className="eyebrow">A FUTURE CHAPTER</span>
-          <h2>AI explanations, grounded in evidence.</h2>
+          <span className="eyebrow">FOLLOW THE EVIDENCE</span>
+          <h2>Context, with its sources.</h2>
           <p>
-            Planned for a future milestone. This page currently displays factual
-            metadata only.
+            Research this book to read its saved fact sheet. Reviewed contextual
+            explanations are available for selected exact identities; missing
+            information stays explicit.
           </p>
         </div>
       </section>
@@ -609,7 +622,7 @@ const supporting = {
     paragraphs: [
       "Your search query and optional author or artist are sent to our Java backend and the selected category provider, Open Library or MusicBrainz, when a cached response is unavailable. Search terms appear in the browser URL and may remain in browser history. Avoid entering sensitive personal information.",
       "Queries are kept in bounded in-memory caches for up to 10 minutes. The backend uses the direct connection IP for temporary abuse prevention, for up to two minutes of inactivity. We do not trust forwarded IP headers or log raw search terms. No analytics, advertising cookies or user accounts are implemented. Research admission uses a salted hash of the direct client address for persistent hourly limits. If optional free-only inference is enabled, eligible evidence may be processed by Groq under its data policy; raw prompts and model responses are not retained by ShapShan.",
-      "Selecting a result saves source-supported book/author or recording/artist/composition/release metadata and provenance in PostgreSQL, without a user profile. Records currently remain until the operator removes the dedicated development database. Open Library, MusicBrainz and optional Groq process requests under their own policies. This is a local development application; no public deployment is claimed.",
+      "Report feedback stores only a predefined category and salted admission hash. The retention target is 90 days and requires operator cleanup. Feedback is private to the operator. Selecting a result saves source-supported book/author or recording/artist/composition/release metadata and provenance in PostgreSQL, without a user profile. Published reports and their evidence are retained for audit; corrections use new versions or administrative withdrawal. Open Library, MusicBrainz and optional Groq process requests under their own policies. This is a local development application; no public deployment is claimed.",
     ],
   },
 };
@@ -672,6 +685,7 @@ export function App() {
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/search" element={<Results />} />
+          <Route path="/demo" element={<Demo />} />
           <Route path="/books/:id" element={<Details />} />
           <Route path="/music/search" element={<MusicResults />} />
           <Route path="/music/:id" element={<MusicDetailsPage />} />

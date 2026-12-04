@@ -23,8 +23,18 @@ public class MusicHttpClient {
     private final ObjectMapper mapper;
     private final boolean contactConfigured;
     private final Semaphore slots = new Semaphore(2);
-    private long nextRequest;
-    private long backoffUntil;
+    private kz.shapshan.providers.ProviderGate gate = new kz.shapshan.providers.LocalProviderGate();
+    private boolean enabled = true;
+
+    @org.springframework.beans.factory.annotation.Autowired
+    public MusicHttpClient(
+            MusicProperties config,
+            Environment environment,
+            kz.shapshan.providers.ProviderCoordinator coordinator) {
+        this(config, environment);
+        this.gate = coordinator;
+        this.enabled = environment.getProperty("musicbrainz.enabled", Boolean.class, true);
+    }
 
     public MusicHttpClient(MusicProperties config, Environment environment) {
         this.config = config;
@@ -87,6 +97,13 @@ public class MusicHttpClient {
     }
 
     public JsonNode get(URI uri) {
+        if (!enabled)
+            throw new ApiFailure(
+                    503,
+                    "Provider discovery is disabled. Previously retrieved reports remain"
+                            + " available.",
+                    0,
+                    "PROVIDER_DISABLED");
         if (!contactConfigured)
             throw new ApiFailure(
                     503, "Music discovery is not configured yet. Please try again later.");
@@ -118,18 +135,15 @@ public class MusicHttpClient {
                                     long seconds =
                                             kz.shapshan.integrations.OpenLibraryClient.retrySeconds(
                                                     response.getHeaders().getFirst("Retry-After"));
-                                    synchronized (this) {
-                                        long now = System.currentTimeMillis();
-                                        long representable =
-                                                Math.min(seconds, (Long.MAX_VALUE - now) / 1000);
-                                        backoffUntil =
-                                                Math.max(backoffUntil, now + representable * 1000);
-                                    }
+                                    kz.shapshan.providers.ProviderDiagnostics.record(
+                                            "MUSICBRAINZ", "HTTP_" + status, status);
+                                    gate.pause("MUSICBRAINZ", seconds);
                                     throw new ApiFailure(
                                             503,
                                             "MusicBrainz is temporarily unavailable. Please retry"
                                                     + " later.",
-                                            seconds);
+                                            seconds,
+                                            "HTTP_" + status);
                                 }
                                 if (status >= 300 && status < 400)
                                     throw new ApiFailure(
@@ -139,47 +153,32 @@ public class MusicHttpClient {
                                 if (status == 404)
                                     throw new ApiFailure(
                                             404, "No matching recording metadata was found.");
-                                if (status != 200) throw unavailable();
+                                if (status != 200)
+                                    throw kz.shapshan.providers.ProviderDiagnostics.failure(
+                                            "MUSICBRAINZ", "HTTP_" + status, status);
                                 if (response.getHeaders().getContentLength() > config.maxBytes())
-                                    throw unavailable();
+                                    throw kz.shapshan.providers.ProviderDiagnostics.failure(
+                                            "MUSICBRAINZ", "OVERSIZED_PAYLOAD", 200);
                                 byte[] bytes = response.getBody().readNBytes(config.maxBytes() + 1);
-                                if (bytes.length > config.maxBytes()) throw unavailable();
+                                if (bytes.length > config.maxBytes())
+                                    throw kz.shapshan.providers.ProviderDiagnostics.failure(
+                                            "MUSICBRAINZ", "OVERSIZED_PAYLOAD", 200);
                                 JsonNode node = mapper.readTree(bytes);
-                                if (node == null || !node.isObject()) throw unavailable();
+                                if (node == null || !node.isObject())
+                                    throw kz.shapshan.providers.ProviderDiagnostics.failure(
+                                            "MUSICBRAINZ", "MALFORMED_PAYLOAD", 200);
                                 return node;
                             });
         } catch (ApiFailure ex) {
             throw ex;
         } catch (Exception ex) {
-            throw unavailable();
+            throw kz.shapshan.providers.ProviderDiagnostics.failure(
+                    "MUSICBRAINZ", kz.shapshan.providers.ProviderDiagnostics.classify(ex), 0);
         }
     }
 
     private void pace() {
-        while (true) {
-            long wait;
-            synchronized (this) {
-                long now = System.currentTimeMillis();
-                if (now < backoffUntil)
-                    throw new ApiFailure(
-                            503,
-                            "MusicBrainz requested a pause. Please retry later.",
-                            Math.max(1, (backoffUntil - now + 999) / 1000));
-                wait = nextRequest - now;
-                if (wait <= 0) {
-                    nextRequest = now + config.interval().toMillis();
-                    return;
-                }
-            }
-            // Do not hold the monitor while waiting: an in-flight response must be able
-            // to publish Retry-After before this caller rechecks admission.
-            try {
-                Thread.sleep(wait);
-            } catch (InterruptedException ex) {
-                Thread.currentThread().interrupt();
-                throw unavailable();
-            }
-        }
+        gate.await("MUSICBRAINZ", config.interval().toMillis());
     }
 
     public URI uri(String path) {

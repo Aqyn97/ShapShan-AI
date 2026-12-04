@@ -13,10 +13,14 @@ import java.util.UUID;
 @RequestMapping("/api/v1")
 public class ResearchController {
     private final ResearchStore store;
+    private final ContextLibrary contexts;
     private final io.micrometer.core.instrument.MeterRegistry metrics;
 
     public ResearchController(
-            ResearchStore store, io.micrometer.core.instrument.MeterRegistry metrics) {
+            ResearchStore store,
+            io.micrometer.core.instrument.MeterRegistry metrics,
+            ContextLibrary contexts) {
+        this.contexts = contexts;
         this.metrics = metrics;
         this.store = store;
     }
@@ -26,6 +30,7 @@ public class ResearchController {
     @PostMapping("/research")
     public ResponseEntity<ResearchStore.Ticket> submit(
             @Valid @RequestBody Request r, HttpServletRequest request) {
+        contexts.enrich(r.contentId());
         var ticket = store.submit(r.contentId(), r.enrich(), request.getRemoteAddr());
         metrics.counter(
                         "research.submissions",
@@ -45,6 +50,11 @@ public class ResearchController {
     @GetMapping("/reports/{id}")
     public ResearchStore.Report report(@PathVariable UUID id) {
         return store.report(id);
+    }
+
+    @GetMapping("/reports/{id}/understanding")
+    public UnderstandingRenderer.Result understanding(@PathVariable UUID id) {
+        return UnderstandingRenderer.render(store.report(id));
     }
 
     @GetMapping("/reports/{id}/sources")

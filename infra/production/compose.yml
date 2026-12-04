@@ -1,0 +1,16 @@
+# Local reproduction only; this does not provision or publish a hosting service.
+name: shapshan-release
+services:
+  app:
+    image: shapshan-ai:1.0.0-rc.1
+    env_file: ${RELEASE_ENV_FILE:?Set a private release env file, separate from development}
+    ports:
+      - "127.0.0.1:${RELEASE_PORT:-8080}:8080"
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m,mode=1777
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    mem_limit: 512m
+    pids_limit: 128
+    restart: "no"

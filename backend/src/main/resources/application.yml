@@ -19,6 +19,12 @@ spring:
     password: ${POSTGRES_PASSWORD}
     hikari:
       maximum-pool-size: 5
+      connection-timeout: 10000
+      validation-timeout: 3000
+      data-source-properties:
+        connectTimeout: 5
+        loginTimeout: 10
+        socketTimeout: 15
   jpa:
     open-in-view: false
     hibernate:
@@ -63,3 +69,6 @@ musicbrainz:
   interval: 1s
   timeout: 5s
   max-bytes: 1048576
+
+release:
+  demo-seed-enabled: ${DEMO_SEED_ENABLED:false}

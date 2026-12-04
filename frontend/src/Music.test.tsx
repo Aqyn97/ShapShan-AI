@@ -211,6 +211,9 @@ test("music report preserves composition scope and sources in facts-only mode", 
     "/reports/r",
   );
   expect(await screen.findByText("Facts-only report")).toBeVisible();
+  await userEvent.click(
+    screen.getByText("Inspect all source-supported facts", { exact: true }),
+  );
   expect(
     screen.getByRole("heading", { name: "Composition evidence" }),
   ).toBeVisible();
@@ -268,6 +271,10 @@ test("different release dates remain grouped with their exact source identities"
       <Route path="/reports/:id" element={<ResearchReportPage />} />
     </Routes>,
     "/reports/r",
+  );
+  await screen.findByText("Facts-only report");
+  await userEvent.click(
+    screen.getByText("Inspect all source-supported facts", { exact: true }),
   );
   const sections = (
     await screen.findAllByRole("heading", { name: "Release evidence" })

@@ -1,0 +1,219 @@
+{
+  "preparedAt": "2026-12-04T09:00:53Z",
+  "totalReviewCases": 20,
+  "contextPreviews": 12,
+  "actualPublishedReportVersions": 8,
+  "distinctPublishedContentIdentities": 2,
+  "twentyDistinctPublishedReportsTargetMet": false,
+  "humanReviewsCompleted": 0,
+  "cases": [
+    {
+      "caseId": "context-OL45804W",
+      "kind": "CONTEXT_PREVIEW_NOT_PUBLISHED_REPORT",
+      "contentType": "BOOK",
+      "canonicalId": "OL45804W",
+      "title": "Fantastic Mr Fox",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q2320903",
+      "resource": "backend/src/main/resources/research/context-library.json",
+      "reviewStatus": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    },
+    {
+      "caseId": "context-OL59800W",
+      "kind": "CONTEXT_PREVIEW_NOT_PUBLISHED_REPORT",
+      "contentType": "BOOK",
+      "canonicalId": "OL59800W",
+      "title": "The Left Hand of Darkness",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q2008211",
+      "resource": "backend/src/main/resources/research/context-library.json",
+      "reviewStatus": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    },
+    {
+      "caseId": "context-OL1168083W",
+      "kind": "CONTEXT_PREVIEW_NOT_PUBLISHED_REPORT",
+      "contentType": "BOOK",
+      "canonicalId": "OL1168083W",
+      "title": "Nineteen Eighty-Four",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q208460",
+      "resource": "backend/src/main/resources/research/context-library.json",
+      "reviewStatus": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    },
+    {
+      "caseId": "context-OL66554W",
+      "kind": "CONTEXT_PREVIEW_NOT_PUBLISHED_REPORT",
+      "contentType": "BOOK",
+      "canonicalId": "OL66554W",
+      "title": "Pride and Prejudice",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q170583",
+      "resource": "backend/src/main/resources/research/context-library.json",
+      "reviewStatus": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    },
+    {
+      "caseId": "context-OL450063W",
+      "kind": "CONTEXT_PREVIEW_NOT_PUBLISHED_REPORT",
+      "contentType": "BOOK",
+      "canonicalId": "OL450063W",
+      "title": "Frankenstein; or, The Modern Prometheus",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q150827",
+      "resource": "backend/src/main/resources/research/context-library.json",
+      "reviewStatus": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    },
+    {
+      "caseId": "context-OL267171W",
+      "kind": "CONTEXT_PREVIEW_NOT_PUBLISHED_REPORT",
+      "contentType": "BOOK",
+      "canonicalId": "OL267171W",
+      "title": "War and Peace",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q161531",
+      "resource": "backend/src/main/resources/research/context-library.json",
+      "reviewStatus": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    },
+    {
+      "caseId": "context-OL10264W",
+      "kind": "CONTEXT_PREVIEW_NOT_PUBLISHED_REPORT",
+      "contentType": "BOOK",
+      "canonicalId": "OL10264W",
+      "title": "The Little Prince",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q25338",
+      "resource": "backend/src/main/resources/research/context-library.json",
+      "reviewStatus": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    },
+    {
+      "caseId": "context-OL82563W",
+      "kind": "CONTEXT_PREVIEW_NOT_PUBLISHED_REPORT",
+      "contentType": "BOOK",
+      "canonicalId": "OL82563W",
+      "title": "Harry Potter and the Philosopher's Stone",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q43361",
+      "resource": "backend/src/main/resources/research/context-library.json",
+      "reviewStatus": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    },
+    {
+      "caseId": "context-OL27448W",
+      "kind": "CONTEXT_PREVIEW_NOT_PUBLISHED_REPORT",
+      "contentType": "BOOK",
+      "canonicalId": "OL27448W",
+      "title": "The Lord of the Rings",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q15228",
+      "resource": "backend/src/main/resources/research/context-library.json",
+      "reviewStatus": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    },
+    {
+      "caseId": "context-OL15331214W",
+      "kind": "CONTEXT_PREVIEW_NOT_PUBLISHED_REPORT",
+      "contentType": "BOOK",
+      "canonicalId": "OL15331214W",
+      "title": "The Fellowship of the Ring",
+      "sourceUrl": "https://www.wikidata.org/wiki/Q208002",
+      "resource": "backend/src/main/resources/research/context-library.json",
+      "reviewStatus": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    },
+    {
+      "caseId": "context-e83bc6ba-eff9-412c-8c11-5153672f25e7",
+      "kind": "CONTEXT_PREVIEW_NOT_PUBLISHED_REPORT",
+      "contentType": "MUSIC",
+      "canonicalId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+      "title": "Midnight City",
+      "sourceUrl": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+      "resource": "backend/src/main/resources/research/context-library.json",
+      "reviewStatus": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    },
+    {
+      "caseId": "context-8e8825c5-8ce3-48de-87b6-76c1a9e2d859",
+      "kind": "CONTEXT_PREVIEW_NOT_PUBLISHED_REPORT",
+      "contentType": "MUSIC",
+      "canonicalId": "8e8825c5-8ce3-48de-87b6-76c1a9e2d859",
+      "title": "Instant Crush (Lewis Lastella edit)",
+      "sourceUrl": "https://musicbrainz.org/recording/8e8825c5-8ce3-48de-87b6-76c1a9e2d859",
+      "resource": "backend/src/main/resources/research/context-library.json",
+      "reviewStatus": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    },
+    {
+      "caseId": "report-46260876-04d9-48d5-adfb-f64c0d4bf699",
+      "kind": "ACTUAL_PUBLISHED_SNAPSHOT_VERSION",
+      "contentType": "BOOK",
+      "title": "Fantastic Mr Fox",
+      "reportId": "46260876-04d9-48d5-adfb-f64c0d4bf699",
+      "version": 6,
+      "generationMode": "AI_ORGANIZED",
+      "resource": "evaluation/human-review/published-reports.json",
+      "reviewStatus": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    },
+    {
+      "caseId": "report-b358e917-4192-4e9b-a281-a0546e63e17d",
+      "kind": "ACTUAL_PUBLISHED_SNAPSHOT_VERSION",
+      "contentType": "MUSIC",
+      "title": "Midnight City",
+      "reportId": "b358e917-4192-4e9b-a281-a0546e63e17d",
+      "version": 3,
+      "generationMode": "FACTS_ONLY",
+      "resource": "evaluation/human-review/published-reports.json",
+      "reviewStatus": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    },
+    {
+      "caseId": "report-67ec1597-a22a-4dc6-83ef-41033393d053",
+      "kind": "ACTUAL_PUBLISHED_SNAPSHOT_VERSION",
+      "contentType": "BOOK",
+      "title": "Fantastic Mr Fox",
+      "reportId": "67ec1597-a22a-4dc6-83ef-41033393d053",
+      "version": 5,
+      "generationMode": "FACTS_ONLY",
+      "resource": "evaluation/human-review/published-reports.json",
+      "reviewStatus": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    },
+    {
+      "caseId": "report-ce3dbcb2-e2db-4a63-a76c-147cce84e044",
+      "kind": "ACTUAL_PUBLISHED_SNAPSHOT_VERSION",
+      "contentType": "MUSIC",
+      "title": "Midnight City",
+      "reportId": "ce3dbcb2-e2db-4a63-a76c-147cce84e044",
+      "version": 2,
+      "generationMode": "AI_ORGANIZED",
+      "resource": "evaluation/human-review/published-reports.json",
+      "reviewStatus": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    },
+    {
+      "caseId": "report-29f5d7da-98f3-449c-a7b3-48c2754e1267",
+      "kind": "ACTUAL_PUBLISHED_SNAPSHOT_VERSION",
+      "contentType": "MUSIC",
+      "title": "Midnight City",
+      "reportId": "29f5d7da-98f3-449c-a7b3-48c2754e1267",
+      "version": 1,
+      "generationMode": "FACTS_ONLY",
+      "resource": "evaluation/human-review/published-reports.json",
+      "reviewStatus": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    },
+    {
+      "caseId": "report-0329dbdf-8506-4e6f-b112-276935d28c42",
+      "kind": "ACTUAL_PUBLISHED_SNAPSHOT_VERSION",
+      "contentType": "BOOK",
+      "title": "Fantastic Mr Fox",
+      "reportId": "0329dbdf-8506-4e6f-b112-276935d28c42",
+      "version": 4,
+      "generationMode": "AI_ORGANIZED",
+      "resource": "evaluation/human-review/published-reports.json",
+      "reviewStatus": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    },
+    {
+      "caseId": "report-2a55ac3d-a5f9-4b2a-8f3f-8463581598d2",
+      "kind": "ACTUAL_PUBLISHED_SNAPSHOT_VERSION",
+      "contentType": "BOOK",
+      "title": "Fantastic Mr Fox",
+      "reportId": "2a55ac3d-a5f9-4b2a-8f3f-8463581598d2",
+      "version": 3,
+      "generationMode": "FACTS_ONLY",
+      "resource": "evaluation/human-review/published-reports.json",
+      "reviewStatus": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    },
+    {
+      "caseId": "report-242c062b-1e82-442b-ac47-aecaf9962e1b",
+      "kind": "ACTUAL_PUBLISHED_SNAPSHOT_VERSION",
+      "contentType": "BOOK",
+      "title": "Fantastic Mr Fox",
+      "reportId": "242c062b-1e82-442b-ac47-aecaf9962e1b",
+      "version": 2,
+      "generationMode": "FACTS_ONLY",
+      "resource": "evaluation/human-review/published-reports.json",
+      "reviewStatus": "PENDING_INDEPENDENT_HUMAN_REVIEW"
+    }
+  ]
+}

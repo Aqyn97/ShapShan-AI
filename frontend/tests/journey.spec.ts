@@ -90,6 +90,10 @@ test("keyboard navigation reaches search controls", async ({ page }) => {
   await page.keyboard.press("Enter");
   await page.keyboard.press("Tab");
   await expect(
+    page.getByRole("link", { name: "Explore a prepared Book or Music report" }),
+  ).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(
     page.getByRole("button", { name: "Books", exact: true }),
   ).toBeFocused();
   await page.keyboard.press("Tab");
@@ -143,6 +147,9 @@ test("actual durable research publishes facts-only report and reuses it after re
   await expect(
     page.getByText("Facts-only report", { exact: true }),
   ).toBeVisible();
+  await page
+    .getByText("Inspect all source-supported facts", { exact: true })
+    .click();
   await expect(
     page.getByRole("link", { name: "Source 1 · Inspect evidence" }),
   ).toBeVisible();
@@ -176,11 +183,11 @@ test("actual backend: deterministic AI organization is labeled and cached", asyn
   const { id } = await selected.json();
   await page.goto("/books/" + id);
   await page
-    .getByRole("button", { name: "Try eligible AI organization" })
+    .getByRole("button", { name: "Organize approved context with AI" })
     .click();
   await page.waitForURL(/\/reports\/[0-9a-f-]+$/);
   await expect(
-    page.getByText("AI-organized evidence · Java-rendered facts", {
+    page.getByText("AI-organized evidence", {
       exact: true,
     }),
   ).toBeVisible();
@@ -190,13 +197,13 @@ test("actual backend: deterministic AI organization is labeled and cached", asyn
   const url = page.url();
   await page.reload();
   await expect(
-    page.getByText("AI-organized evidence · Java-rendered facts", {
+    page.getByText("AI-organized evidence", {
       exact: true,
     }),
   ).toBeVisible();
   await page.goto("/books/" + id);
   await page
-    .getByRole("button", { name: "Try eligible AI organization" })
+    .getByRole("button", { name: "Organize approved context with AI" })
     .click();
   await page.waitForURL(url);
 });
@@ -242,6 +249,9 @@ test("actual MusicBrainz-shaped Java + PostgreSQL journey preserves identity, sc
   await expect(
     page.getByText("Facts-only report", { exact: true }),
   ).toBeVisible();
+  await page
+    .getByText("Inspect all source-supported facts", { exact: true })
+    .click();
   await expect(
     page.getByRole("heading", { name: "Composition evidence", exact: true }),
   ).toBeVisible();
@@ -297,11 +307,11 @@ test("actual Music AI uses shared quotas, labels synthetic organization and reus
   }
   await page.goto("/music/" + id);
   await page
-    .getByRole("button", { name: "Try eligible AI organization" })
+    .getByRole("button", { name: "Organize approved context with AI" })
     .click();
   await page.waitForURL(/\/reports\/[0-9a-f-]+$/);
   await expect(
-    page.getByText("AI-organized evidence · Java-rendered facts", {
+    page.getByText("AI-organized evidence", {
       exact: true,
     }),
   ).toBeVisible();
@@ -311,13 +321,13 @@ test("actual Music AI uses shared quotas, labels synthetic organization and reus
   const url = page.url();
   await page.reload();
   await expect(
-    page.getByText("AI-organized evidence · Java-rendered facts", {
+    page.getByText("AI-organized evidence", {
       exact: true,
     }),
   ).toBeVisible();
   await page.goto("/music/" + id);
   await page
-    .getByRole("button", { name: "Try eligible AI organization" })
+    .getByRole("button", { name: "Organize approved context with AI" })
     .click();
   await page.waitForURL(url);
 });
@@ -353,5 +363,71 @@ test("Music controls support keyboard and accessible empty-form feedback", async
   await expect(
     page.getByRole("button", { name: "Search music", exact: true }),
   ).toBeFocused();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+});
+
+test("actual report overview preserves honest missing information and expandable evidence", async ({
+  page,
+}) => {
+  await page.goto("/search?q=Fixture");
+  await page
+    .getByRole("button", { name: "Explore Fixture Book", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Research this book", exact: true })
+    .click();
+  await page.waitForURL(/\/reports\/[0-9a-f-]+$/);
+  await expect(
+    page.getByRole("heading", { name: "Quick understanding", exact: true }),
+  ).toBeVisible();
+  await expect(
+    page.getByRole("heading", { name: "Missing information", exact: true }),
+  ).toBeVisible();
+  await page
+    .getByText("Inspect all source-supported facts", { exact: true })
+    .click();
+  await expect(
+    page.getByRole("link", {
+      name: "Source 1 · Inspect evidence",
+      exact: true,
+    }),
+  ).toBeVisible();
+});
+test("actual Java feedback is private, predefined and acknowledged", async ({
+  page,
+}) => {
+  await page.goto("/search?q=Fixture");
+  await page
+    .getByRole("button", { name: "Explore Fixture Book", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Research this book", exact: true })
+    .click();
+  await page.waitForURL(/\/reports\/[0-9a-f-]+$/);
+  await page
+    .getByLabel("Feedback category", { exact: true })
+    .selectOption("BROKEN_SOURCE");
+  await page
+    .getByRole("button", { name: "Send feedback", exact: true })
+    .click();
+  await expect(page.getByRole("status")).toContainText("Feedback received");
+  await expect(page.getByRole("textbox")).toHaveCount(0);
+});
+test("demo entry point honestly handles an environment without installed examples", async ({
+  page,
+}) => {
+  await page.goto("/demo");
+  await expect(
+    page.getByRole("heading", {
+      name: "Explore a prepared example.",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expect(
+    page.getByText(
+      "No demonstration snapshots have been installed in this environment. Use live discovery or an existing report link.",
+    ),
+  ).toBeVisible();
+  await page.emulateMedia({ reducedMotion: "reduce" });
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 });

@@ -62,6 +62,9 @@ test("explicit submission reuses published report and renders source", async () 
     screen.getByRole("button", { name: "Research this book" }),
   );
   expect(await screen.findByText("Facts-only report")).toBeVisible();
+  await userEvent.click(
+    screen.getByText("Inspect all source-supported facts", { exact: true }),
+  );
   expect(
     screen.getByRole("link", { name: "Source 1 · Inspect evidence" }),
   ).toHaveAttribute("href", result.claims[0].url);

@@ -113,7 +113,7 @@ try {
   assert.equal((await cached.json()).reportId, reusedReportId);
   await page.goto(origin + "/reports/0329dbdf-8506-4e6f-b112-276935d28c42");
   await expect(
-    page.getByText("AI-organized evidence · Java-rendered facts", {
+    page.getByText("AI-organized evidence", {
       exact: true,
     }),
   ).toBeVisible();

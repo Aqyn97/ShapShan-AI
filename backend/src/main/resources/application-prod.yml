@@ -1,0 +1,27 @@
+server:
+  address: 0.0.0.0
+  port: ${PORT:8080}
+  shutdown: graceful
+  forward-headers-strategy: none
+spring:
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  datasource:
+    url: ${DATABASE_JDBC_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+      minimum-idle: 1
+      max-lifetime: 300000
+release:
+  public-origin: ${APP_PUBLIC_ORIGIN}
+  private-database-confirmed: ${PRIVATE_DATABASE_CONFIRMED:false}
+  demo-seed-enabled: ${DEMO_SEED_ENABLED:false}
+provider:
+  enabled: ${OPEN_LIBRARY_ENABLED:false}
+musicbrainz:
+  enabled: ${MUSICBRAINZ_ENABLED:false}
+springdoc:
+  api-docs:
+    enabled: false

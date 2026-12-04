@@ -1,5 +1,17 @@
 # Week 2 evaluation
 
+## Week 4 evaluation scope — 2026-12-04
+
+The original 80 synthetic Book/Music contract cases are unchanged and remain included in backend counts, never added a second time. New tests cover contextual identity/policy rejection, original text preservation, missing sections, immutable identity/revision metadata and whole-unit inference budgeting. Deterministic tests establish local contract behavior, not source truth or model quality.
+
+Independent human semantic review has **not occurred**. See HUMAN_REVIEW.md and the exact-ID contextual manifest for the review rubric and genuine examples. Twenty distinct published representative reports remain a target; do not count contextual previews, historical versions or synthetic cases as twenty human-reviewed reports. Useful coverage is 10 Books/2 Music contextual entries and 35 units, not comprehensive analysis or a 95% accuracy score.
+
+Two new genuine requests on December 4 selected three Book and two Music contextual IDs and published AI_ORGANIZED reports. Book usage: 762 input + 427 output = 1,189 tokens; Music: 633 + 177 = 810. New total 1,999; lifetime five requests / 6,129 tokens. Compatible reuse and reload added no reservation. This small observation establishes current contract compatibility, not a model-quality percentage. Full evidence is recorded in WEEK4_VERIFICATION.md. Previous three real calls (4,130 tokens) remain historical evidence, not proof of new feature success.
+
+## Historical Week 1–3 notes
+
+The following sections preserve the earlier milestone design and observations. Current Week 4 contracts above supersede their planned production/pacing statements.
+
 `evaluation/cases.jsonl` contains 40 distinct synthetic contract cases; normal Maven execution runs them through AiSelectionValidatorTest. Additional tests cover duplicate/non-string IDs, evidence eligibility, HTTP failures, quota concurrency and deterministic AI publication/cache reuse. Test output uses JUnit XML in target/surefire-reports and target/failsafe-reports. Command: `cd backend && ./mvnw verify`.
 
 Cases cover ordinary selection, abstention, sparse evidence, ambiguous identities, edition scopes, unknown/cross-content IDs, unsupported metadata, fabricated quotations, celebrity associations, injection, unsafe strings and schema/type violations. They are synthetic and not human-reviewed factual accuracy judgments. Invalid examples are never published. Local contract validity and reference isolation are measured; semantic source truth, useful literary coverage and independent human review are not inferred from citation presence.

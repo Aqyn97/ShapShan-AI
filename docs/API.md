@@ -1,5 +1,19 @@
 # API
 
+## Week 4 additions — 2026-12-04
+
+- GET `/reports/{id}/understanding`: four typed lists `quickUnderstanding`, `documentedContext`, `ideas`, `suitability`, plus `missingInformation`. Units retain evidence ID, original text, kind, source URL/retrieval and review disclosure. Only eligible project-authored contextual units are rendered; old reports remain readable with explicit missing context.
+- POST `/reports/{id}/feedback`: JSON `{category}` with the existing guest header/body protections. Categories: INCORRECT_INFORMATION, WRONG_IDENTITY, MISSING_INFORMATION, CONFUSING_EXPLANATION, BROKEN_SOURCE. Returns 202 `{status:"RECEIVED"}`; exact duplicate is idempotent; five new flags/client/hour, 1,000/global/day. Withdrawn/missing report 404; no public read/update/delete feedback routes or free text.
+- GET `/demo/reports`: actual reviewed persisted example descriptors, original-source disclosure and report routes, or an honest empty array if no reviewed seed installed. No inference on listing/view/reload.
+- Search responses add `retrievedAt` while retaining existing fields; cache hits preserve the retrieval instant. Search TTL 10 minutes, resolved metadata one hour; persisted records are prior snapshots.
+- Provider failures add safe `code` while preserving status/problem contracts. HTTP errors, transport categories, PROVIDER_PAUSED, PROVIDER_DISABLED and LOCAL_CAPACITY are distinct. Retry-After must be honored; an outage is not an empty search result.
+
+Production frontend routes are explicit SPA paths; unknown `/api` remains JSON 404, never HTML. Cross-origin guest mutations are rejected; no CORS or authentication is introduced. Refer to earlier contracts below for unchanged bounds.
+
+## Historical Week 1–3 notes
+
+The following sections preserve the earlier milestone design and observations. Current Week 4 contracts above supersede their planned production/pacing statements.
+
 Base `/api/v1`. JSON, UTC ISO-8601 timestamps, UUID canonical IDs. Public guest access. Responses use `Cache-Control: no-store`; provider caching is internal. Enable optional OpenAPI JSON with `OPENAPI_ENABLED=true`, then GET `/v3/api-docs` on Java's loopback port. Swagger UI is not included.
 
 | Method / path | Contract |

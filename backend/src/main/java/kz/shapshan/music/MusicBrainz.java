@@ -19,9 +19,21 @@ public class MusicBrainz {
     private final MusicHttpClient http;
     private final MusicProperties config;
     private final Cache<MusicQuery, MusicSearchResult> searches =
-            Caffeine.newBuilder().maximumSize(500).expireAfterWrite(Duration.ofMinutes(10)).build();
+            Caffeine.newBuilder()
+                    .maximumWeight(16_000_000)
+                    .weigher(
+                            (MusicQuery k, MusicSearchResult v) ->
+                                    kz.shapshan.providers.CacheBudget.weight(v, 32_000))
+                    .expireAfterWrite(Duration.ofMinutes(10))
+                    .build();
     private final Cache<UUID, MusicMetadata> recordings =
-            Caffeine.newBuilder().maximumSize(200).expireAfterWrite(Duration.ofHours(1)).build();
+            Caffeine.newBuilder()
+                    .maximumWeight(8_000_000)
+                    .weigher(
+                            (UUID k, MusicMetadata v) ->
+                                    kz.shapshan.providers.CacheBudget.weight(v, 40_000))
+                    .expireAfterWrite(Duration.ofHours(1))
+                    .build();
 
     public MusicBrainz(MusicHttpClient http, MusicProperties config) {
         this.http = http;

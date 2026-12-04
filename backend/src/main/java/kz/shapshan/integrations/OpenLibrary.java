@@ -18,11 +18,20 @@ public class OpenLibrary {
     private final OpenLibraryClient client;
     private final Cache<SearchRequest, SearchResult> searches =
             Caffeine.newBuilder()
-                    .maximumSize(1000)
+                    .maximumWeight(16_000_000)
+                    .weigher(
+                            (SearchRequest k, SearchResult v) ->
+                                    kz.shapshan.providers.CacheBudget.weight(v, 16_000))
                     .expireAfterWrite(Duration.ofMinutes(10))
                     .build();
     private final Cache<String, Metadata> metadata =
-            Caffeine.newBuilder().maximumSize(500).expireAfterWrite(Duration.ofHours(1)).build();
+            Caffeine.newBuilder()
+                    .maximumWeight(16_000_000)
+                    .weigher(
+                            (String k, Metadata v) ->
+                                    kz.shapshan.providers.CacheBudget.weight(v, 32_000))
+                    .expireAfterWrite(Duration.ofHours(1))
+                    .build();
 
     public OpenLibrary(OpenLibraryClient client) {
         this.client = client;

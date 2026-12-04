@@ -1,5 +1,17 @@
 # Threat model and review
 
+## Week 4 release review — 2026-12-04
+
+New boundaries: compiled HTML served by Java, category feedback, static reviewed contextual input and production PostgreSQL TLS. Production validation runs before the datasource; rejects insecure TLS/nonvalidating factories/duplicate options/URL credentials, mixed fixture profiles and unsafe HTTPS origins. The non-root image omits secrets, drops capabilities and supports read-only storage. API CSP remains restrictive; the frontend CSP permits only self scripts/styles/connect and no raw HTML. Real hosting TLS/proxy/egress/slow-client limits remain unverified until authorized deployment.
+
+PostgreSQL serializes provider starts and pauses across overlap/restart without HTTP transactions. Feedback accepts only five enums and stores a private salted hash under shared rate limits; no anonymous guest correction/withdrawal authority is granted. Retention is an operator-enforced 90-day target, not automatic deletion. Immutable history is retained. Direct proxy IPs share quotas; arbitrary forwarded headers are never trusted.
+
+Known-advisory checks: npm audit and 103 Java runtime coordinates queried against OSV reported no known findings in the observed sets. Docker Scout required sign-in and could not complete without account involvement; image/OS vulnerability coverage remains incomplete. No penetration test, zero-vulnerability guarantee, full WCAG certification or independent human approval is claimed. Focused implementing-agent review and regression findings are in RELEASE_READINESS.md.
+
+## Historical Week 1–3 notes
+
+The following sections preserve the earlier milestone design and observations. Current Week 4 contracts above supersede their planned production/pacing statements.
+
 Assets: database integrity, attribution accuracy, provider quota, local resources and any operator configuration. Trust boundaries: browser → Java API → Open Library; API → PostgreSQL. Both browser inputs and provider JSON are untrusted. Public guest users hold no private account authority.
 
 | Risk / OWASP area | Implemented control | Remaining boundary |

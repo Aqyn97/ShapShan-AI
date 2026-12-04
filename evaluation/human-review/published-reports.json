@@ -1,0 +1,4334 @@
+[
+  {
+    "id": "46260876-04d9-48d5-adfb-f64c0d4bf699",
+    "contentId": "05c15b79-aa37-48be-ab36-ba049f9dfd0b",
+    "title": "Fantastic Mr Fox",
+    "version": 6,
+    "generationMode": "AI_ORGANIZED",
+    "createdAt": "2026-12-04T09:00:14.504216Z",
+    "limitation": "Contextual wording is project-authored and source-linked; editorial suggestions are subjective. Attribution does not establish independent factual verification or comprehensive literary or audio analysis.",
+    "claims": [
+      {
+        "id": "5613c729-42ea-4aca-b68b-4e57ac1f35be",
+        "field": "editorial.author",
+        "value": {
+          "kind": "DOCUMENTED_CONTEXT",
+          "text": "The work entity credits Roald Dahl as author. This statement concerns the underlying work, not every edition or translation.",
+          "field": "editorial.author",
+          "review": "Implementing-agent source/template review; independent human review pending",
+          "section": "DOCUMENTED_CONTEXT",
+          "support": [
+            {
+              "property": "P50",
+              "statementIds": [
+                "q2320903$F6A40711-FDC6-4B00-8C38-35947B3B076A"
+              ]
+            }
+          ],
+          "version": 1,
+          "reviewedAt": "2026-12-03T18:53:48Z",
+          "sourceRevision": 2573976759,
+          "identityStatements": [
+            "Q2320903$C6A7EAB8-C1F2-434B-A5A2-8100FAA3406F"
+          ]
+        },
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+        "retrievedAt": "2026-12-03T18:21:14Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "82eeb51a-2ec5-4eb1-bce1-cabe5ffe7180",
+        "field": "editorial.overview",
+        "value": {
+          "kind": "DOCUMENTED_CONTEXT",
+          "text": "Wikidata classifies this work as children's novel, fantasy. The source does not supply a subject-based synopsis in this reviewed selection.",
+          "field": "editorial.overview",
+          "review": "Implementing-agent source/template review; independent human review pending",
+          "section": "QUICK_UNDERSTANDING",
+          "support": [
+            {
+              "property": "P136",
+              "statementIds": [
+                "Q2320903$06E4214C-9990-4D15-86DA-E46235960E26",
+                "Q2320903$747D1960-C257-4E15-8F56-53C75EE08D60"
+              ]
+            },
+            {
+              "property": "P921",
+              "statementIds": []
+            }
+          ],
+          "version": 1,
+          "reviewedAt": "2026-12-03T18:53:48Z",
+          "sourceRevision": 2573976759,
+          "identityStatements": [
+            "Q2320903$C6A7EAB8-C1F2-434B-A5A2-8100FAA3406F"
+          ]
+        },
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+        "retrievedAt": "2026-12-03T18:21:14Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "2a57aa4b-8f79-4e60-83c3-191a5bb660d0",
+        "field": "identityContext",
+        "value": "A work represents the underlying book. An ISBN identifies a particular publication, so its publication date must not be presented as the first publication date of the work.",
+        "url": "https://openlibrary.org/dev/docs/api/books",
+        "policy": "CURATED_ORIGINAL_2026_12_01",
+        "retrievedAt": "2026-12-01T00:00:00Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "36124de2-8a4a-4809-a084-cdbff1a5eddc",
+        "field": "P136",
+        "value": [
+          {
+            "value": {
+              "type": "wikibase-entityid",
+              "value": {
+                "id": "Q21615367",
+                "numeric-id": 21615367,
+                "entity-type": "item"
+              }
+            },
+            "qualifiers": null,
+            "references": null
+          },
+          {
+            "value": {
+              "type": "wikibase-entityid",
+              "value": {
+                "id": "Q132311",
+                "numeric-id": 132311,
+                "entity-type": "item"
+              }
+            },
+            "qualifiers": null,
+            "references": [
+              {
+                "hash": "bbbf694c4753d120685ba94a0d9ca8244d68f722",
+                "snaks": {
+                  "P248": [
+                    {
+                      "hash": "3b8ad30045b4d7d93be11d9baa00d5e6f49d11d0",
+                      "datatype": "wikibase-item",
+                      "property": "P248",
+                      "snaktype": "value",
+                      "datavalue": {
+                        "type": "wikibase-entityid",
+                        "value": {
+                          "id": "Q1201876",
+                          "numeric-id": 1201876,
+                          "entity-type": "item"
+                        }
+                      }
+                    }
+                  ],
+                  "P854": [
+                    {
+                      "hash": "d89e74c228bab1048bf5340f7dcb79b7c7a5191e",
+                      "datatype": "url",
+                      "property": "P854",
+                      "snaktype": "value",
+                      "datavalue": {
+                        "type": "string",
+                        "value": "https://openlibrary.org/works/OL45804W"
+                      }
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P854"
+                ]
+              }
+            ]
+          }
+        ],
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "WIKIDATA_CC0_2026_12_01",
+        "retrievedAt": "2026-12-01T11:40:56.425832Z",
+        "category": "CLASSIFICATION",
+        "aiEligible": true
+      },
+      {
+        "id": "3ca04f1a-0fa4-4a6f-baa0-b3fa6fd59597",
+        "field": "authorId",
+        "value": "OL34184A",
+        "url": "https://openlibrary.org/authors/OL34184A",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:58.377844Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "3da6c07c-c8f4-408d-98de-fd409f5dfa64",
+        "field": "languages",
+        "value": [
+          "eng"
+        ],
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "428d0086-e262-48a3-b81d-5c605ad76db0",
+        "field": "title",
+        "value": "Fantastic Mr. Fox",
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "498368f7-f86f-4f89-8603-3293ca3514bb",
+        "field": "isbn13",
+        "value": [
+          "9780140328721"
+        ],
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "5428e91a-bd15-4c1b-9d7d-8990b7be9b38",
+        "field": "workId",
+        "value": "OL45804W",
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "54dbb91d-04c4-4ac6-a823-a44c7e25d0f9",
+        "field": "publishers",
+        "value": [
+          "Puffin"
+        ],
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "7c3390b7-3ddc-41bf-912f-27f372c91760",
+        "field": "P577",
+        "value": [
+          {
+            "value": {
+              "type": "time",
+              "value": {
+                "time": "+1970-06-01T00:00:00Z",
+                "after": 0,
+                "before": 0,
+                "timezone": 0,
+                "precision": 11,
+                "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+              }
+            },
+            "qualifiers": null,
+            "references": [
+              {
+                "hash": "22caf8d35a34c7693ea4a8e5963fe56acbb58bda",
+                "snaks": {
+                  "P143": [
+                    {
+                      "hash": "ef2c142b8daf331cc6b789ad79957808b6f2b258",
+                      "datatype": "wikibase-item",
+                      "property": "P143",
+                      "snaktype": "value",
+                      "datavalue": {
+                        "type": "wikibase-entityid",
+                        "value": {
+                          "id": "Q848525",
+                          "numeric-id": 848525,
+                          "entity-type": "item"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ]
+          }
+        ],
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "WIKIDATA_CC0_2026_12_01",
+        "retrievedAt": "2026-12-01T11:40:56.425832Z",
+        "category": "CLASSIFICATION",
+        "aiEligible": true
+      },
+      {
+        "id": "7dc797be-6931-4271-8d14-bad97de5add7",
+        "field": "publicationDate",
+        "value": "October 1, 1988",
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "7e1e936e-864b-4fec-8a35-33086ec577d1",
+        "field": "workId",
+        "value": "OL45804W",
+        "url": "https://openlibrary.org/works/OL45804W",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391833Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "cc5be31d-9787-46a9-ba16-186820f12105",
+        "field": "editionId",
+        "value": "OL7353617M",
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "d196badd-eff3-4cab-bafd-da0967d657a5",
+        "field": "P31",
+        "value": [
+          {
+            "value": {
+              "type": "wikibase-entityid",
+              "value": {
+                "id": "Q7725634",
+                "numeric-id": 7725634,
+                "entity-type": "item"
+              }
+            },
+            "qualifiers": null,
+            "references": [
+              {
+                "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+                "snaks": {
+                  "P143": [
+                    {
+                      "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                      "datatype": "wikibase-item",
+                      "property": "P143",
+                      "snaktype": "value",
+                      "datavalue": {
+                        "type": "wikibase-entityid",
+                        "value": {
+                          "id": "Q328",
+                          "numeric-id": 328,
+                          "entity-type": "item"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ]
+          }
+        ],
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "WIKIDATA_CC0_2026_12_01",
+        "retrievedAt": "2026-12-01T11:40:56.425832Z",
+        "category": "CLASSIFICATION",
+        "aiEligible": true
+      },
+      {
+        "id": "d6c20482-797f-458e-b2b5-9fd733794941",
+        "field": "name",
+        "value": "Roald Dahl",
+        "url": "https://openlibrary.org/authors/OL34184A",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:58.377844Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "e33acd5e-2a6d-4cda-87d3-278e765b6b8d",
+        "field": "editorial.interests",
+        "value": {
+          "kind": "EDITORIAL_SUGGESTION",
+          "text": "If you are interested in children's novel, fantasy, these documented classifications may be a useful starting point. This is an editorial browsing suggestion, not an assessment of reading difficulty or a literary review.",
+          "field": "editorial.interests",
+          "review": "Implementing-agent source/template review; independent human review pending",
+          "section": "SUITABILITY",
+          "support": [
+            {
+              "property": "P136",
+              "statementIds": [
+                "Q2320903$06E4214C-9990-4D15-86DA-E46235960E26",
+                "Q2320903$747D1960-C257-4E15-8F56-53C75EE08D60"
+              ]
+            }
+          ],
+          "version": 1,
+          "reviewedAt": "2026-12-03T18:53:48Z",
+          "sourceRevision": 2573976759,
+          "identityStatements": [
+            "Q2320903$C6A7EAB8-C1F2-434B-A5A2-8100FAA3406F"
+          ]
+        },
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+        "retrievedAt": "2026-12-03T18:21:14Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "ef11f413-ccf2-4cf7-9cf5-8c5c4a0e949e",
+        "field": "firstPublication",
+        "value": null,
+        "url": "https://openlibrary.org/works/OL45804W",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391833Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "fa30f9a9-039d-4182-b6b0-aa039c3c5a57",
+        "field": "authors",
+        "value": [
+          "OL34184A"
+        ],
+        "url": "https://openlibrary.org/works/OL45804W",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391833Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "fd803568-23a6-4570-b194-8e134a6c5bd4",
+        "field": "title",
+        "value": "Fantastic Mr Fox",
+        "url": "https://openlibrary.org/works/OL45804W",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391833Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      }
+    ],
+    "contentType": "BOOK"
+  },
+  {
+    "id": "b358e917-4192-4e9b-a281-a0546e63e17d",
+    "contentId": "b385dda7-c2b0-4dfe-88d3-6bef42a0c5be",
+    "title": "Midnight City",
+    "version": 3,
+    "generationMode": "FACTS_ONLY",
+    "createdAt": "2026-12-04T08:59:19.041137Z",
+    "limitation": "Contextual wording is project-authored and source-linked; editorial suggestions are subjective. Attribution does not establish independent factual verification or comprehensive literary or audio analysis.",
+    "claims": [
+      {
+        "id": "04f20bf5-2f01-4e40-a91c-e7467707460c",
+        "field": "credit.RECORDING.7",
+        "value": {
+          "end": null,
+          "role": "mix",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "5e4de81a-25de-45f0-bcc4-4e8c27f04112",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Tony Hoffer",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "3e3102e1-1896-4f50-b5b2-dd9824e46efe"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "06275352-fa61-40f4-98c2-2b28178cbbe0",
+        "field": "disambiguation",
+        "value": "",
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "075eda75-e424-405a-95ce-c4416b32dd8a",
+        "field": "compositionLinks",
+        "value": [
+          {
+            "id": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+            "title": "Midnight City",
+            "performance": {
+              "end": null,
+              "begin": null,
+              "typeId": "a3005666-a872-32c3-ad06-98af558e99b0",
+              "direction": "forward",
+              "attributes": []
+            }
+          }
+        ],
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "0832cbff-ba55-4c89-98c1-7a59d0048d70",
+        "field": "credit.WORK.2",
+        "value": {
+          "end": null,
+          "role": "composer",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "d59d99ea-23d4-4a80-b066-edca32ee158f"
+        },
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "1299fffc-d6c8-4e5b-b12e-d8a776101fb1",
+        "field": "releaseTitle",
+        "value": "Midnight City",
+        "url": "https://musicbrainz.org/release/f63db902-5412-4e26-8512-9eb20d0d7009",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "14eaaa2b-9fc7-406c-925e-0e23dedf952b",
+        "field": "credit.RECORDING.0",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [
+            "keyboard"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "18775b2b-5153-49e1-b476-62132b509acf",
+        "field": "releaseId",
+        "value": "b4cf4c88-794b-4990-a954-f99bfd642bc8",
+        "url": "https://musicbrainz.org/release/b4cf4c88-794b-4990-a954-f99bfd642bc8",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:42.158217Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "1b19719f-9728-4955-aa3d-7e9a22334b1d",
+        "field": "releaseTitle",
+        "value": "Midnight City: remix EP",
+        "url": "https://musicbrainz.org/release/b4cf4c88-794b-4990-a954-f99bfd642bc8",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:42.158217Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "25523263-ea75-4da9-9b09-eb9377d41a2b",
+        "field": "durationMs",
+        "value": 243278,
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "2d63f5f8-3f28-4e13-a128-b6e46cd0e2fe",
+        "field": "credit.WORK.3",
+        "value": {
+          "end": null,
+          "role": "lyricist",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "3e48faba-ec01-47fd-8e89-30e81161661c"
+        },
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "2f04d088-05cd-4e82-b5e2-14fa5954f6f8",
+        "field": "artistCredits",
+        "value": [
+          {
+            "artistId": "6d7b7cd4-254b-4c25-83f6-dd20f98ceacd",
+            "artistName": "M83",
+            "joinPhrase": "",
+            "creditedName": "M83"
+          }
+        ],
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "2f93ef11-be30-4338-ac3d-11d9cfdeb1ed",
+        "field": "releaseId",
+        "value": "2651f1c2-1f99-4c7b-a62e-6a7fb8b71914",
+        "url": "https://musicbrainz.org/release/2651f1c2-1f99-4c7b-a62e-6a7fb8b71914",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "35a3950c-9531-487b-92ef-6f3964944c66",
+        "field": "credit.RECORDING.4",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [
+            "keyboard"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "369db11f-78f6-404c-9469-4240c76c9721",
+        "field": "credit.RECORDING.10",
+        "value": {
+          "end": null,
+          "role": "vocal",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [
+            "lead vocals"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "0fdbe3c6-7700-4a31-ae54-b53f06ae1cfa"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "3b41ebbd-20f5-4f4f-a925-37b0894027c6",
+        "field": "credit.WORK.1",
+        "value": {
+          "end": null,
+          "role": "composer",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "ba1ba43e-80a8-4471-8d02-c31453f4aa88",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Morgan Kibby",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "d59d99ea-23d4-4a80-b066-edca32ee158f"
+        },
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "3bec97ab-0d25-43f9-879d-b9d3b118189f",
+        "field": "coverage",
+        "value": [
+          "Selected snapshot: at most 12 artist credits, 3 compositions, 5 releases, and 20 allowlisted credits per entity. At most two release detail lookups; this is not an exhaustive release history.",
+          "Additional linked releases were omitted; MusicBrainz lookup itself caps linked entities at 25."
+        ],
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "41e1b146-ed93-43cf-b5b2-52ce0cbdd9b9",
+        "field": "workTitle",
+        "value": "Midnight City",
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "431fca1d-e191-4bab-ad8f-895e977e6cb5",
+        "field": "releaseDate",
+        "value": "2011-09-26",
+        "url": "https://musicbrainz.org/release/e2d138e1-b519-4ae0-9d74-39a7a18ed649",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:43.081021Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "46263861-4e9c-497b-9ca3-245dacaee0d4",
+        "field": "credit.RECORDING.6",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [
+            "electric guitar"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "4aeb33b3-9de8-4b6e-9e02-a9aaae64dc65",
+        "field": "releaseId",
+        "value": "e2d138e1-b519-4ae0-9d74-39a7a18ed649",
+        "url": "https://musicbrainz.org/release/e2d138e1-b519-4ae0-9d74-39a7a18ed649",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:43.081021Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "5b250557-64f2-4269-bc6e-c24c136a10f9",
+        "field": "releaseTitle",
+        "value": "Hurry Up, We’re Dreaming",
+        "url": "https://musicbrainz.org/release/2651f1c2-1f99-4c7b-a62e-6a7fb8b71914",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "62ce7182-177a-4aa2-9e8b-2bef009a39be",
+        "field": "releaseTitle",
+        "value": "Midnight City: Remix EP",
+        "url": "https://musicbrainz.org/release/e2d138e1-b519-4ae0-9d74-39a7a18ed649",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:43.081021Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "63ee986e-f90d-485a-96c5-a604cb41c7b1",
+        "field": "credit.WORK.0",
+        "value": {
+          "end": null,
+          "role": "composer",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "d59d99ea-23d4-4a80-b066-edca32ee158f"
+        },
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "6ab74ac8-4ea3-4c12-bb7b-9512cbfda3f7",
+        "field": "editorial.production",
+        "value": {
+          "kind": "DOCUMENTED_CONTEXT",
+          "text": "MusicBrainz documents Anthony Gonzalez, Justin Meldal‐Johnsen in recording-level production relationships. This is distinct from production attributed only to an album or release.",
+          "field": "editorial.production",
+          "review": "Implementing-agent source/template review; independent human review pending",
+          "section": "DOCUMENTED_CONTEXT",
+          "support": [
+            {
+              "entity": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+              "relationshipType": "producer"
+            }
+          ],
+          "version": 1,
+          "reviewedAt": "2026-12-03T18:53:48Z",
+          "sourceRevision": null,
+          "identityStatements": [
+            "e83bc6ba-eff9-412c-8c11-5153672f25e7"
+          ]
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+        "retrievedAt": "2026-12-03T18:23:55Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "6c981253-853d-4d58-9198-68b3deff4ad9",
+        "field": "workId",
+        "value": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "6c9c33ca-3c5c-486b-9c9b-8a9143a7d380",
+        "field": "credit.RECORDING.5",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [
+            "drum machine"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {
+            "drum machine": "programming"
+          },
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "6d9031d0-25b3-4052-a825-9e8e2ad6bbfb",
+        "field": "credit.RECORDING.8",
+        "value": {
+          "end": null,
+          "role": "producer",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "70babe01-8435-426e-80d8-4bd2dcc42bce",
+        "field": "releaseDate",
+        "value": "2011-09-27",
+        "url": "https://musicbrainz.org/release/f63db902-5412-4e26-8512-9eb20d0d7009",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "71c77ae2-44bc-4db8-8855-9c23d86b54c9",
+        "field": "recordingId",
+        "value": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "71ec273d-c3ca-4fdf-b589-8ae828fa5043",
+        "field": "releaseGroupTitle",
+        "value": "Hurry Up, We’re Dreaming",
+        "url": "https://musicbrainz.org/release-group/5f898a60-acc5-48fc-a11b-2926084c0924",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "728363eb-4793-4a25-ac16-660e1dd0d32d",
+        "field": "editorial.overview",
+        "value": {
+          "kind": "DOCUMENTED_CONTEXT",
+          "text": "This exact recording is credited to M83. The recording is linked to Midnight City as a separate composition.",
+          "field": "editorial.overview",
+          "review": "Implementing-agent source/template review; independent human review pending",
+          "section": "QUICK_UNDERSTANDING",
+          "support": [
+            {
+              "entity": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+              "fields": [
+                "artist-credit",
+                "disambiguation",
+                "relations"
+              ]
+            }
+          ],
+          "version": 1,
+          "reviewedAt": "2026-12-03T18:53:48Z",
+          "sourceRevision": null,
+          "identityStatements": [
+            "e83bc6ba-eff9-412c-8c11-5153672f25e7"
+          ]
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+        "retrievedAt": "2026-12-03T18:23:55Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "7eb78557-d68e-480d-887d-7c239a582453",
+        "field": "title",
+        "value": "Midnight City",
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "7fefcbdd-4a87-44e8-a6cd-3d1fef188525",
+        "field": "releaseGroupType",
+        "value": "Single",
+        "url": "https://musicbrainz.org/release-group/d89c6625-790c-471a-9f1a-a9a8592afee7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:42.158217Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "83183b5e-378d-489a-b5af-ec52781499ab",
+        "field": "releaseTitle",
+        "value": "Hurry Up, We’re Dreaming",
+        "url": "https://musicbrainz.org/release/0b87ebcf-216b-4255-9c19-93c12861f173",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "8f461e22-7701-47b5-99f3-7ace638c9cd5",
+        "field": "credit.WORK.5",
+        "value": {
+          "end": null,
+          "role": "lyricist",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "3e48faba-ec01-47fd-8e89-30e81161661c"
+        },
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "932ec906-df2b-4b73-88d5-134cf3cf01a2",
+        "field": "releaseGroupId",
+        "value": "5f898a60-acc5-48fc-a11b-2926084c0924",
+        "url": "https://musicbrainz.org/release-group/5f898a60-acc5-48fc-a11b-2926084c0924",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "aa805610-72a0-4972-bbbd-f36d7492fc8d",
+        "field": "releaseGroupTitle",
+        "value": "Midnight City",
+        "url": "https://musicbrainz.org/release-group/d89c6625-790c-471a-9f1a-a9a8592afee7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:42.158217Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "ab43d199-7a82-44e4-9b4a-304a7f429d46",
+        "field": "credit.WORK.4",
+        "value": {
+          "end": null,
+          "role": "lyricist",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "ba1ba43e-80a8-4471-8d02-c31453f4aa88",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Morgan Kibby",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "3e48faba-ec01-47fd-8e89-30e81161661c"
+        },
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "b2f318cc-6e83-4116-a1fd-1caf349556fe",
+        "field": "releaseDate",
+        "value": "2011-09-26",
+        "url": "https://musicbrainz.org/release/b4cf4c88-794b-4990-a954-f99bfd642bc8",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:42.158217Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "b8220119-fb43-4e38-98f9-8079da88d92d",
+        "field": "credit.RECORDING.2",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [
+            "electric guitar"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "bdc8708b-04c9-4c2e-bc56-96e8e681c90c",
+        "field": "releaseGroupType",
+        "value": "Album",
+        "url": "https://musicbrainz.org/release-group/5f898a60-acc5-48fc-a11b-2926084c0924",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "be2e326c-9b4b-4586-ac17-056e9f26727a",
+        "field": "credit.RECORDING.9",
+        "value": {
+          "end": null,
+          "role": "producer",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "c2e4ca16-d0b0-41e6-b17b-e763963d4f33",
+        "field": "releaseGroupId",
+        "value": "d89c6625-790c-471a-9f1a-a9a8592afee7",
+        "url": "https://musicbrainz.org/release-group/d89c6625-790c-471a-9f1a-a9a8592afee7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:42.158217Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "c5f81301-0665-4e8b-b1c5-de6a52923ed0",
+        "field": "editorial.scope",
+        "value": {
+          "kind": "EDITORIAL_SUGGESTION",
+          "text": "Compare recordings by their exact identity and credited contributors. A shared title or composition does not make two performances the same recording. Sampled releases do not establish a complete release history.",
+          "field": "editorial.scope",
+          "review": "Original editorial navigation suggestion grounded in the selected identity; not mood or audio analysis",
+          "section": "IDEAS",
+          "support": [
+            {
+              "entity": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+              "fields": [
+                "id",
+                "relations",
+                "releases"
+              ]
+            }
+          ],
+          "version": 1,
+          "reviewedAt": "2026-12-03T18:53:48Z",
+          "sourceRevision": null,
+          "identityStatements": [
+            "e83bc6ba-eff9-412c-8c11-5153672f25e7"
+          ]
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+        "retrievedAt": "2026-12-03T18:23:55Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "d34bad67-a942-44fd-9c92-7c9e8a013e03",
+        "field": "releaseId",
+        "value": "f63db902-5412-4e26-8512-9eb20d0d7009",
+        "url": "https://musicbrainz.org/release/f63db902-5412-4e26-8512-9eb20d0d7009",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "dcd2bcf0-70d3-4d3f-ad59-d199a8b622aa",
+        "field": "releaseId",
+        "value": "0b87ebcf-216b-4255-9c19-93c12861f173",
+        "url": "https://musicbrainz.org/release/0b87ebcf-216b-4255-9c19-93c12861f173",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "df7fd441-754a-4a55-8b5b-a3f5486d9a9b",
+        "field": "credit.RECORDING.1",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [
+            "drum machine"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {
+            "drum machine": "programming"
+          },
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "e3cd6a73-350b-4291-9f8a-348523d8071c",
+        "field": "releaseDate",
+        "value": "2011-10-17",
+        "url": "https://musicbrainz.org/release/0b87ebcf-216b-4255-9c19-93c12861f173",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "ebe86cb4-a4a5-42de-a2f9-a6ced4076628",
+        "field": "releaseDate",
+        "value": "2011-10-14",
+        "url": "https://musicbrainz.org/release/2651f1c2-1f99-4c7b-a62e-6a7fb8b71914",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "f353103f-e2a4-45ce-8c3b-2a7e7b4ad649",
+        "field": "credit.RECORDING.3",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "b6927fc7-8a2f-48d9-a15c-9989606841f5",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "James King",
+          "attributes": [
+            "saxophone"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      }
+    ],
+    "contentType": "MUSIC"
+  },
+  {
+    "id": "67ec1597-a22a-4dc6-83ef-41033393d053",
+    "contentId": "05c15b79-aa37-48be-ab36-ba049f9dfd0b",
+    "title": "Fantastic Mr Fox",
+    "version": 5,
+    "generationMode": "FACTS_ONLY",
+    "createdAt": "2026-12-04T08:59:14.971917Z",
+    "limitation": "Contextual wording is project-authored and source-linked; editorial suggestions are subjective. Attribution does not establish independent factual verification or comprehensive literary or audio analysis.",
+    "claims": [
+      {
+        "id": "2a57aa4b-8f79-4e60-83c3-191a5bb660d0",
+        "field": "identityContext",
+        "value": "A work represents the underlying book. An ISBN identifies a particular publication, so its publication date must not be presented as the first publication date of the work.",
+        "url": "https://openlibrary.org/dev/docs/api/books",
+        "policy": "CURATED_ORIGINAL_2026_12_01",
+        "retrievedAt": "2026-12-01T00:00:00Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "36124de2-8a4a-4809-a084-cdbff1a5eddc",
+        "field": "P136",
+        "value": [
+          {
+            "value": {
+              "type": "wikibase-entityid",
+              "value": {
+                "id": "Q21615367",
+                "numeric-id": 21615367,
+                "entity-type": "item"
+              }
+            },
+            "qualifiers": null,
+            "references": null
+          },
+          {
+            "value": {
+              "type": "wikibase-entityid",
+              "value": {
+                "id": "Q132311",
+                "numeric-id": 132311,
+                "entity-type": "item"
+              }
+            },
+            "qualifiers": null,
+            "references": [
+              {
+                "hash": "bbbf694c4753d120685ba94a0d9ca8244d68f722",
+                "snaks": {
+                  "P248": [
+                    {
+                      "hash": "3b8ad30045b4d7d93be11d9baa00d5e6f49d11d0",
+                      "datatype": "wikibase-item",
+                      "property": "P248",
+                      "snaktype": "value",
+                      "datavalue": {
+                        "type": "wikibase-entityid",
+                        "value": {
+                          "id": "Q1201876",
+                          "numeric-id": 1201876,
+                          "entity-type": "item"
+                        }
+                      }
+                    }
+                  ],
+                  "P854": [
+                    {
+                      "hash": "d89e74c228bab1048bf5340f7dcb79b7c7a5191e",
+                      "datatype": "url",
+                      "property": "P854",
+                      "snaktype": "value",
+                      "datavalue": {
+                        "type": "string",
+                        "value": "https://openlibrary.org/works/OL45804W"
+                      }
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P854"
+                ]
+              }
+            ]
+          }
+        ],
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "WIKIDATA_CC0_2026_12_01",
+        "retrievedAt": "2026-12-01T11:40:56.425832Z",
+        "category": "CLASSIFICATION",
+        "aiEligible": true
+      },
+      {
+        "id": "3ca04f1a-0fa4-4a6f-baa0-b3fa6fd59597",
+        "field": "authorId",
+        "value": "OL34184A",
+        "url": "https://openlibrary.org/authors/OL34184A",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:58.377844Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "3da6c07c-c8f4-408d-98de-fd409f5dfa64",
+        "field": "languages",
+        "value": [
+          "eng"
+        ],
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "428d0086-e262-48a3-b81d-5c605ad76db0",
+        "field": "title",
+        "value": "Fantastic Mr. Fox",
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "498368f7-f86f-4f89-8603-3293ca3514bb",
+        "field": "isbn13",
+        "value": [
+          "9780140328721"
+        ],
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "5428e91a-bd15-4c1b-9d7d-8990b7be9b38",
+        "field": "workId",
+        "value": "OL45804W",
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "54dbb91d-04c4-4ac6-a823-a44c7e25d0f9",
+        "field": "publishers",
+        "value": [
+          "Puffin"
+        ],
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "5613c729-42ea-4aca-b68b-4e57ac1f35be",
+        "field": "editorial.author",
+        "value": {
+          "kind": "DOCUMENTED_CONTEXT",
+          "text": "The work entity credits Roald Dahl as author. This statement concerns the underlying work, not every edition or translation.",
+          "field": "editorial.author",
+          "review": "Implementing-agent source/template review; independent human review pending",
+          "section": "DOCUMENTED_CONTEXT",
+          "support": [
+            {
+              "property": "P50",
+              "statementIds": [
+                "q2320903$F6A40711-FDC6-4B00-8C38-35947B3B076A"
+              ]
+            }
+          ],
+          "version": 1,
+          "reviewedAt": "2026-12-03T18:53:48Z",
+          "sourceRevision": 2573976759,
+          "identityStatements": [
+            "Q2320903$C6A7EAB8-C1F2-434B-A5A2-8100FAA3406F"
+          ]
+        },
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+        "retrievedAt": "2026-12-03T18:21:14Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "7c3390b7-3ddc-41bf-912f-27f372c91760",
+        "field": "P577",
+        "value": [
+          {
+            "value": {
+              "type": "time",
+              "value": {
+                "time": "+1970-06-01T00:00:00Z",
+                "after": 0,
+                "before": 0,
+                "timezone": 0,
+                "precision": 11,
+                "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+              }
+            },
+            "qualifiers": null,
+            "references": [
+              {
+                "hash": "22caf8d35a34c7693ea4a8e5963fe56acbb58bda",
+                "snaks": {
+                  "P143": [
+                    {
+                      "hash": "ef2c142b8daf331cc6b789ad79957808b6f2b258",
+                      "datatype": "wikibase-item",
+                      "property": "P143",
+                      "snaktype": "value",
+                      "datavalue": {
+                        "type": "wikibase-entityid",
+                        "value": {
+                          "id": "Q848525",
+                          "numeric-id": 848525,
+                          "entity-type": "item"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ]
+          }
+        ],
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "WIKIDATA_CC0_2026_12_01",
+        "retrievedAt": "2026-12-01T11:40:56.425832Z",
+        "category": "CLASSIFICATION",
+        "aiEligible": true
+      },
+      {
+        "id": "7dc797be-6931-4271-8d14-bad97de5add7",
+        "field": "publicationDate",
+        "value": "October 1, 1988",
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "7e1e936e-864b-4fec-8a35-33086ec577d1",
+        "field": "workId",
+        "value": "OL45804W",
+        "url": "https://openlibrary.org/works/OL45804W",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391833Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "82eeb51a-2ec5-4eb1-bce1-cabe5ffe7180",
+        "field": "editorial.overview",
+        "value": {
+          "kind": "DOCUMENTED_CONTEXT",
+          "text": "Wikidata classifies this work as children's novel, fantasy. The source does not supply a subject-based synopsis in this reviewed selection.",
+          "field": "editorial.overview",
+          "review": "Implementing-agent source/template review; independent human review pending",
+          "section": "QUICK_UNDERSTANDING",
+          "support": [
+            {
+              "property": "P136",
+              "statementIds": [
+                "Q2320903$06E4214C-9990-4D15-86DA-E46235960E26",
+                "Q2320903$747D1960-C257-4E15-8F56-53C75EE08D60"
+              ]
+            },
+            {
+              "property": "P921",
+              "statementIds": []
+            }
+          ],
+          "version": 1,
+          "reviewedAt": "2026-12-03T18:53:48Z",
+          "sourceRevision": 2573976759,
+          "identityStatements": [
+            "Q2320903$C6A7EAB8-C1F2-434B-A5A2-8100FAA3406F"
+          ]
+        },
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+        "retrievedAt": "2026-12-03T18:21:14Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "cc5be31d-9787-46a9-ba16-186820f12105",
+        "field": "editionId",
+        "value": "OL7353617M",
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "d196badd-eff3-4cab-bafd-da0967d657a5",
+        "field": "P31",
+        "value": [
+          {
+            "value": {
+              "type": "wikibase-entityid",
+              "value": {
+                "id": "Q7725634",
+                "numeric-id": 7725634,
+                "entity-type": "item"
+              }
+            },
+            "qualifiers": null,
+            "references": [
+              {
+                "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+                "snaks": {
+                  "P143": [
+                    {
+                      "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                      "datatype": "wikibase-item",
+                      "property": "P143",
+                      "snaktype": "value",
+                      "datavalue": {
+                        "type": "wikibase-entityid",
+                        "value": {
+                          "id": "Q328",
+                          "numeric-id": 328,
+                          "entity-type": "item"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ]
+          }
+        ],
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "WIKIDATA_CC0_2026_12_01",
+        "retrievedAt": "2026-12-01T11:40:56.425832Z",
+        "category": "CLASSIFICATION",
+        "aiEligible": true
+      },
+      {
+        "id": "d6c20482-797f-458e-b2b5-9fd733794941",
+        "field": "name",
+        "value": "Roald Dahl",
+        "url": "https://openlibrary.org/authors/OL34184A",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:58.377844Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "e33acd5e-2a6d-4cda-87d3-278e765b6b8d",
+        "field": "editorial.interests",
+        "value": {
+          "kind": "EDITORIAL_SUGGESTION",
+          "text": "If you are interested in children's novel, fantasy, these documented classifications may be a useful starting point. This is an editorial browsing suggestion, not an assessment of reading difficulty or a literary review.",
+          "field": "editorial.interests",
+          "review": "Implementing-agent source/template review; independent human review pending",
+          "section": "SUITABILITY",
+          "support": [
+            {
+              "property": "P136",
+              "statementIds": [
+                "Q2320903$06E4214C-9990-4D15-86DA-E46235960E26",
+                "Q2320903$747D1960-C257-4E15-8F56-53C75EE08D60"
+              ]
+            }
+          ],
+          "version": 1,
+          "reviewedAt": "2026-12-03T18:53:48Z",
+          "sourceRevision": 2573976759,
+          "identityStatements": [
+            "Q2320903$C6A7EAB8-C1F2-434B-A5A2-8100FAA3406F"
+          ]
+        },
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "EDITORIAL_CC0_ORIGINAL_2026_12_03",
+        "retrievedAt": "2026-12-03T18:21:14Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "ef11f413-ccf2-4cf7-9cf5-8c5c4a0e949e",
+        "field": "firstPublication",
+        "value": null,
+        "url": "https://openlibrary.org/works/OL45804W",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391833Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "fa30f9a9-039d-4182-b6b0-aa039c3c5a57",
+        "field": "authors",
+        "value": [
+          "OL34184A"
+        ],
+        "url": "https://openlibrary.org/works/OL45804W",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391833Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "fd803568-23a6-4570-b194-8e134a6c5bd4",
+        "field": "title",
+        "value": "Fantastic Mr Fox",
+        "url": "https://openlibrary.org/works/OL45804W",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391833Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      }
+    ],
+    "contentType": "BOOK"
+  },
+  {
+    "id": "ce3dbcb2-e2db-4a63-a76c-147cce84e044",
+    "contentId": "b385dda7-c2b0-4dfe-88d3-6bef42a0c5be",
+    "title": "Midnight City",
+    "version": 2,
+    "generationMode": "AI_ORGANIZED",
+    "createdAt": "2026-12-02T14:31:09.730858Z",
+    "limitation": "Mood, listening suggestions and song interpretation are unavailable without supported contextual evidence. This report contains scoped metadata and credits, not audio analysis.",
+    "claims": [
+      {
+        "id": "6d9031d0-25b3-4052-a825-9e8e2ad6bbfb",
+        "field": "credit.RECORDING.8",
+        "value": {
+          "end": null,
+          "role": "producer",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "be2e326c-9b4b-4586-ac17-056e9f26727a",
+        "field": "credit.RECORDING.9",
+        "value": {
+          "end": null,
+          "role": "producer",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "63ee986e-f90d-485a-96c5-a604cb41c7b1",
+        "field": "credit.WORK.0",
+        "value": {
+          "end": null,
+          "role": "composer",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "d59d99ea-23d4-4a80-b066-edca32ee158f"
+        },
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "3b41ebbd-20f5-4f4f-a925-37b0894027c6",
+        "field": "credit.WORK.1",
+        "value": {
+          "end": null,
+          "role": "composer",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "ba1ba43e-80a8-4471-8d02-c31453f4aa88",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Morgan Kibby",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "d59d99ea-23d4-4a80-b066-edca32ee158f"
+        },
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "04f20bf5-2f01-4e40-a91c-e7467707460c",
+        "field": "credit.RECORDING.7",
+        "value": {
+          "end": null,
+          "role": "mix",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "5e4de81a-25de-45f0-bcc4-4e8c27f04112",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Tony Hoffer",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "3e3102e1-1896-4f50-b5b2-dd9824e46efe"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "06275352-fa61-40f4-98c2-2b28178cbbe0",
+        "field": "disambiguation",
+        "value": "",
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "075eda75-e424-405a-95ce-c4416b32dd8a",
+        "field": "compositionLinks",
+        "value": [
+          {
+            "id": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+            "title": "Midnight City",
+            "performance": {
+              "end": null,
+              "begin": null,
+              "typeId": "a3005666-a872-32c3-ad06-98af558e99b0",
+              "direction": "forward",
+              "attributes": []
+            }
+          }
+        ],
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "0832cbff-ba55-4c89-98c1-7a59d0048d70",
+        "field": "credit.WORK.2",
+        "value": {
+          "end": null,
+          "role": "composer",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "d59d99ea-23d4-4a80-b066-edca32ee158f"
+        },
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "1299fffc-d6c8-4e5b-b12e-d8a776101fb1",
+        "field": "releaseTitle",
+        "value": "Midnight City",
+        "url": "https://musicbrainz.org/release/f63db902-5412-4e26-8512-9eb20d0d7009",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "14eaaa2b-9fc7-406c-925e-0e23dedf952b",
+        "field": "credit.RECORDING.0",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [
+            "keyboard"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "18775b2b-5153-49e1-b476-62132b509acf",
+        "field": "releaseId",
+        "value": "b4cf4c88-794b-4990-a954-f99bfd642bc8",
+        "url": "https://musicbrainz.org/release/b4cf4c88-794b-4990-a954-f99bfd642bc8",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:42.158217Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "1b19719f-9728-4955-aa3d-7e9a22334b1d",
+        "field": "releaseTitle",
+        "value": "Midnight City: remix EP",
+        "url": "https://musicbrainz.org/release/b4cf4c88-794b-4990-a954-f99bfd642bc8",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:42.158217Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "25523263-ea75-4da9-9b09-eb9377d41a2b",
+        "field": "durationMs",
+        "value": 243278,
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "2d63f5f8-3f28-4e13-a128-b6e46cd0e2fe",
+        "field": "credit.WORK.3",
+        "value": {
+          "end": null,
+          "role": "lyricist",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "3e48faba-ec01-47fd-8e89-30e81161661c"
+        },
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "2f04d088-05cd-4e82-b5e2-14fa5954f6f8",
+        "field": "artistCredits",
+        "value": [
+          {
+            "artistId": "6d7b7cd4-254b-4c25-83f6-dd20f98ceacd",
+            "artistName": "M83",
+            "joinPhrase": "",
+            "creditedName": "M83"
+          }
+        ],
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "2f93ef11-be30-4338-ac3d-11d9cfdeb1ed",
+        "field": "releaseId",
+        "value": "2651f1c2-1f99-4c7b-a62e-6a7fb8b71914",
+        "url": "https://musicbrainz.org/release/2651f1c2-1f99-4c7b-a62e-6a7fb8b71914",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "35a3950c-9531-487b-92ef-6f3964944c66",
+        "field": "credit.RECORDING.4",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [
+            "keyboard"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "369db11f-78f6-404c-9469-4240c76c9721",
+        "field": "credit.RECORDING.10",
+        "value": {
+          "end": null,
+          "role": "vocal",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [
+            "lead vocals"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "0fdbe3c6-7700-4a31-ae54-b53f06ae1cfa"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "3bec97ab-0d25-43f9-879d-b9d3b118189f",
+        "field": "coverage",
+        "value": [
+          "Selected snapshot: at most 12 artist credits, 3 compositions, 5 releases, and 20 allowlisted credits per entity. At most two release detail lookups; this is not an exhaustive release history.",
+          "Additional linked releases were omitted; MusicBrainz lookup itself caps linked entities at 25."
+        ],
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "41e1b146-ed93-43cf-b5b2-52ce0cbdd9b9",
+        "field": "workTitle",
+        "value": "Midnight City",
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "431fca1d-e191-4bab-ad8f-895e977e6cb5",
+        "field": "releaseDate",
+        "value": "2011-09-26",
+        "url": "https://musicbrainz.org/release/e2d138e1-b519-4ae0-9d74-39a7a18ed649",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:43.081021Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "46263861-4e9c-497b-9ca3-245dacaee0d4",
+        "field": "credit.RECORDING.6",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [
+            "electric guitar"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "4aeb33b3-9de8-4b6e-9e02-a9aaae64dc65",
+        "field": "releaseId",
+        "value": "e2d138e1-b519-4ae0-9d74-39a7a18ed649",
+        "url": "https://musicbrainz.org/release/e2d138e1-b519-4ae0-9d74-39a7a18ed649",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:43.081021Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "5b250557-64f2-4269-bc6e-c24c136a10f9",
+        "field": "releaseTitle",
+        "value": "Hurry Up, We’re Dreaming",
+        "url": "https://musicbrainz.org/release/2651f1c2-1f99-4c7b-a62e-6a7fb8b71914",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "62ce7182-177a-4aa2-9e8b-2bef009a39be",
+        "field": "releaseTitle",
+        "value": "Midnight City: Remix EP",
+        "url": "https://musicbrainz.org/release/e2d138e1-b519-4ae0-9d74-39a7a18ed649",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:43.081021Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "6c981253-853d-4d58-9198-68b3deff4ad9",
+        "field": "workId",
+        "value": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "6c9c33ca-3c5c-486b-9c9b-8a9143a7d380",
+        "field": "credit.RECORDING.5",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [
+            "drum machine"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {
+            "drum machine": "programming"
+          },
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "70babe01-8435-426e-80d8-4bd2dcc42bce",
+        "field": "releaseDate",
+        "value": "2011-09-27",
+        "url": "https://musicbrainz.org/release/f63db902-5412-4e26-8512-9eb20d0d7009",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "71c77ae2-44bc-4db8-8855-9c23d86b54c9",
+        "field": "recordingId",
+        "value": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "71ec273d-c3ca-4fdf-b589-8ae828fa5043",
+        "field": "releaseGroupTitle",
+        "value": "Hurry Up, We’re Dreaming",
+        "url": "https://musicbrainz.org/release-group/5f898a60-acc5-48fc-a11b-2926084c0924",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "7eb78557-d68e-480d-887d-7c239a582453",
+        "field": "title",
+        "value": "Midnight City",
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "7fefcbdd-4a87-44e8-a6cd-3d1fef188525",
+        "field": "releaseGroupType",
+        "value": "Single",
+        "url": "https://musicbrainz.org/release-group/d89c6625-790c-471a-9f1a-a9a8592afee7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:42.158217Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "83183b5e-378d-489a-b5af-ec52781499ab",
+        "field": "releaseTitle",
+        "value": "Hurry Up, We’re Dreaming",
+        "url": "https://musicbrainz.org/release/0b87ebcf-216b-4255-9c19-93c12861f173",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "8f461e22-7701-47b5-99f3-7ace638c9cd5",
+        "field": "credit.WORK.5",
+        "value": {
+          "end": null,
+          "role": "lyricist",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "3e48faba-ec01-47fd-8e89-30e81161661c"
+        },
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "932ec906-df2b-4b73-88d5-134cf3cf01a2",
+        "field": "releaseGroupId",
+        "value": "5f898a60-acc5-48fc-a11b-2926084c0924",
+        "url": "https://musicbrainz.org/release-group/5f898a60-acc5-48fc-a11b-2926084c0924",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "aa805610-72a0-4972-bbbd-f36d7492fc8d",
+        "field": "releaseGroupTitle",
+        "value": "Midnight City",
+        "url": "https://musicbrainz.org/release-group/d89c6625-790c-471a-9f1a-a9a8592afee7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:42.158217Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "ab43d199-7a82-44e4-9b4a-304a7f429d46",
+        "field": "credit.WORK.4",
+        "value": {
+          "end": null,
+          "role": "lyricist",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "ba1ba43e-80a8-4471-8d02-c31453f4aa88",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Morgan Kibby",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "3e48faba-ec01-47fd-8e89-30e81161661c"
+        },
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "b2f318cc-6e83-4116-a1fd-1caf349556fe",
+        "field": "releaseDate",
+        "value": "2011-09-26",
+        "url": "https://musicbrainz.org/release/b4cf4c88-794b-4990-a954-f99bfd642bc8",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:42.158217Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "b8220119-fb43-4e38-98f9-8079da88d92d",
+        "field": "credit.RECORDING.2",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [
+            "electric guitar"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "bdc8708b-04c9-4c2e-bc56-96e8e681c90c",
+        "field": "releaseGroupType",
+        "value": "Album",
+        "url": "https://musicbrainz.org/release-group/5f898a60-acc5-48fc-a11b-2926084c0924",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "c2e4ca16-d0b0-41e6-b17b-e763963d4f33",
+        "field": "releaseGroupId",
+        "value": "d89c6625-790c-471a-9f1a-a9a8592afee7",
+        "url": "https://musicbrainz.org/release-group/d89c6625-790c-471a-9f1a-a9a8592afee7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:42.158217Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "d34bad67-a942-44fd-9c92-7c9e8a013e03",
+        "field": "releaseId",
+        "value": "f63db902-5412-4e26-8512-9eb20d0d7009",
+        "url": "https://musicbrainz.org/release/f63db902-5412-4e26-8512-9eb20d0d7009",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "dcd2bcf0-70d3-4d3f-ad59-d199a8b622aa",
+        "field": "releaseId",
+        "value": "0b87ebcf-216b-4255-9c19-93c12861f173",
+        "url": "https://musicbrainz.org/release/0b87ebcf-216b-4255-9c19-93c12861f173",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "df7fd441-754a-4a55-8b5b-a3f5486d9a9b",
+        "field": "credit.RECORDING.1",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [
+            "drum machine"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {
+            "drum machine": "programming"
+          },
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "e3cd6a73-350b-4291-9f8a-348523d8071c",
+        "field": "releaseDate",
+        "value": "2011-10-17",
+        "url": "https://musicbrainz.org/release/0b87ebcf-216b-4255-9c19-93c12861f173",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "ebe86cb4-a4a5-42de-a2f9-a6ced4076628",
+        "field": "releaseDate",
+        "value": "2011-10-14",
+        "url": "https://musicbrainz.org/release/2651f1c2-1f99-4c7b-a62e-6a7fb8b71914",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "f353103f-e2a4-45ce-8c3b-2a7e7b4ad649",
+        "field": "credit.RECORDING.3",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "b6927fc7-8a2f-48d9-a15c-9989606841f5",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "James King",
+          "attributes": [
+            "saxophone"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      }
+    ],
+    "contentType": "MUSIC"
+  },
+  {
+    "id": "29f5d7da-98f3-449c-a7b3-48c2754e1267",
+    "contentId": "b385dda7-c2b0-4dfe-88d3-6bef42a0c5be",
+    "title": "Midnight City",
+    "version": 1,
+    "generationMode": "FACTS_ONLY",
+    "createdAt": "2026-12-02T14:29:43.537012Z",
+    "limitation": "Mood, listening suggestions and song interpretation are unavailable without supported contextual evidence. This report contains scoped metadata and credits, not audio analysis.",
+    "claims": [
+      {
+        "id": "04f20bf5-2f01-4e40-a91c-e7467707460c",
+        "field": "credit.RECORDING.7",
+        "value": {
+          "end": null,
+          "role": "mix",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "5e4de81a-25de-45f0-bcc4-4e8c27f04112",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Tony Hoffer",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "3e3102e1-1896-4f50-b5b2-dd9824e46efe"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "06275352-fa61-40f4-98c2-2b28178cbbe0",
+        "field": "disambiguation",
+        "value": "",
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "075eda75-e424-405a-95ce-c4416b32dd8a",
+        "field": "compositionLinks",
+        "value": [
+          {
+            "id": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+            "title": "Midnight City",
+            "performance": {
+              "end": null,
+              "begin": null,
+              "typeId": "a3005666-a872-32c3-ad06-98af558e99b0",
+              "direction": "forward",
+              "attributes": []
+            }
+          }
+        ],
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "0832cbff-ba55-4c89-98c1-7a59d0048d70",
+        "field": "credit.WORK.2",
+        "value": {
+          "end": null,
+          "role": "composer",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "d59d99ea-23d4-4a80-b066-edca32ee158f"
+        },
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "1299fffc-d6c8-4e5b-b12e-d8a776101fb1",
+        "field": "releaseTitle",
+        "value": "Midnight City",
+        "url": "https://musicbrainz.org/release/f63db902-5412-4e26-8512-9eb20d0d7009",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "14eaaa2b-9fc7-406c-925e-0e23dedf952b",
+        "field": "credit.RECORDING.0",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [
+            "keyboard"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "18775b2b-5153-49e1-b476-62132b509acf",
+        "field": "releaseId",
+        "value": "b4cf4c88-794b-4990-a954-f99bfd642bc8",
+        "url": "https://musicbrainz.org/release/b4cf4c88-794b-4990-a954-f99bfd642bc8",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:42.158217Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "1b19719f-9728-4955-aa3d-7e9a22334b1d",
+        "field": "releaseTitle",
+        "value": "Midnight City: remix EP",
+        "url": "https://musicbrainz.org/release/b4cf4c88-794b-4990-a954-f99bfd642bc8",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:42.158217Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "25523263-ea75-4da9-9b09-eb9377d41a2b",
+        "field": "durationMs",
+        "value": 243278,
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "2d63f5f8-3f28-4e13-a128-b6e46cd0e2fe",
+        "field": "credit.WORK.3",
+        "value": {
+          "end": null,
+          "role": "lyricist",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "3e48faba-ec01-47fd-8e89-30e81161661c"
+        },
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "2f04d088-05cd-4e82-b5e2-14fa5954f6f8",
+        "field": "artistCredits",
+        "value": [
+          {
+            "artistId": "6d7b7cd4-254b-4c25-83f6-dd20f98ceacd",
+            "artistName": "M83",
+            "joinPhrase": "",
+            "creditedName": "M83"
+          }
+        ],
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "2f93ef11-be30-4338-ac3d-11d9cfdeb1ed",
+        "field": "releaseId",
+        "value": "2651f1c2-1f99-4c7b-a62e-6a7fb8b71914",
+        "url": "https://musicbrainz.org/release/2651f1c2-1f99-4c7b-a62e-6a7fb8b71914",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "35a3950c-9531-487b-92ef-6f3964944c66",
+        "field": "credit.RECORDING.4",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [
+            "keyboard"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "369db11f-78f6-404c-9469-4240c76c9721",
+        "field": "credit.RECORDING.10",
+        "value": {
+          "end": null,
+          "role": "vocal",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [
+            "lead vocals"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "0fdbe3c6-7700-4a31-ae54-b53f06ae1cfa"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "3b41ebbd-20f5-4f4f-a925-37b0894027c6",
+        "field": "credit.WORK.1",
+        "value": {
+          "end": null,
+          "role": "composer",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "ba1ba43e-80a8-4471-8d02-c31453f4aa88",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Morgan Kibby",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "d59d99ea-23d4-4a80-b066-edca32ee158f"
+        },
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "3bec97ab-0d25-43f9-879d-b9d3b118189f",
+        "field": "coverage",
+        "value": [
+          "Selected snapshot: at most 12 artist credits, 3 compositions, 5 releases, and 20 allowlisted credits per entity. At most two release detail lookups; this is not an exhaustive release history.",
+          "Additional linked releases were omitted; MusicBrainz lookup itself caps linked entities at 25."
+        ],
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "41e1b146-ed93-43cf-b5b2-52ce0cbdd9b9",
+        "field": "workTitle",
+        "value": "Midnight City",
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "431fca1d-e191-4bab-ad8f-895e977e6cb5",
+        "field": "releaseDate",
+        "value": "2011-09-26",
+        "url": "https://musicbrainz.org/release/e2d138e1-b519-4ae0-9d74-39a7a18ed649",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:43.081021Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "46263861-4e9c-497b-9ca3-245dacaee0d4",
+        "field": "credit.RECORDING.6",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [
+            "electric guitar"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "4aeb33b3-9de8-4b6e-9e02-a9aaae64dc65",
+        "field": "releaseId",
+        "value": "e2d138e1-b519-4ae0-9d74-39a7a18ed649",
+        "url": "https://musicbrainz.org/release/e2d138e1-b519-4ae0-9d74-39a7a18ed649",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:43.081021Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "5b250557-64f2-4269-bc6e-c24c136a10f9",
+        "field": "releaseTitle",
+        "value": "Hurry Up, We’re Dreaming",
+        "url": "https://musicbrainz.org/release/2651f1c2-1f99-4c7b-a62e-6a7fb8b71914",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "62ce7182-177a-4aa2-9e8b-2bef009a39be",
+        "field": "releaseTitle",
+        "value": "Midnight City: Remix EP",
+        "url": "https://musicbrainz.org/release/e2d138e1-b519-4ae0-9d74-39a7a18ed649",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:43.081021Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "63ee986e-f90d-485a-96c5-a604cb41c7b1",
+        "field": "credit.WORK.0",
+        "value": {
+          "end": null,
+          "role": "composer",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "d59d99ea-23d4-4a80-b066-edca32ee158f"
+        },
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "6c981253-853d-4d58-9198-68b3deff4ad9",
+        "field": "workId",
+        "value": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "6c9c33ca-3c5c-486b-9c9b-8a9143a7d380",
+        "field": "credit.RECORDING.5",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [
+            "drum machine"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {
+            "drum machine": "programming"
+          },
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "6d9031d0-25b3-4052-a825-9e8e2ad6bbfb",
+        "field": "credit.RECORDING.8",
+        "value": {
+          "end": null,
+          "role": "producer",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "70babe01-8435-426e-80d8-4bd2dcc42bce",
+        "field": "releaseDate",
+        "value": "2011-09-27",
+        "url": "https://musicbrainz.org/release/f63db902-5412-4e26-8512-9eb20d0d7009",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "71c77ae2-44bc-4db8-8855-9c23d86b54c9",
+        "field": "recordingId",
+        "value": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "71ec273d-c3ca-4fdf-b589-8ae828fa5043",
+        "field": "releaseGroupTitle",
+        "value": "Hurry Up, We’re Dreaming",
+        "url": "https://musicbrainz.org/release-group/5f898a60-acc5-48fc-a11b-2926084c0924",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "7eb78557-d68e-480d-887d-7c239a582453",
+        "field": "title",
+        "value": "Midnight City",
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "7fefcbdd-4a87-44e8-a6cd-3d1fef188525",
+        "field": "releaseGroupType",
+        "value": "Single",
+        "url": "https://musicbrainz.org/release-group/d89c6625-790c-471a-9f1a-a9a8592afee7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:42.158217Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "83183b5e-378d-489a-b5af-ec52781499ab",
+        "field": "releaseTitle",
+        "value": "Hurry Up, We’re Dreaming",
+        "url": "https://musicbrainz.org/release/0b87ebcf-216b-4255-9c19-93c12861f173",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "8f461e22-7701-47b5-99f3-7ace638c9cd5",
+        "field": "credit.WORK.5",
+        "value": {
+          "end": null,
+          "role": "lyricist",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "3e48faba-ec01-47fd-8e89-30e81161661c"
+        },
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "932ec906-df2b-4b73-88d5-134cf3cf01a2",
+        "field": "releaseGroupId",
+        "value": "5f898a60-acc5-48fc-a11b-2926084c0924",
+        "url": "https://musicbrainz.org/release-group/5f898a60-acc5-48fc-a11b-2926084c0924",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "aa805610-72a0-4972-bbbd-f36d7492fc8d",
+        "field": "releaseGroupTitle",
+        "value": "Midnight City",
+        "url": "https://musicbrainz.org/release-group/d89c6625-790c-471a-9f1a-a9a8592afee7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:42.158217Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "ab43d199-7a82-44e4-9b4a-304a7f429d46",
+        "field": "credit.WORK.4",
+        "value": {
+          "end": null,
+          "role": "lyricist",
+          "begin": null,
+          "ended": false,
+          "scope": "WORK",
+          "artistId": "ba1ba43e-80a8-4471-8d02-c31453f4aa88",
+          "entityId": "8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+          "direction": "backward",
+          "artistName": "Morgan Kibby",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "3e48faba-ec01-47fd-8e89-30e81161661c"
+        },
+        "url": "https://musicbrainz.org/work/8ad1f700-b48a-41fe-bda4-35a1e09d6ca3",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "b2f318cc-6e83-4116-a1fd-1caf349556fe",
+        "field": "releaseDate",
+        "value": "2011-09-26",
+        "url": "https://musicbrainz.org/release/b4cf4c88-794b-4990-a954-f99bfd642bc8",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:42.158217Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "b8220119-fb43-4e38-98f9-8079da88d92d",
+        "field": "credit.RECORDING.2",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [
+            "electric guitar"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "bdc8708b-04c9-4c2e-bc56-96e8e681c90c",
+        "field": "releaseGroupType",
+        "value": "Album",
+        "url": "https://musicbrainz.org/release-group/5f898a60-acc5-48fc-a11b-2926084c0924",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "be2e326c-9b4b-4586-ac17-056e9f26727a",
+        "field": "credit.RECORDING.9",
+        "value": {
+          "end": null,
+          "role": "producer",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "673f2360-45c1-43d3-b0d2-cf6d798b2fdd",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Justin Meldal‐Johnsen",
+          "attributes": [],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "5c0ceac3-feb4-41f0-868d-dc06f6e27fc0"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "c2e4ca16-d0b0-41e6-b17b-e763963d4f33",
+        "field": "releaseGroupId",
+        "value": "d89c6625-790c-471a-9f1a-a9a8592afee7",
+        "url": "https://musicbrainz.org/release-group/d89c6625-790c-471a-9f1a-a9a8592afee7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:42.158217Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "d34bad67-a942-44fd-9c92-7c9e8a013e03",
+        "field": "releaseId",
+        "value": "f63db902-5412-4e26-8512-9eb20d0d7009",
+        "url": "https://musicbrainz.org/release/f63db902-5412-4e26-8512-9eb20d0d7009",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "dcd2bcf0-70d3-4d3f-ad59-d199a8b622aa",
+        "field": "releaseId",
+        "value": "0b87ebcf-216b-4255-9c19-93c12861f173",
+        "url": "https://musicbrainz.org/release/0b87ebcf-216b-4255-9c19-93c12861f173",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "df7fd441-754a-4a55-8b5b-a3f5486d9a9b",
+        "field": "credit.RECORDING.1",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "20c9c2de-e23c-43a0-8706-7c5bfdb1d31e",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "Anthony Gonzalez",
+          "attributes": [
+            "drum machine"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {
+            "drum machine": "programming"
+          },
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      },
+      {
+        "id": "e3cd6a73-350b-4291-9f8a-348523d8071c",
+        "field": "releaseDate",
+        "value": "2011-10-17",
+        "url": "https://musicbrainz.org/release/0b87ebcf-216b-4255-9c19-93c12861f173",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "ebe86cb4-a4a5-42de-a2f9-a6ced4076628",
+        "field": "releaseDate",
+        "value": "2011-10-14",
+        "url": "https://musicbrainz.org/release/2651f1c2-1f99-4c7b-a62e-6a7fb8b71914",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "f353103f-e2a4-45ce-8c3b-2a7e7b4ad649",
+        "field": "credit.RECORDING.3",
+        "value": {
+          "end": null,
+          "role": "instrument",
+          "begin": null,
+          "ended": false,
+          "scope": "RECORDING",
+          "artistId": "b6927fc7-8a2f-48d9-a15c-9989606841f5",
+          "entityId": "e83bc6ba-eff9-412c-8c11-5153672f25e7",
+          "direction": "backward",
+          "artistName": "James King",
+          "attributes": [
+            "saxophone"
+          ],
+          "sourceCredit": "",
+          "targetCredit": "",
+          "attributeValues": {},
+          "attributeCredits": {},
+          "relationshipTypeId": "59054b12-01ac-43ee-a618-285fd397e461"
+        },
+        "url": "https://musicbrainz.org/recording/e83bc6ba-eff9-412c-8c11-5153672f25e7",
+        "policy": "MUSICBRAINZ_CORE_CC0_2026_12_02",
+        "retrievedAt": "2026-12-02T14:29:41.665517Z",
+        "category": "CONTEXT",
+        "aiEligible": false
+      }
+    ],
+    "contentType": "MUSIC"
+  },
+  {
+    "id": "0329dbdf-8506-4e6f-b112-276935d28c42",
+    "contentId": "05c15b79-aa37-48be-ab36-ba049f9dfd0b",
+    "title": "Fantastic Mr Fox",
+    "version": 4,
+    "generationMode": "AI_ORGANIZED",
+    "createdAt": "2026-12-02T00:28:11.541798Z",
+    "limitation": "No supported summary, themes or audience recommendations are available. Facts are source-supported, not independently verified.",
+    "claims": [
+      {
+        "id": "2a57aa4b-8f79-4e60-83c3-191a5bb660d0",
+        "field": "identityContext",
+        "value": "A work represents the underlying book. An ISBN identifies a particular publication, so its publication date must not be presented as the first publication date of the work.",
+        "url": "https://openlibrary.org/dev/docs/api/books",
+        "policy": "CURATED_ORIGINAL_2026_12_01",
+        "retrievedAt": "2026-12-01T00:00:00Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "36124de2-8a4a-4809-a084-cdbff1a5eddc",
+        "field": "P136",
+        "value": [
+          {
+            "value": {
+              "type": "wikibase-entityid",
+              "value": {
+                "id": "Q21615367",
+                "numeric-id": 21615367,
+                "entity-type": "item"
+              }
+            },
+            "qualifiers": null,
+            "references": null
+          },
+          {
+            "value": {
+              "type": "wikibase-entityid",
+              "value": {
+                "id": "Q132311",
+                "numeric-id": 132311,
+                "entity-type": "item"
+              }
+            },
+            "qualifiers": null,
+            "references": [
+              {
+                "hash": "bbbf694c4753d120685ba94a0d9ca8244d68f722",
+                "snaks": {
+                  "P248": [
+                    {
+                      "hash": "3b8ad30045b4d7d93be11d9baa00d5e6f49d11d0",
+                      "datatype": "wikibase-item",
+                      "property": "P248",
+                      "snaktype": "value",
+                      "datavalue": {
+                        "type": "wikibase-entityid",
+                        "value": {
+                          "id": "Q1201876",
+                          "numeric-id": 1201876,
+                          "entity-type": "item"
+                        }
+                      }
+                    }
+                  ],
+                  "P854": [
+                    {
+                      "hash": "d89e74c228bab1048bf5340f7dcb79b7c7a5191e",
+                      "datatype": "url",
+                      "property": "P854",
+                      "snaktype": "value",
+                      "datavalue": {
+                        "type": "string",
+                        "value": "https://openlibrary.org/works/OL45804W"
+                      }
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P854"
+                ]
+              }
+            ]
+          }
+        ],
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "WIKIDATA_CC0_2026_12_01",
+        "retrievedAt": "2026-12-01T11:40:56.425832Z",
+        "category": "CLASSIFICATION",
+        "aiEligible": true
+      },
+      {
+        "id": "7c3390b7-3ddc-41bf-912f-27f372c91760",
+        "field": "P577",
+        "value": [
+          {
+            "value": {
+              "type": "time",
+              "value": {
+                "time": "+1970-06-01T00:00:00Z",
+                "after": 0,
+                "before": 0,
+                "timezone": 0,
+                "precision": 11,
+                "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+              }
+            },
+            "qualifiers": null,
+            "references": [
+              {
+                "hash": "22caf8d35a34c7693ea4a8e5963fe56acbb58bda",
+                "snaks": {
+                  "P143": [
+                    {
+                      "hash": "ef2c142b8daf331cc6b789ad79957808b6f2b258",
+                      "datatype": "wikibase-item",
+                      "property": "P143",
+                      "snaktype": "value",
+                      "datavalue": {
+                        "type": "wikibase-entityid",
+                        "value": {
+                          "id": "Q848525",
+                          "numeric-id": 848525,
+                          "entity-type": "item"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ]
+          }
+        ],
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "WIKIDATA_CC0_2026_12_01",
+        "retrievedAt": "2026-12-01T11:40:56.425832Z",
+        "category": "CLASSIFICATION",
+        "aiEligible": true
+      },
+      {
+        "id": "d196badd-eff3-4cab-bafd-da0967d657a5",
+        "field": "P31",
+        "value": [
+          {
+            "value": {
+              "type": "wikibase-entityid",
+              "value": {
+                "id": "Q7725634",
+                "numeric-id": 7725634,
+                "entity-type": "item"
+              }
+            },
+            "qualifiers": null,
+            "references": [
+              {
+                "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+                "snaks": {
+                  "P143": [
+                    {
+                      "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                      "datatype": "wikibase-item",
+                      "property": "P143",
+                      "snaktype": "value",
+                      "datavalue": {
+                        "type": "wikibase-entityid",
+                        "value": {
+                          "id": "Q328",
+                          "numeric-id": 328,
+                          "entity-type": "item"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ]
+          }
+        ],
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "WIKIDATA_CC0_2026_12_01",
+        "retrievedAt": "2026-12-01T11:40:56.425832Z",
+        "category": "CLASSIFICATION",
+        "aiEligible": true
+      },
+      {
+        "id": "3ca04f1a-0fa4-4a6f-baa0-b3fa6fd59597",
+        "field": "authorId",
+        "value": "OL34184A",
+        "url": "https://openlibrary.org/authors/OL34184A",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:58.377844Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "3da6c07c-c8f4-408d-98de-fd409f5dfa64",
+        "field": "languages",
+        "value": [
+          "eng"
+        ],
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "428d0086-e262-48a3-b81d-5c605ad76db0",
+        "field": "title",
+        "value": "Fantastic Mr. Fox",
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "498368f7-f86f-4f89-8603-3293ca3514bb",
+        "field": "isbn13",
+        "value": [
+          "9780140328721"
+        ],
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "5428e91a-bd15-4c1b-9d7d-8990b7be9b38",
+        "field": "workId",
+        "value": "OL45804W",
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "54dbb91d-04c4-4ac6-a823-a44c7e25d0f9",
+        "field": "publishers",
+        "value": [
+          "Puffin"
+        ],
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "7dc797be-6931-4271-8d14-bad97de5add7",
+        "field": "publicationDate",
+        "value": "October 1, 1988",
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "7e1e936e-864b-4fec-8a35-33086ec577d1",
+        "field": "workId",
+        "value": "OL45804W",
+        "url": "https://openlibrary.org/works/OL45804W",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391833Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "cc5be31d-9787-46a9-ba16-186820f12105",
+        "field": "editionId",
+        "value": "OL7353617M",
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "d6c20482-797f-458e-b2b5-9fd733794941",
+        "field": "name",
+        "value": "Roald Dahl",
+        "url": "https://openlibrary.org/authors/OL34184A",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:58.377844Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "ef11f413-ccf2-4cf7-9cf5-8c5c4a0e949e",
+        "field": "firstPublication",
+        "value": null,
+        "url": "https://openlibrary.org/works/OL45804W",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391833Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "fa30f9a9-039d-4182-b6b0-aa039c3c5a57",
+        "field": "authors",
+        "value": [
+          "OL34184A"
+        ],
+        "url": "https://openlibrary.org/works/OL45804W",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391833Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "fd803568-23a6-4570-b194-8e134a6c5bd4",
+        "field": "title",
+        "value": "Fantastic Mr Fox",
+        "url": "https://openlibrary.org/works/OL45804W",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391833Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      }
+    ],
+    "contentType": "BOOK"
+  },
+  {
+    "id": "2a55ac3d-a5f9-4b2a-8f3f-8463581598d2",
+    "contentId": "05c15b79-aa37-48be-ab36-ba049f9dfd0b",
+    "title": "Fantastic Mr Fox",
+    "version": 3,
+    "generationMode": "FACTS_ONLY",
+    "createdAt": "2026-12-01T17:27:16.193792Z",
+    "limitation": "No supported summary, themes or audience recommendations are available. Facts are source-supported, not independently verified.",
+    "claims": [
+      {
+        "id": "2a57aa4b-8f79-4e60-83c3-191a5bb660d0",
+        "field": "identityContext",
+        "value": "A work represents the underlying book. An ISBN identifies a particular publication, so its publication date must not be presented as the first publication date of the work.",
+        "url": "https://openlibrary.org/dev/docs/api/books",
+        "policy": "CURATED_ORIGINAL_2026_12_01",
+        "retrievedAt": "2026-12-01T00:00:00Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "36124de2-8a4a-4809-a084-cdbff1a5eddc",
+        "field": "P136",
+        "value": [
+          {
+            "value": {
+              "type": "wikibase-entityid",
+              "value": {
+                "id": "Q21615367",
+                "numeric-id": 21615367,
+                "entity-type": "item"
+              }
+            },
+            "qualifiers": null,
+            "references": null
+          },
+          {
+            "value": {
+              "type": "wikibase-entityid",
+              "value": {
+                "id": "Q132311",
+                "numeric-id": 132311,
+                "entity-type": "item"
+              }
+            },
+            "qualifiers": null,
+            "references": [
+              {
+                "hash": "bbbf694c4753d120685ba94a0d9ca8244d68f722",
+                "snaks": {
+                  "P248": [
+                    {
+                      "hash": "3b8ad30045b4d7d93be11d9baa00d5e6f49d11d0",
+                      "datatype": "wikibase-item",
+                      "property": "P248",
+                      "snaktype": "value",
+                      "datavalue": {
+                        "type": "wikibase-entityid",
+                        "value": {
+                          "id": "Q1201876",
+                          "numeric-id": 1201876,
+                          "entity-type": "item"
+                        }
+                      }
+                    }
+                  ],
+                  "P854": [
+                    {
+                      "hash": "d89e74c228bab1048bf5340f7dcb79b7c7a5191e",
+                      "datatype": "url",
+                      "property": "P854",
+                      "snaktype": "value",
+                      "datavalue": {
+                        "type": "string",
+                        "value": "https://openlibrary.org/works/OL45804W"
+                      }
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P854"
+                ]
+              }
+            ]
+          }
+        ],
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "WIKIDATA_CC0_2026_12_01",
+        "retrievedAt": "2026-12-01T11:40:56.425832Z",
+        "category": "CLASSIFICATION",
+        "aiEligible": true
+      },
+      {
+        "id": "3ca04f1a-0fa4-4a6f-baa0-b3fa6fd59597",
+        "field": "authorId",
+        "value": "OL34184A",
+        "url": "https://openlibrary.org/authors/OL34184A",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:58.377844Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "3da6c07c-c8f4-408d-98de-fd409f5dfa64",
+        "field": "languages",
+        "value": [
+          "eng"
+        ],
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "428d0086-e262-48a3-b81d-5c605ad76db0",
+        "field": "title",
+        "value": "Fantastic Mr. Fox",
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "498368f7-f86f-4f89-8603-3293ca3514bb",
+        "field": "isbn13",
+        "value": [
+          "9780140328721"
+        ],
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "5428e91a-bd15-4c1b-9d7d-8990b7be9b38",
+        "field": "workId",
+        "value": "OL45804W",
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "54dbb91d-04c4-4ac6-a823-a44c7e25d0f9",
+        "field": "publishers",
+        "value": [
+          "Puffin"
+        ],
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "7c3390b7-3ddc-41bf-912f-27f372c91760",
+        "field": "P577",
+        "value": [
+          {
+            "value": {
+              "type": "time",
+              "value": {
+                "time": "+1970-06-01T00:00:00Z",
+                "after": 0,
+                "before": 0,
+                "timezone": 0,
+                "precision": 11,
+                "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+              }
+            },
+            "qualifiers": null,
+            "references": [
+              {
+                "hash": "22caf8d35a34c7693ea4a8e5963fe56acbb58bda",
+                "snaks": {
+                  "P143": [
+                    {
+                      "hash": "ef2c142b8daf331cc6b789ad79957808b6f2b258",
+                      "datatype": "wikibase-item",
+                      "property": "P143",
+                      "snaktype": "value",
+                      "datavalue": {
+                        "type": "wikibase-entityid",
+                        "value": {
+                          "id": "Q848525",
+                          "numeric-id": 848525,
+                          "entity-type": "item"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ]
+          }
+        ],
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "WIKIDATA_CC0_2026_12_01",
+        "retrievedAt": "2026-12-01T11:40:56.425832Z",
+        "category": "CLASSIFICATION",
+        "aiEligible": true
+      },
+      {
+        "id": "7dc797be-6931-4271-8d14-bad97de5add7",
+        "field": "publicationDate",
+        "value": "October 1, 1988",
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "7e1e936e-864b-4fec-8a35-33086ec577d1",
+        "field": "workId",
+        "value": "OL45804W",
+        "url": "https://openlibrary.org/works/OL45804W",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391833Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "cc5be31d-9787-46a9-ba16-186820f12105",
+        "field": "editionId",
+        "value": "OL7353617M",
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "d196badd-eff3-4cab-bafd-da0967d657a5",
+        "field": "P31",
+        "value": [
+          {
+            "value": {
+              "type": "wikibase-entityid",
+              "value": {
+                "id": "Q7725634",
+                "numeric-id": 7725634,
+                "entity-type": "item"
+              }
+            },
+            "qualifiers": null,
+            "references": [
+              {
+                "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+                "snaks": {
+                  "P143": [
+                    {
+                      "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                      "datatype": "wikibase-item",
+                      "property": "P143",
+                      "snaktype": "value",
+                      "datavalue": {
+                        "type": "wikibase-entityid",
+                        "value": {
+                          "id": "Q328",
+                          "numeric-id": 328,
+                          "entity-type": "item"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ]
+          }
+        ],
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "WIKIDATA_CC0_2026_12_01",
+        "retrievedAt": "2026-12-01T11:40:56.425832Z",
+        "category": "CLASSIFICATION",
+        "aiEligible": true
+      },
+      {
+        "id": "d6c20482-797f-458e-b2b5-9fd733794941",
+        "field": "name",
+        "value": "Roald Dahl",
+        "url": "https://openlibrary.org/authors/OL34184A",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:58.377844Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "ef11f413-ccf2-4cf7-9cf5-8c5c4a0e949e",
+        "field": "firstPublication",
+        "value": null,
+        "url": "https://openlibrary.org/works/OL45804W",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391833Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "fa30f9a9-039d-4182-b6b0-aa039c3c5a57",
+        "field": "authors",
+        "value": [
+          "OL34184A"
+        ],
+        "url": "https://openlibrary.org/works/OL45804W",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391833Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "fd803568-23a6-4570-b194-8e134a6c5bd4",
+        "field": "title",
+        "value": "Fantastic Mr Fox",
+        "url": "https://openlibrary.org/works/OL45804W",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391833Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      }
+    ],
+    "contentType": "BOOK"
+  },
+  {
+    "id": "242c062b-1e82-442b-ac47-aecaf9962e1b",
+    "contentId": "05c15b79-aa37-48be-ab36-ba049f9dfd0b",
+    "title": "Fantastic Mr Fox",
+    "version": 2,
+    "generationMode": "FACTS_ONLY",
+    "createdAt": "2026-12-01T16:56:27.712344Z",
+    "limitation": "No supported summary, themes or audience recommendations are available. Facts are source-supported, not independently verified.",
+    "claims": [
+      {
+        "id": "2a57aa4b-8f79-4e60-83c3-191a5bb660d0",
+        "field": "identityContext",
+        "value": "A work represents the underlying book. An ISBN identifies a particular publication, so its publication date must not be presented as the first publication date of the work.",
+        "url": "https://openlibrary.org/dev/docs/api/books",
+        "policy": "CURATED_ORIGINAL_2026_12_01",
+        "retrievedAt": "2026-12-01T00:00:00Z",
+        "category": "CONTEXT",
+        "aiEligible": true
+      },
+      {
+        "id": "36124de2-8a4a-4809-a084-cdbff1a5eddc",
+        "field": "P136",
+        "value": [
+          {
+            "value": {
+              "type": "wikibase-entityid",
+              "value": {
+                "id": "Q21615367",
+                "numeric-id": 21615367,
+                "entity-type": "item"
+              }
+            },
+            "qualifiers": null,
+            "references": null
+          },
+          {
+            "value": {
+              "type": "wikibase-entityid",
+              "value": {
+                "id": "Q132311",
+                "numeric-id": 132311,
+                "entity-type": "item"
+              }
+            },
+            "qualifiers": null,
+            "references": [
+              {
+                "hash": "bbbf694c4753d120685ba94a0d9ca8244d68f722",
+                "snaks": {
+                  "P248": [
+                    {
+                      "hash": "3b8ad30045b4d7d93be11d9baa00d5e6f49d11d0",
+                      "datatype": "wikibase-item",
+                      "property": "P248",
+                      "snaktype": "value",
+                      "datavalue": {
+                        "type": "wikibase-entityid",
+                        "value": {
+                          "id": "Q1201876",
+                          "numeric-id": 1201876,
+                          "entity-type": "item"
+                        }
+                      }
+                    }
+                  ],
+                  "P854": [
+                    {
+                      "hash": "d89e74c228bab1048bf5340f7dcb79b7c7a5191e",
+                      "datatype": "url",
+                      "property": "P854",
+                      "snaktype": "value",
+                      "datavalue": {
+                        "type": "string",
+                        "value": "https://openlibrary.org/works/OL45804W"
+                      }
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P248",
+                  "P854"
+                ]
+              }
+            ]
+          }
+        ],
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "WIKIDATA_CC0_2026_12_01",
+        "retrievedAt": "2026-12-01T11:40:56.425832Z",
+        "category": "CLASSIFICATION",
+        "aiEligible": true
+      },
+      {
+        "id": "3ca04f1a-0fa4-4a6f-baa0-b3fa6fd59597",
+        "field": "authorId",
+        "value": "OL34184A",
+        "url": "https://openlibrary.org/authors/OL34184A",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:58.377844Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "3da6c07c-c8f4-408d-98de-fd409f5dfa64",
+        "field": "languages",
+        "value": [
+          "eng"
+        ],
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "428d0086-e262-48a3-b81d-5c605ad76db0",
+        "field": "title",
+        "value": "Fantastic Mr. Fox",
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "498368f7-f86f-4f89-8603-3293ca3514bb",
+        "field": "isbn13",
+        "value": [
+          "9780140328721"
+        ],
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "5428e91a-bd15-4c1b-9d7d-8990b7be9b38",
+        "field": "workId",
+        "value": "OL45804W",
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "54dbb91d-04c4-4ac6-a823-a44c7e25d0f9",
+        "field": "publishers",
+        "value": [
+          "Puffin"
+        ],
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "7c3390b7-3ddc-41bf-912f-27f372c91760",
+        "field": "P577",
+        "value": [
+          {
+            "value": {
+              "type": "time",
+              "value": {
+                "time": "+1970-06-01T00:00:00Z",
+                "after": 0,
+                "before": 0,
+                "timezone": 0,
+                "precision": 11,
+                "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+              }
+            },
+            "qualifiers": null,
+            "references": [
+              {
+                "hash": "22caf8d35a34c7693ea4a8e5963fe56acbb58bda",
+                "snaks": {
+                  "P143": [
+                    {
+                      "hash": "ef2c142b8daf331cc6b789ad79957808b6f2b258",
+                      "datatype": "wikibase-item",
+                      "property": "P143",
+                      "snaktype": "value",
+                      "datavalue": {
+                        "type": "wikibase-entityid",
+                        "value": {
+                          "id": "Q848525",
+                          "numeric-id": 848525,
+                          "entity-type": "item"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ]
+          }
+        ],
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "WIKIDATA_CC0_2026_12_01",
+        "retrievedAt": "2026-12-01T11:40:56.425832Z",
+        "category": "CLASSIFICATION",
+        "aiEligible": true
+      },
+      {
+        "id": "7dc797be-6931-4271-8d14-bad97de5add7",
+        "field": "publicationDate",
+        "value": "October 1, 1988",
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "7e1e936e-864b-4fec-8a35-33086ec577d1",
+        "field": "workId",
+        "value": "OL45804W",
+        "url": "https://openlibrary.org/works/OL45804W",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391833Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "cc5be31d-9787-46a9-ba16-186820f12105",
+        "field": "editionId",
+        "value": "OL7353617M",
+        "url": "https://openlibrary.org/books/OL7353617M",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391743Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "d196badd-eff3-4cab-bafd-da0967d657a5",
+        "field": "P31",
+        "value": [
+          {
+            "value": {
+              "type": "wikibase-entityid",
+              "value": {
+                "id": "Q7725634",
+                "numeric-id": 7725634,
+                "entity-type": "item"
+              }
+            },
+            "qualifiers": null,
+            "references": [
+              {
+                "hash": "fa278ebfc458360e5aed63d5058cca83c46134f1",
+                "snaks": {
+                  "P143": [
+                    {
+                      "hash": "e4f6d9441d0600513c4533c672b5ab472dc73694",
+                      "datatype": "wikibase-item",
+                      "property": "P143",
+                      "snaktype": "value",
+                      "datavalue": {
+                        "type": "wikibase-entityid",
+                        "value": {
+                          "id": "Q328",
+                          "numeric-id": 328,
+                          "entity-type": "item"
+                        }
+                      }
+                    }
+                  ]
+                },
+                "snaks-order": [
+                  "P143"
+                ]
+              }
+            ]
+          }
+        ],
+        "url": "https://www.wikidata.org/wiki/Q2320903",
+        "policy": "WIKIDATA_CC0_2026_12_01",
+        "retrievedAt": "2026-12-01T11:40:56.425832Z",
+        "category": "CLASSIFICATION",
+        "aiEligible": true
+      },
+      {
+        "id": "d6c20482-797f-458e-b2b5-9fd733794941",
+        "field": "name",
+        "value": "Roald Dahl",
+        "url": "https://openlibrary.org/authors/OL34184A",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:58.377844Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "ef11f413-ccf2-4cf7-9cf5-8c5c4a0e949e",
+        "field": "firstPublication",
+        "value": null,
+        "url": "https://openlibrary.org/works/OL45804W",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391833Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "fa30f9a9-039d-4182-b6b0-aa039c3c5a57",
+        "field": "authors",
+        "value": [
+          "OL34184A"
+        ],
+        "url": "https://openlibrary.org/works/OL45804W",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391833Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      },
+      {
+        "id": "fd803568-23a6-4570-b194-8e134a6c5bd4",
+        "field": "title",
+        "value": "Fantastic Mr Fox",
+        "url": "https://openlibrary.org/works/OL45804W",
+        "policy": "OL_FACTUAL_METADATA_2026_11_29",
+        "retrievedAt": "2026-11-29T10:20:59.391833Z",
+        "category": "BIBLIOGRAPHIC",
+        "aiEligible": false
+      }
+    ],
+    "contentType": "BOOK"
+  }
+]
