@@ -1,5 +1,7 @@
 # Portfolio and interview preparation
 
+See [INTERVIEW_GUIDE.md](INTERVIEW_GUIDE.md) for the source walkthrough, twenty implementation-specific questions and five independent exercises. The dated [final acceptance audit](FINAL_ACCEPTANCE_AUDIT.md) separates current verification from historical release evidence.
+
 ## 30 seconds
 
 “ShapShan AI helps guests discover exact books and recordings and inspect source-linked explanations. It is a Java 21 modular monolith with React and PostgreSQL. Its main engineering work is identity integrity, durable research with lease fencing, immutable provenance and bounded optional AI. It is a locally verified release candidate, not a public production service.”

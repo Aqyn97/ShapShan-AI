@@ -1,5 +1,7 @@
 # Public repository readiness audit — 2026-12-04
 
+Current-state note (2026-12-14): GitHub now reports this repository as public. The private-state statements below describe the December 4 inspection, not its current visibility. This acceptance audit made no visibility change. See [FINAL_ACCEPTANCE_AUDIT.md](FINAL_ACCEPTANCE_AUDIT.md).
+
 Reviewed approved implementation `d087580e41920aaf7fa7c5a3399978f9538913c8` and the narrowly scoped preparation diff. Repository remains private. No visibility/license/tag/release/deployment mutation or history rewrite was performed. Final preparation commit and hosted result are checked after publication to private main.
 
 ## Git history and private data

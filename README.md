@@ -1,5 +1,7 @@
 # ShapShan AI
 
+[![Application verification](https://github.com/Aqyn97/ShapShan-AI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Aqyn97/ShapShan-AI/actions/workflows/ci.yml)
+
 **Understand more. Search less.**
 
 Discover books and recordings, select their exact identities, and read concise, source-linked reports. ShapShan combines bibliographic facts, scoped music credits and a small reviewed contextual library. Guest access needs no account.
@@ -32,6 +34,16 @@ flowchart LR
 Java 21 · Spring Boot 4.1.3 · PostgreSQL 17.12 · Flyway · React 19 · TypeScript · Vite · TanStack Query · Docker · GitHub Actions.
 
 The engineering focus is exact identity and safe publication: PostgreSQL uniqueness, idempotent admission, atomic queue acquisition, leases and fence checks, cross-content foreign keys, immutable snapshots, persistent provider pauses and one shared free-only AI ledger. Provider requests happen outside database transactions. [Architecture and diagrams](docs/ARCHITECTURE.md).
+
+For a technical review:
+
+- Exact provider IDs and database constraints keep works, editions and recordings distinct under concurrent selection.
+- Durable jobs recover expired leases; publication rechecks ownership and expiry before committing immutable reports.
+- Field-level evidence and composite foreign keys preserve attribution and prevent cross-content claims.
+- Optional AI selects eligible evidence IDs under persistent quotas; facts-only reports require no credentials.
+- Disposable PostgreSQL, browser journeys, axe scans and a separate HTTPS/TLS container harness verify the complete application.
+
+[Final acceptance audit (2026-12-14)](docs/FINAL_ACCEPTANCE_AUDIT.md) · [Interview guide and exercises](docs/INTERVIEW_GUIDE.md).
 
 AI selects and orders approved contextual units; it does not generate literary analysis, song meaning, mood, source URLs or unrestricted prose. Open Library metadata is excluded from inference. The original contextual library covers **10 books and 2 recordings**; most catalog items still have facts and explicit missing context. Source attribution is not independent factual verification. [AI design](docs/AI_PIPELINE.md) · [Evaluation](docs/AI_EVALUATION.md).
 
@@ -73,4 +85,4 @@ The production package uses one HTTPS origin and a separate verified-TLS Postgre
 
 Built by **Tulegen Yerassyl**, SDU University, Kazakhstan. This repository includes agent-assisted engineering; no claim of solely handwritten implementation or independent human approval is made.
 
-The repository is private and **no project license has been granted**. Third-party notices remain applicable, including Maven Wrapper notices. Visibility, redistribution and license selection require owner approval.
+The repository is public (confirmed through GitHub on 2026-12-14) and **no project license has been granted**. Public source visibility does not imply a public application deployment or an open-source license. Third-party notices remain applicable, including Maven Wrapper notices. License selection and public deployment require owner approval.

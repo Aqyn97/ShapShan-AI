@@ -1,5 +1,7 @@
 # Public portfolio release: owner runbook
 
+Current-state note (2026-12-14): GitHub reports the repository as public; the preparation observations below are dated December 4. Public application deployment, licensing and hosting-account decisions remain separate owner gates. See [FINAL_ACCEPTANCE_AUDIT.md](FINAL_ACCEPTANCE_AUDIT.md) for current verification.
+
 Prepared 2026-12-04 for approved **1.0.0-rc.1**, implementation commit `d087580e41920aaf7fa7c5a3399978f9538913c8`, [successful hosted verification](https://github.com/Aqyn97/ShapShan-AI/actions/runs/47307858776). No public service, registry publication, visibility change, license grant or payment action has been performed. This document prepares those decisions; account contents, actual signup eligibility and public HTTPS behavior remain unverified.
 
 ## Owner actions in order

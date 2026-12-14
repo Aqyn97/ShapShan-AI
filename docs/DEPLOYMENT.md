@@ -19,6 +19,8 @@ Use one active service instance initially. PostgreSQL coordinates provider reque
 
 ## Image and local reproduction
 
+Acceptance-audit update (2026-12-14): the runtime also pins `sqlite-libs=3.54.1-r0`, replacing the inherited vulnerable package. This OS-library maintenance does not introduce SQLite persistence; PostgreSQL remains authoritative. See [FINAL_ACCEPTANCE_AUDIT.md](FINAL_ACCEPTANCE_AUDIT.md) for the new advisory and verification scope; the December 4 observations below remain historical.
+
 `docker build -t shapshan-ai:1.0.0-rc.1 .` uses digest-pinned Node/Java bases, locked npm dependencies and Maven unit tests. The runtime also pins December 4 vendor security fixes for BusyBox, OpenSSL, Expat and zlib (same versions verified in official aarch64/x86_64 indexes); unavailable pins fail the build rather than silently falling back to vulnerable packages. Refresh pins deliberately and repeat scans plus production checks. It packages compiled React inside the executable Spring application, then runs UID/GID 10001 with a bounded JVM (256 MiB heap, 160 MiB metaspace, 64 MiB code cache, 512 KiB thread stacks). Docker context excludes `.env`, `.local`, credentials, build output and database dumps.
 
 `scripts/production-check.py` builds no public service. It creates unique disposable containers/network/certificate volume, generated private local test credentials, trusted local HTTPS and hostname-verified PostgreSQL TLS. It checks insecure URL rejection before Hikari starts, SPA routes, JSON API errors, immutable asset caching, source-supported demo reports, no inference, axe, restart and report identity persistence, then removes only its owned resources. The preserved development database is never used.

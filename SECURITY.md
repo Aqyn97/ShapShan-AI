@@ -1,5 +1,7 @@
 # Security
 
+The [2026-12-14 acceptance audit](docs/FINAL_ACCEPTANCE_AUDIT.md) records fresh checks and fixes for inherited SQLite OS-library advisories and a development-only minimatch advisory. Earlier scan results below describe their stated dates and scopes.
+
 ShapShan AI is a locally verified release candidate. No public deployment, penetration test, zero-vulnerability guarantee or production security certification is claimed.
 
 Report vulnerabilities privately to the repository owner through GitHub private reporting if available or an owner-approved private channel. Do not post credentials, operator contact or exploitable private details in issues. No contact address is invented here.
